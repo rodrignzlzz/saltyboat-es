@@ -37,8 +37,7 @@ nav a:hover{color:var(--rosa)}
 .hero h1{font-size:clamp(2.6rem,8vw,6.2rem);letter-spacing:.02em;margin-top:18px}
 .hero h1 em{font-style:italic;color:var(--rosa)}
 .hero p.lema{max-width:44ch;color:var(--suave);margin:18px auto 0;font-size:1.05rem}
-.barco{width:min(980px,96%);margin-top:34px;filter:drop-shadow(0 30px 50px #ff4d8d30);animation:flota 7s ease-in-out infinite}
-@keyframes flota{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-8px) rotate(.6deg)}}
+.barco{width:min(1000px,96%);height:auto;margin-top:34px;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 55%,transparent 100%)}
 .btn{display:inline-block;margin-top:30px;border:1px solid var(--rosa);color:var(--blanco);padding:15px 38px;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;transition:background .25s,color .25s}
 .btn:hover{background:var(--rosa);color:var(--negro)}
 
@@ -57,7 +56,7 @@ section{padding:110px 0}
 .barco-sec{background:var(--gris);border-block:1px solid var(--linea)}
 .ficha{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:center}
 .foto{aspect-ratio:4/3;border:1px solid var(--linea);background:var(--negro);display:grid;place-items:center;overflow:hidden}
-.foto img{width:100%;height:100%;object-fit:contain}
+.foto img{width:100%;height:100%;object-fit:cover}
 .dato{font-family:var(--serif);font-size:clamp(4.5rem,11vw,8rem);line-height:.9;color:var(--rosa)}
 .dato small{font-size:.3em;letter-spacing:.2em;color:var(--blanco);margin-left:8px}
 .ficha h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-top:16px}
@@ -76,6 +75,12 @@ section{padding:110px 0}
 footer{border-top:1px solid var(--linea);padding:28px 0;color:var(--suave);font-size:.78rem;letter-spacing:.15em;text-transform:uppercase}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
+.galeria{border-top:1px solid var(--linea)}
+.rejilla{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.rejilla img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.rejilla .ancha{grid-column:1/-1;aspect-ratio:21/9}
+.video{width:100%;margin-top:14px;display:block;background:#000}
+@media (max-width:640px){.rejilla{grid-template-columns:1fr}.rejilla .ancha{aspect-ratio:16/10}}
 section.claro{background:#fff;color:var(--negro)}
 section.rosado{background:#fdf1f6;color:var(--negro);border-block:1px solid #f3d3e1}
 .claro .cab p,.claro .exp p,.claro .pasos p,.rosado .ficha p{color:#6b5d64}
@@ -87,7 +92,7 @@ section.rosado{background:#fdf1f6;color:var(--negro);border-block:1px solid #f3d
 .rosado .dato small{color:var(--negro)}
 .rosado .foto{background:#fff;border-color:#f3d3e1}
 @media (max-width:760px){nav{display:none}.ficha{grid-template-columns:1fr;gap:34px}section{padding:80px 0}}
-@media (prefers-reduced-motion:reduce){.barco{animation:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -98,6 +103,7 @@ section.rosado{background:#fdf1f6;color:var(--negro);border-block:1px solid #f3d
     <nav aria-label="Principal">
       <a href="#experiencias">Experiencias</a>
       <a href="#barco">El barco</a>
+      <a href="#galeria">Galería</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </div>
@@ -108,8 +114,8 @@ section.rosado{background:#fdf1f6;color:var(--negro);border-block:1px solid #f3d
     <p class="kicker">Excursiones privadas en barco</p>
     <h1>El mar, <em>a tu manera</em></h1>
     <p class="lema">Navega con estilo. Un barco, tu gente y el horizonte para ti solo.</p>
-    <!-- Barco protagonista. FOTO OFICIAL: sustituir img/barco.svg por la foto (p. ej. img/barco.jpg) y cambiar aquí el nombre -->
-    <img class="barco" src="img/barco.svg" alt="Barco de 12 metros de Salty Boat" width="900" height="360">
+    <!-- Barco protagonista: img/barco-lateral.jpg -->
+    <img class="barco" src="img/barco-lateral.jpg" alt="Barco de 12 metros de Salty Boat fondeado, con toldo negro y tablas de paddle surf" width="1600" height="900">
     <a class="btn" href="#contacto">Reservar</a>
   </div>
 
@@ -130,13 +136,27 @@ section.rosado{background:#fdf1f6;color:var(--negro);border-block:1px solid #f3d
 
   <section class="barco-sec rosado" id="barco">
     <div class="wrap ficha">
-      <div class="foto"><img src="img/barco.svg" alt="Barco de Salty Boat" loading="lazy"></div>
+      <div class="foto"><img src="img/barco-cenital.jpg" alt="Vista aérea del barco: solárium con colchonetas, tobogán rosa y zona de sombra" loading="lazy"></div>
       <div>
         <p class="kicker">Nuestro barco</p>
         <div class="dato">12<small>METROS</small></div>
         <h2>Espacio y elegancia en el agua</h2>
         <p>Más detalles del barco, muy pronto.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="galeria" id="galeria">
+    <div class="wrap">
+      <div class="cab"><p class="kicker">A bordo</p><h2>Así se vive</h2></div>
+      <div class="rejilla">
+        <img class="ancha" src="img/cala.jpg" alt="Vista aérea del barco fondeado en una cala de aguas turquesa" loading="lazy">
+        <img src="img/cubierta.jpg" alt="Solárium del barco con colchonetas, tobogán rosa y remos" loading="lazy">
+        <img src="img/barco-proa.jpg" alt="Barco visto desde arriba, con bañistas junto a las tablas de paddle surf" loading="lazy">
+        <img src="img/solarium.jpg" alt="Zona de solárium en la popa del barco" loading="lazy">
+        <img src="img/barco-cenital-2.jpg" alt="Barco visto desde arriba con bañistas y tablas de paddle surf" loading="lazy">
+      </div>
+      <video class="video" src="img/salty-boat.mp4" poster="img/barco-lateral.jpg" controls muted loop playsinline preload="metadata"></video>
     </div>
   </section>
 
