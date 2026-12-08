@@ -25,7 +25,7 @@ a{color:inherit}
 .kicker{font-size:.75rem;letter-spacing:.35em;text-transform:uppercase;color:var(--rosa)}
 h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
 
-header{position:fixed;inset:0 0 auto 0;z-index:10;padding:20px 0;background:linear-gradient(#0a0a0a,#0a0a0a00)}
+header{position:fixed;inset:0 0 auto 0;z-index:10;padding:20px 0;background:#0a0a0ae6;backdrop-filter:blur(8px)}
 header .wrap{display:flex;justify-content:space-between;align-items:center}
 .logo{font-family:var(--serif);font-size:1.5rem;letter-spacing:.3em;text-transform:uppercase;text-decoration:none}
 .logo b{color:var(--rosa);font-weight:500}
@@ -76,6 +76,16 @@ section{padding:110px 0}
 footer{border-top:1px solid var(--linea);padding:28px 0;color:var(--suave);font-size:.78rem;letter-spacing:.15em;text-transform:uppercase}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
+section.claro{background:#fff;color:var(--negro)}
+section.rosado{background:#fdf1f6;color:var(--negro);border-block:1px solid #f3d3e1}
+.claro .cab p,.claro .exp p,.claro .pasos p,.rosado .ficha p{color:#6b5d64}
+.claro .kicker,.rosado .kicker{color:#e0306f}
+.claro .exp{background:#ead9e1;border-color:#ead9e1}
+.claro .exp article{background:#fff}
+.claro .exp article:hover{background:#fdf1f6}
+.claro .exp .n,.claro .pasos span,.rosado .dato{color:#e0306f}
+.rosado .dato small{color:var(--negro)}
+.rosado .foto{background:#fff;border-color:#f3d3e1}
 @media (max-width:760px){nav{display:none}.ficha{grid-template-columns:1fr;gap:34px}section{padding:80px 0}}
 @media (prefers-reduced-motion:reduce){.barco{animation:none}html{scroll-behavior:auto}}
 </style>
@@ -103,7 +113,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <a class="btn" href="#contacto">Reservar</a>
   </div>
 
-  <section id="experiencias">
+  <section id="experiencias" class="claro">
     <div class="wrap">
       <div class="cab">
         <p class="kicker">Experiencias</p>
@@ -118,7 +128,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </div>
   </section>
 
-  <section class="barco-sec" id="barco">
+  <section class="barco-sec rosado" id="barco">
     <div class="wrap ficha">
       <div class="foto"><img src="img/barco.svg" alt="Barco de Salty Boat" loading="lazy"></div>
       <div>
@@ -130,7 +140,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </div>
   </section>
 
-  <section>
+  <section class="claro">
     <div class="wrap">
       <div class="cab"><p class="kicker">Cómo funciona</p><h2>Reservar es sencillo</h2></div>
       <div class="pasos">
