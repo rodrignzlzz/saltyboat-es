@@ -40,7 +40,7 @@ header.solido nav a:hover{color:var(--rosa)}
 
 /* apertura: foto a pantalla completa */
 .hero{position:relative;height:100svh;min-height:560px;display:grid;align-items:end;color:#fff;overflow:hidden;background:var(--marino)}
-.hero .fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b3a5b66 0%,#0b3a5b00 35%,#0b3a5bcc 100%)}
 .hero .wrap{position:relative;z-index:2;padding-bottom:12vh}
 .hero h1{color:#fff;font-size:clamp(3rem,9.5vw,8rem);max-width:11ch}
@@ -105,7 +105,7 @@ section{padding:110px 0}
 footer{background:var(--marino);color:#a9c7d8;padding:30px 0;font-size:.85rem}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
-@media (max-width:820px){nav a:not(.cta){display:none}.ficha{grid-template-columns:1fr;gap:40px}section{padding:80px 0}.rejilla{grid-template-columns:1fr}.rejilla .ancha{aspect-ratio:16/10}}
+@media (max-width:820px){.hero{align-items:start}.hero .wrap{padding-top:17vh;padding-bottom:0}.hero::after{background:linear-gradient(180deg,#0b3a5bcc 0%,#0b3a5b00 55%,#0b3a5b55 100%)}nav a:not(.cta){display:none}.ficha{grid-template-columns:1fr;gap:40px}section{padding:80px 0}.rejilla{grid-template-columns:1fr}.rejilla .ancha{aspect-ratio:16/10}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bajar{animation:none}}
 </style>
 </head>
