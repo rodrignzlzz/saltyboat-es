@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salty Boat · Excursiones en barco</title>
+<meta name="description" content="Salty Boat: excursiones en barco para disfrutar del mar. Paseos, atardeceres y celebraciones.">
+<link rel="canonical" href="https://saltyboat.es/">
+<meta property="og:title" content="Salty Boat · Excursiones en barco">
+<meta property="og:description" content="Paseos, atardeceres y celebraciones en el mar.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saltyboat.es/">
+<meta name="theme-color" content="#0b2a3f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2a3f'/%3E%3Cpath d='M32 12v28M32 14l14 22H32zM18 44h28l-5 8H23z' fill='%23f4e9d8'/%3E%3C/svg%3E">
+<style>
+:root{
+  --mar:#0b2a3f; --mar2:#12405c; --turq:#2fb5b0; --sal:#f4e9d8; --coral:#ff6b4a; --tinta:#10222f; --suave:#5a7080;
+  --radio:18px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--sal);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{width:min(1080px,92%);margin-inline:auto}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+
+header.top{position:absolute;inset:0 0 auto 0;z-index:5;padding:22px 0}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;gap:10px;align-items:center;color:#fff;text-decoration:none;font-weight:800;letter-spacing:.02em;font-size:1.15rem}
+.logo svg{width:30px;height:30px}
+.nav a{color:#fff;text-decoration:none;margin-left:22px;font-weight:600;font-size:.95rem;opacity:.9}
+.nav a:hover{opacity:1;text-decoration:underline}
+
+.hero{position:relative;color:#fff;background:linear-gradient(180deg,var(--mar) 0%,var(--mar2) 70%,#1a5a78 100%);padding:170px 0 150px;overflow:hidden}
+.hero h1{font-size:clamp(2.4rem,6.5vw,4.6rem);line-height:1.05;font-weight:850;max-width:14ch;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--turq)}
+.hero p{margin-top:22px;font-size:clamp(1.05rem,2.2vw,1.3rem);max-width:46ch;color:#d6e6ee}
+.btn{display:inline-block;margin-top:34px;background:var(--coral);color:#fff;text-decoration:none;font-weight:700;padding:15px 30px;border-radius:999px;transition:transform .2s,box-shadow .2s;box-shadow:0 8px 24px rgba(255,107,74,.35)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,107,74,.45)}
+.sol{position:absolute;right:8%;top:130px;width:clamp(90px,16vw,190px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffd9a0 0%,#ff9e6b 60%,transparent 72%);opacity:.9}
+.olas{position:absolute;left:0;bottom:-1px;width:100%;height:110px}
+.olas path{animation:ola 9s ease-in-out infinite alternate}
+.olas path:nth-child(2){animation-duration:13s;animation-direction:alternate-reverse}
+@keyframes ola{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+.barco{position:absolute;right:14%;bottom:70px;width:clamp(90px,14vw,160px);animation:bal 5s ease-in-out infinite}
+@keyframes bal{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-6px)}}
+
+section{padding:88px 0}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;letter-spacing:-.01em;color:var(--mar)}
+.sub{margin-top:12px;color:var(--suave);max-width:56ch}
+
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:44px}
+.tarjeta{background:#fff;border-radius:var(--radio);padding:30px;box-shadow:0 10px 30px rgba(11,42,63,.08);transition:transform .25s}
+.tarjeta:hover{transform:translateY(-5px)}
+.tarjeta .ico{width:54px;height:54px;border-radius:14px;background:var(--mar);display:grid;place-items:center;margin-bottom:18px}
+.tarjeta .ico svg{width:28px;height:28px;stroke:var(--turq);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tarjeta h3{font-size:1.25rem;color:var(--mar)}
+.tarjeta p{margin-top:8px;color:var(--suave)}
+
+.pasos{background:var(--mar);color:#fff}
+.pasos h2{color:#fff}
+.lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;margin-top:44px;counter-reset:p}
+.paso{counter-increment:p}
+.paso::before{content:counter(p);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--turq);color:var(--mar);font-weight:850;font-size:1.2rem;margin-bottom:14px}
+.paso h3{font-size:1.15rem}
+.paso p{color:#c3d8e3;margin-top:6px}
+
+.contacto{text-align:center}
+.contacto .sub{margin-inline:auto}
+.caja{margin:36px auto 0;background:#fff;border-radius:var(--radio);padding:34px;max-width:520px;box-shadow:0 10px 30px rgba(11,42,63,.08)}
+.caja a.mail{display:inline-block;margin-top:6px;font-weight:800;font-size:1.25rem;color:var(--mar)}
+.caja small{display:block;margin-top:14px;color:var(--suave)}
+
+footer{background:var(--tinta);color:#9db3c0;padding:30px 0;font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+
+@media (prefers-reduced-motion:reduce){.olas path,.barco{animation:none}html{scroll-behavior:auto}.tarjeta,.btn{transition:none}}
+@media (max-width:640px){.nav{display:none}.hero{padding:140px 0 130px}.barco{right:6%}.sol{right:4%;top:100px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Salty Boat, inicio">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8v32M32 10l17 26H32zM14 44h36l-6 10H20z" fill="#f4e9d8"/></svg>
+      Salty Boat
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#experiencias">Experiencias</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="sol" aria-hidden="true"></div>
+    <div class="wrap">
+      <h1>El mar, <em>a tu ritmo.</em></h1>
+      <p>Excursiones en barco para disfrutar del agua, el sol y buena compañía. Tú eliges el plan; nosotros, el rumbo.</p>
+      <a class="btn" href="#contacto">Quiero saber más</a>
+    </div>
+    <svg class="barco" viewBox="0 0 120 100" aria-hidden="true"><path d="M60 6v58M60 10l34 48H60z" fill="#f4e9d8"/><path d="M60 22L34 58h26z" fill="#2fb5b0"/><path d="M12 70h96l-14 20H28z" fill="#ff6b4a"/></svg>
+    <svg class="olas" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-60 60 C 200 10, 380 110, 640 60 S 1100 10, 1500 60 V110 H-60Z" fill="#2fb5b0" fill-opacity=".45"/>
+      <path d="M-60 80 C 240 40, 420 120, 720 80 S 1160 40, 1500 80 V110 H-60Z" fill="#f4e9d8"/>
+    </svg>
+  </div>
+
+  <section id="experiencias">
+    <div class="wrap">
+      <h2>Tres maneras de salir a navegar</h2>
+      <p class="sub">Cada excursión se adapta al grupo y al día. Pregúntanos y te contamos las opciones disponibles.</p>
+      <div class="tarjetas">
+        <article class="tarjeta">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12M12 4l6 9h-6M4 18c2 2 4 2 6 0s4-2 6 0 4 2 6 0"/></svg></div>
+          <h3>Paseo en barco</h3>
+          <p>Una salida tranquila para ver la costa desde el agua, bañarse y desconectar.</p>
+        </article>
+        <article class="tarjeta">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="11" r="4"/><path d="M12 2v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4M2 15h20M5 19h14"/></svg></div>
+          <h3>Atardecer</h3>
+          <p>Navegar con la luz dorada de última hora del día. Ideal para parejas y amigos.</p>
+        </article>
+        <article class="tarjeta">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 15c3 0 6 1.8 6 5"/></svg></div>
+          <h3>Grupos y celebraciones</h3>
+          <p>Cumpleaños, despedidas o planes de empresa en el mar. Lo organizamos contigo.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pasos" id="como">
+    <div class="wrap">
+      <h2>Reservar es fácil</h2>
+      <div class="lista">
+        <div class="paso"><h3>Cuéntanos tu plan</h3><p>Cuántos sois, qué día y qué os apetece hacer.</p></div>
+        <div class="paso"><h3>Te proponemos la salida</h3><p>Te respondemos con las opciones y los detalles.</p></div>
+        <div class="paso"><h3>Sube a bordo</h3><p>Te esperamos en el puerto. Solo falta el bañador.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <div class="wrap">
+      <h2>¿Hablamos?</h2>
+      <p class="sub">Escríbenos y te respondemos en cuanto podamos.</p>
+      <div class="caja">
+        Correo
+        <br>
+        <!-- PENDIENTE: cambiar por el correo real de Salty Boat -->
+        <a class="mail" href="mailto:hola@saltyboat.es">hola@saltyboat.es</a>
+        <small>Web en construcción: pronto, reservas en línea.</small>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Salty Boat</span>
+    <span>saltyboat.es</span>
+  </div>
+</footer>
+
+</body>
+</html>
