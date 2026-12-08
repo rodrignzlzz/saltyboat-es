@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" fill="none">
+  <defs>
+    <linearGradient id="casco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1a1a"/><stop offset="1" stop-color="#050505"/></linearGradient>
+    <linearGradient id="agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d8d" stop-opacity=".35"/><stop offset="1" stop-color="#ff4d8d" stop-opacity="0"/></linearGradient>
+  </defs>
+  <!-- reflejo -->
+  <rect x="60" y="262" width="780" height="90" fill="url(#agua)"/>
+  <!-- casco -->
+  <path d="M40 210 H800 Q850 205 870 180 L835 262 Q830 272 815 272 H110 Q85 272 72 250 Z" fill="url(#casco)" stroke="#ff4d8d" stroke-width="2"/>
+  <path d="M62 236 H848" stroke="#ff4d8d" stroke-width="3"/>
+  <!-- cabina -->
+  <path d="M190 210 L230 150 H610 L690 210 Z" fill="#111" stroke="#f3dfe8" stroke-opacity=".7" stroke-width="2"/>
+  <path d="M250 195 L275 163 H590 L640 195 Z" fill="#ff4d8d" fill-opacity=".18" stroke="#ff4d8d" stroke-width="1.5"/>
+  <path d="M400 163 V195 M520 163 V195" stroke="#ff4d8d" stroke-width="1.5"/>
+  <!-- flybridge -->
+  <path d="M330 150 L355 110 H520 L545 150" fill="#111" stroke="#f3dfe8" stroke-opacity=".7" stroke-width="2"/>
+  <path d="M372 112 V148 M500 112 V148" stroke="#ff4d8d" stroke-width="1.5"/>
+  <!-- mastil -->
+  <path d="M440 110 V50 M405 74 H475" stroke="#f3dfe8" stroke-opacity=".8" stroke-width="2"/>
+  <circle cx="440" cy="48" r="4" fill="#ff4d8d"/>
+  <!-- ojos de buey -->
+  <g fill="#ff4d8d" fill-opacity=".8"><circle cx="150" cy="226" r="5"/><circle cx="215" cy="226" r="5"/><circle cx="280" cy="226" r="5"/><circle cx="345" cy="226" r="5"/></g>
+  <!-- agua -->
+  <path d="M0 276 Q60 268 120 276 T240 276 T360 276 T480 276 T600 276 T720 276 T840 276 T900 276" stroke="#ff4d8d" stroke-opacity=".6" stroke-width="2"/>
+  <path d="M0 296 Q80 288 160 296 T320 296 T480 296 T640 296 T800 296 T900 296" stroke="#ff4d8d" stroke-opacity=".3" stroke-width="2"/>
+</svg>

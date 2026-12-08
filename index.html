@@ -4,91 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Salty Boat · Excursiones en barco</title>
-<meta name="description" content="Salty Boat: excursiones en barco para disfrutar del mar. Paseos, atardeceres y celebraciones.">
+<meta name="description" content="Salty Boat: excursiones privadas en barco. Paseos, atardeceres y celebraciones a bordo.">
 <link rel="canonical" href="https://saltyboat.es/">
 <meta property="og:title" content="Salty Boat · Excursiones en barco">
-<meta property="og:description" content="Paseos, atardeceres y celebraciones en el mar.">
+<meta property="og:description" content="Paseos, atardeceres y celebraciones a bordo.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://saltyboat.es/">
-<meta name="theme-color" content="#0b2a3f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2a3f'/%3E%3Cpath d='M32 12v28M32 14l14 22H32zM18 44h28l-5 8H23z' fill='%23f4e9d8'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Cpath d='M32 12v28M32 14l14 22H32zM18 44h28l-5 8H23z' fill='%23ff4d8d'/%3E%3C/svg%3E">
 <style>
-:root{
-  --mar:#0b2a3f; --mar2:#12405c; --turq:#2fb5b0; --sal:#f4e9d8; --coral:#ff6b4a; --tinta:#10222f; --suave:#5a7080;
-  --radio:18px;
-}
+:root{--negro:#0a0a0a;--gris:#141414;--linea:#2a2a2a;--rosa:#ff4d8d;--rosa2:#f7a8c8;--blanco:#f6eef2;--suave:#a89aa2;
+  --serif:"Cormorant Garamond","Playfair Display",Didot,"Bodoni MT",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--sal);line-height:1.6;-webkit-font-smoothing:antialiased}
+body{background:var(--negro);color:var(--blanco);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{width:min(1080px,92%);margin-inline:auto}
-:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1100px,90%);margin-inline:auto}
+:focus-visible{outline:2px solid var(--rosa);outline-offset:4px}
+.kicker{font-size:.75rem;letter-spacing:.35em;text-transform:uppercase;color:var(--rosa)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
 
-header.top{position:absolute;inset:0 0 auto 0;z-index:5;padding:22px 0}
-header.top .wrap{display:flex;justify-content:space-between;align-items:center}
-.logo{display:flex;gap:10px;align-items:center;color:#fff;text-decoration:none;font-weight:800;letter-spacing:.02em;font-size:1.15rem}
-.logo svg{width:30px;height:30px}
-.nav a{color:#fff;text-decoration:none;margin-left:22px;font-weight:600;font-size:.95rem;opacity:.9}
-.nav a:hover{opacity:1;text-decoration:underline}
+header{position:fixed;inset:0 0 auto 0;z-index:10;padding:20px 0;background:linear-gradient(#0a0a0a,#0a0a0a00)}
+header .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:var(--serif);font-size:1.5rem;letter-spacing:.3em;text-transform:uppercase;text-decoration:none}
+.logo b{color:var(--rosa);font-weight:500}
+nav a{margin-left:30px;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;text-decoration:none;color:var(--suave);transition:color .2s}
+nav a:hover{color:var(--rosa)}
 
-.hero{position:relative;color:#fff;background:linear-gradient(180deg,var(--mar) 0%,var(--mar2) 70%,#1a5a78 100%);padding:170px 0 150px;overflow:hidden}
-.hero h1{font-size:clamp(2.4rem,6.5vw,4.6rem);line-height:1.05;font-weight:850;max-width:14ch;letter-spacing:-.02em}
-.hero h1 em{font-style:normal;color:var(--turq)}
-.hero p{margin-top:22px;font-size:clamp(1.05rem,2.2vw,1.3rem);max-width:46ch;color:#d6e6ee}
-.btn{display:inline-block;margin-top:34px;background:var(--coral);color:#fff;text-decoration:none;font-weight:700;padding:15px 30px;border-radius:999px;transition:transform .2s,box-shadow .2s;box-shadow:0 8px 24px rgba(255,107,74,.35)}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,107,74,.45)}
-.sol{position:absolute;right:8%;top:130px;width:clamp(90px,16vw,190px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffd9a0 0%,#ff9e6b 60%,transparent 72%);opacity:.9}
-.olas{position:absolute;left:0;bottom:-1px;width:100%;height:110px}
-.olas path{animation:ola 9s ease-in-out infinite alternate}
-.olas path:nth-child(2){animation-duration:13s;animation-direction:alternate-reverse}
-@keyframes ola{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
-.barco{position:absolute;right:14%;bottom:70px;width:clamp(90px,14vw,160px);animation:bal 5s ease-in-out infinite}
-@keyframes bal{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-6px)}}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 0 70px;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 60% 45% at 50% 62%,#ff4d8d33,transparent 70%),var(--negro)}
+.hero h1{font-size:clamp(2.6rem,8vw,6.2rem);letter-spacing:.02em;margin-top:18px}
+.hero h1 em{font-style:italic;color:var(--rosa)}
+.hero p.lema{max-width:44ch;color:var(--suave);margin:18px auto 0;font-size:1.05rem}
+.barco{width:min(980px,96%);margin-top:34px;filter:drop-shadow(0 30px 50px #ff4d8d30);animation:flota 7s ease-in-out infinite}
+@keyframes flota{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-8px) rotate(.6deg)}}
+.btn{display:inline-block;margin-top:30px;border:1px solid var(--rosa);color:var(--blanco);padding:15px 38px;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;transition:background .25s,color .25s}
+.btn:hover{background:var(--rosa);color:var(--negro)}
 
-section{padding:88px 0}
-h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;letter-spacing:-.01em;color:var(--mar)}
-.sub{margin-top:12px;color:var(--suave);max-width:56ch}
+section{padding:110px 0}
+.cab{text-align:center;max-width:620px;margin:0 auto 64px}
+.cab h2{font-size:clamp(2rem,5vw,3.4rem);margin-top:14px}
+.cab p{color:var(--suave);margin-top:16px}
 
-.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:44px}
-.tarjeta{background:#fff;border-radius:var(--radio);padding:30px;box-shadow:0 10px 30px rgba(11,42,63,.08);transition:transform .25s}
-.tarjeta:hover{transform:translateY(-5px)}
-.tarjeta .ico{width:54px;height:54px;border-radius:14px;background:var(--mar);display:grid;place-items:center;margin-bottom:18px}
-.tarjeta .ico svg{width:28px;height:28px;stroke:var(--turq);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tarjeta h3{font-size:1.25rem;color:var(--mar)}
-.tarjeta p{margin-top:8px;color:var(--suave)}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--linea);border:1px solid var(--linea)}
+.exp article{background:var(--negro);padding:46px 34px;transition:background .3s}
+.exp article:hover{background:var(--gris)}
+.exp .n{font-family:var(--serif);font-size:3rem;color:var(--rosa);line-height:1}
+.exp h3{font-size:1.7rem;margin:18px 0 10px}
+.exp p{color:var(--suave)}
 
-.pasos{background:var(--mar);color:#fff}
-.pasos h2{color:#fff}
-.lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;margin-top:44px;counter-reset:p}
-.paso{counter-increment:p}
-.paso::before{content:counter(p);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--turq);color:var(--mar);font-weight:850;font-size:1.2rem;margin-bottom:14px}
-.paso h3{font-size:1.15rem}
-.paso p{color:#c3d8e3;margin-top:6px}
+.barco-sec{background:var(--gris);border-block:1px solid var(--linea)}
+.ficha{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:center}
+.foto{aspect-ratio:4/3;border:1px solid var(--linea);background:var(--negro);display:grid;place-items:center;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:contain}
+.dato{font-family:var(--serif);font-size:clamp(4.5rem,11vw,8rem);line-height:.9;color:var(--rosa)}
+.dato small{font-size:.3em;letter-spacing:.2em;color:var(--blanco);margin-left:8px}
+.ficha h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-top:16px}
+.ficha p{color:var(--suave);margin-top:14px}
 
-.contacto{text-align:center}
-.contacto .sub{margin-inline:auto}
-.caja{margin:36px auto 0;background:#fff;border-radius:var(--radio);padding:34px;max-width:520px;box-shadow:0 10px 30px rgba(11,42,63,.08)}
-.caja a.mail{display:inline-block;margin-top:6px;font-weight:800;font-size:1.25rem;color:var(--mar)}
-.caja small{display:block;margin-top:14px;color:var(--suave)}
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;text-align:center}
+.pasos span{font-family:var(--serif);font-style:italic;font-size:2.4rem;color:var(--rosa)}
+.pasos h3{font-size:1.5rem;margin:6px 0}
+.pasos p{color:var(--suave)}
 
-footer{background:var(--tinta);color:#9db3c0;padding:30px 0;font-size:.9rem}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+.contacto{text-align:center;border-top:1px solid var(--linea)}
+.contacto h2{font-size:clamp(2.2rem,6vw,4.2rem);margin:14px 0 20px}
+.mail{font-family:var(--serif);font-size:clamp(1.4rem,4vw,2.2rem);color:var(--rosa);text-decoration:none;border-bottom:1px solid var(--rosa)}
+.contacto small{display:block;margin-top:28px;color:var(--suave)}
 
-@media (prefers-reduced-motion:reduce){.olas path,.barco{animation:none}html{scroll-behavior:auto}.tarjeta,.btn{transition:none}}
-@media (max-width:640px){.nav{display:none}.hero{padding:140px 0 130px}.barco{right:6%}.sol{right:4%;top:100px}}
+footer{border-top:1px solid var(--linea);padding:28px 0;color:var(--suave);font-size:.78rem;letter-spacing:.15em;text-transform:uppercase}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:760px){nav{display:none}.ficha{grid-template-columns:1fr;gap:34px}section{padding:80px 0}}
+@media (prefers-reduced-motion:reduce){.barco{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<header class="top">
+<header>
   <div class="wrap">
-    <a class="logo" href="#" aria-label="Salty Boat, inicio">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8v32M32 10l17 26H32zM14 44h36l-6 10H20z" fill="#f4e9d8"/></svg>
-      Salty Boat
-    </a>
-    <nav class="nav" aria-label="Principal">
+    <a class="logo" href="#" aria-label="Salty Boat, inicio">Salty<b>Boat</b></a>
+    <nav aria-label="Principal">
       <a href="#experiencias">Experiencias</a>
-      <a href="#como">Cómo funciona</a>
+      <a href="#barco">El barco</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </div>
@@ -96,75 +95,64 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 
 <main>
   <div class="hero">
-    <div class="sol" aria-hidden="true"></div>
-    <div class="wrap">
-      <h1>El mar, <em>a tu ritmo.</em></h1>
-      <p>Excursiones en barco para disfrutar del agua, el sol y buena compañía. Tú eliges el plan; nosotros, el rumbo.</p>
-      <a class="btn" href="#contacto">Quiero saber más</a>
-    </div>
-    <svg class="barco" viewBox="0 0 120 100" aria-hidden="true"><path d="M60 6v58M60 10l34 48H60z" fill="#f4e9d8"/><path d="M60 22L34 58h26z" fill="#2fb5b0"/><path d="M12 70h96l-14 20H28z" fill="#ff6b4a"/></svg>
-    <svg class="olas" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M-60 60 C 200 10, 380 110, 640 60 S 1100 10, 1500 60 V110 H-60Z" fill="#2fb5b0" fill-opacity=".45"/>
-      <path d="M-60 80 C 240 40, 420 120, 720 80 S 1160 40, 1500 80 V110 H-60Z" fill="#f4e9d8"/>
-    </svg>
+    <p class="kicker">Excursiones privadas en barco</p>
+    <h1>El mar, <em>a tu manera</em></h1>
+    <p class="lema">Navega con estilo. Un barco, tu gente y el horizonte para ti solo.</p>
+    <!-- Barco protagonista. FOTO OFICIAL: sustituir img/barco.svg por la foto (p. ej. img/barco.jpg) y cambiar aquí el nombre -->
+    <img class="barco" src="img/barco.svg" alt="Barco de 12 metros de Salty Boat" width="900" height="360">
+    <a class="btn" href="#contacto">Reservar</a>
   </div>
 
   <section id="experiencias">
     <div class="wrap">
-      <h2>Tres maneras de salir a navegar</h2>
-      <p class="sub">Cada excursión se adapta al grupo y al día. Pregúntanos y te contamos las opciones disponibles.</p>
-      <div class="tarjetas">
-        <article class="tarjeta">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12M12 4l6 9h-6M4 18c2 2 4 2 6 0s4-2 6 0 4 2 6 0"/></svg></div>
-          <h3>Paseo en barco</h3>
-          <p>Una salida tranquila para ver la costa desde el agua, bañarse y desconectar.</p>
-        </article>
-        <article class="tarjeta">
-          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="11" r="4"/><path d="M12 2v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4M2 15h20M5 19h14"/></svg></div>
-          <h3>Atardecer</h3>
-          <p>Navegar con la luz dorada de última hora del día. Ideal para parejas y amigos.</p>
-        </article>
-        <article class="tarjeta">
-          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 15c3 0 6 1.8 6 5"/></svg></div>
-          <h3>Grupos y celebraciones</h3>
-          <p>Cumpleaños, despedidas o planes de empresa en el mar. Lo organizamos contigo.</p>
-        </article>
+      <div class="cab">
+        <p class="kicker">Experiencias</p>
+        <h2>Elige tu plan a bordo</h2>
+        <p>Cada salida se adapta al grupo y al día. Pregúntanos y te contamos lo que hay disponible.</p>
+      </div>
+      <div class="exp">
+        <article><div class="n">01</div><h3>Paseo</h3><p>Una salida tranquila para ver la costa desde el agua, bañarse y desconectar.</p></article>
+        <article><div class="n">02</div><h3>Atardecer</h3><p>Navegar con la luz dorada del final del día. Ideal para parejas y amigos.</p></article>
+        <article><div class="n">03</div><h3>Celebraciones</h3><p>Cumpleaños, despedidas o planes de empresa en el mar. Lo organizamos contigo.</p></article>
       </div>
     </div>
   </section>
 
-  <section class="pasos" id="como">
+  <section class="barco-sec" id="barco">
+    <div class="wrap ficha">
+      <div class="foto"><img src="img/barco.svg" alt="Barco de Salty Boat" loading="lazy"></div>
+      <div>
+        <p class="kicker">Nuestro barco</p>
+        <div class="dato">12<small>METROS</small></div>
+        <h2>Espacio y elegancia en el agua</h2>
+        <p>Más detalles del barco, muy pronto.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
     <div class="wrap">
-      <h2>Reservar es fácil</h2>
-      <div class="lista">
-        <div class="paso"><h3>Cuéntanos tu plan</h3><p>Cuántos sois, qué día y qué os apetece hacer.</p></div>
-        <div class="paso"><h3>Te proponemos la salida</h3><p>Te respondemos con las opciones y los detalles.</p></div>
-        <div class="paso"><h3>Sube a bordo</h3><p>Te esperamos en el puerto. Solo falta el bañador.</p></div>
+      <div class="cab"><p class="kicker">Cómo funciona</p><h2>Reservar es sencillo</h2></div>
+      <div class="pasos">
+        <div><span>i.</span><h3>Cuéntanos tu plan</h3><p>Cuántos sois, qué día y qué os apetece.</p></div>
+        <div><span>ii.</span><h3>Te proponemos la salida</h3><p>Te respondemos con opciones y detalles.</p></div>
+        <div><span>iii.</span><h3>Sube a bordo</h3><p>Te esperamos en el puerto. Solo falta el bañador.</p></div>
       </div>
     </div>
   </section>
 
   <section class="contacto" id="contacto">
     <div class="wrap">
-      <h2>¿Hablamos?</h2>
-      <p class="sub">Escríbenos y te respondemos en cuanto podamos.</p>
-      <div class="caja">
-        Correo
-        <br>
-        <!-- PENDIENTE: cambiar por el correo real de Salty Boat -->
-        <a class="mail" href="mailto:hola@saltyboat.es">hola@saltyboat.es</a>
-        <small>Web en construcción: pronto, reservas en línea.</small>
-      </div>
+      <p class="kicker">Contacto</p>
+      <h2>¿Zarpamos?</h2>
+      <!-- PENDIENTE: cambiar por el correo real de Salty Boat -->
+      <a class="mail" href="mailto:hola@saltyboat.es">hola@saltyboat.es</a>
+      <small>Web en construcción · pronto, reservas en línea</small>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 Salty Boat</span>
-    <span>saltyboat.es</span>
-  </div>
-</footer>
+<footer><div class="wrap"><span>© 2026 Salty Boat</span><span>saltyboat.es</span></div></footer>
 
 </body>
 </html>
