@@ -38,9 +38,9 @@ header.solido{background:#fffffff2;backdrop-filter:blur(10px);box-shadow:0 1px 0
 header.solido .logo,header.solido nav a{color:var(--marino)}
 header.solido nav a:hover{color:var(--rosa)}
 
-/* apertura: vídeo a pantalla completa */
+/* apertura: foto a pantalla completa */
 .hero{position:relative;height:100svh;min-height:560px;display:grid;align-items:end;color:#fff;overflow:hidden;background:var(--marino)}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b3a5b66 0%,#0b3a5b00 35%,#0b3a5bcc 100%)}
 .hero .wrap{position:relative;z-index:2;padding-bottom:12vh}
 .hero h1{color:#fff;font-size:clamp(3rem,9.5vw,8rem);max-width:11ch}
@@ -125,8 +125,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <main>
   <div class="hero">
-    <!-- Apertura: vídeo (img/salty-boat.mp4). Si prefieres solo la foto cenital, quita el <video> y usa img/cala.jpg -->
-    <video id="vid" src="img/salty-boat.mp4" poster="img/cala.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <img class="fondo" src="img/cala.jpg" alt="Vista aérea del barco fondeado en una cala de aguas turquesa" fetchpriority="high">
     <div class="wrap">
       <h1>El mar, <em>a tu manera</em></h1>
       <p>Excursiones privadas en barco. Un barco, tu gente y el horizonte para vosotros.</p>
@@ -176,11 +175,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </div>
   </div>
   <div class="rejilla">
-    <img class="ancha" src="img/cala.jpg" alt="Vista aérea del barco fondeado en una cala de aguas turquesa" loading="lazy">
-    <img src="img/cubierta.jpg" alt="Solárium del barco con colchonetas, tobogán rosa y remos" loading="lazy">
+    <img class="ancha" src="img/cubierta.jpg" alt="Solárium del barco con colchonetas, tobogán rosa y remos" loading="lazy">
     <img src="img/barco-proa.jpg" alt="Barco visto desde arriba con el toldo y las tablas de paddle surf" loading="lazy">
     <img src="img/solarium.jpg" alt="Zona de solárium en la popa del barco" loading="lazy">
-    <img src="img/barco-cenital-2.jpg" alt="Barco visto desde arriba con bañistas y tablas de paddle surf" loading="lazy">
+    <img class="ancha" src="img/barco-cenital-2.jpg" alt="Barco visto desde arriba con bañistas y tablas de paddle surf" loading="lazy">
   </div>
 
   <section>
@@ -212,8 +210,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 const cab=document.getElementById('cab');
 const f=()=>cab.classList.toggle('solido',scrollY>60);
 f();addEventListener('scroll',f,{passive:true});
-const v=document.getElementById('vid');
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause()}
 </script>
 </body>
 </html>
