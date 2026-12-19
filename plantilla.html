@@ -78,10 +78,13 @@ section{padding:120px 0}
 
 /* experiencias */
 .exp{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #1b32471f}
-.exp article{padding:50px 32px;border-right:1px solid #1b32471f;border-bottom:1px solid #1b32471f;margin:0 -1px -1px 0;transition:background .35s,color .35s}
-.exp article:hover{background:var(--azul);}
-.exp article:hover h3,.exp article:hover p{color:#fff}
-.exp article:hover p{color:#c9d6e0}
+.exp a{display:block;text-decoration:none;padding:50px 32px;border-right:1px solid #1b32471f;border-bottom:1px solid #1b32471f;margin:0 -1px -1px 0;transition:background .35s,color .35s}
+.exp a:hover{background:var(--azul);}
+.exp a:hover h3,.exp a:hover p{color:#fff}
+.exp a:hover p{color:#c9d6e0}
+.exp .h{font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;color:var(--azul);margin:0 0 14px}
+.exp a:hover .h{color:var(--rosa-suave)}
+.exp .mas{display:block;margin-top:22px;font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;color:var(--rosa)}
 .exp .n{font-size:.8rem;letter-spacing:.3em;color:var(--rosa)}
 .exp h3{font-size:1.8rem;margin:16px 0 12px;transition:color .35s}
 .exp p{color:var(--suave);font-size:.98rem;transition:color .35s}
@@ -105,6 +108,69 @@ section{padding:120px 0}
 .ficha figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .ficha figure::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--rosa);z-index:-1}
 
+/* actividades */
+.act:nth-of-type(odd){background:var(--marfil)}
+.act:nth-of-type(even){background:var(--arena)}
+.act .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:center}
+.act.inv .fotos{order:2}
+.fotos img{width:100%;object-fit:cover;height:auto}
+.fotos img:first-child{aspect-ratio:4/3}
+.fotos img+img{aspect-ratio:16/9;margin-top:10px}
+.act h2{font-size:clamp(2rem,4.2vw,3.1rem);margin-top:16px}
+.act .lead{font-size:1.15rem;color:var(--texto)}
+.act p.d{color:var(--suave);margin-top:14px}
+.act .datos{grid-template-columns:repeat(3,1fr)}
+.act .datos strong{font-size:clamp(1.1rem,2.2vw,1.5rem)}
+.acciones.izq{justify-content:flex-start;margin-top:36px}
+.btn.d{border-color:var(--azul);color:var(--azul)}
+.btn.d:hover{background:var(--azul);color:#fff;transform:translateY(-2px)}
+.btn[aria-disabled=true]{opacity:.45}
+.btn.grande{margin-top:34px;padding:19px 46px}
+.exps{padding-bottom:90px}
+
+/* calculador */
+.calc{background:var(--azul);color:#fff}
+.calc .cab h2{color:#fff}.calc .cab p{color:#b9c9d6}
+.caja{max-width:920px;margin:0 auto;border:1px solid #ffffff26;background:#ffffff0a;padding:clamp(22px,4vw,44px);display:grid;gap:32px}
+.caja fieldset{border:0;padding:0;min-width:0}
+.caja legend,.caja .f>span{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:#9fb4c4;margin-bottom:12px;display:block;padding:0}
+.opciones{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.opciones label{position:relative;cursor:pointer;display:block}
+.opciones input{position:absolute;opacity:0;inset:0}
+.opciones .o{display:block;height:100%;border:1px solid #ffffff33;padding:16px 14px;transition:border-color .2s,background .2s}
+.opciones label:hover .o{border-color:#ffffff80}
+.opciones input:checked+.o{border-color:var(--rosa);background:#ff5a9624}
+.opciones input:focus-visible+.o{outline:2px solid var(--rosa);outline-offset:3px}
+.opciones b{display:block;font-weight:400;font-size:1.25rem;line-height:1.2}
+.opciones small{color:#9fb4c4;font-size:.8rem;letter-spacing:.04em}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.caja input[type=date]{width:100%;height:54px;background:transparent;border:1px solid #ffffff33;color:#fff;padding:0 14px;font:inherit;color-scheme:dark}
+.pers{display:flex;align-items:center;border:1px solid #ffffff33;height:54px}
+.pers button{width:54px;height:100%;background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer;transition:background .2s}
+.pers button:hover{background:#ffffff14}
+.pers output{flex:1;text-align:center;font-size:1.25rem}
+.resumen{border-top:1px solid #ffffff26;padding-top:28px;display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+.resumen .t{font-size:clamp(1.2rem,2.6vw,1.6rem);line-height:1.3}
+.resumen .aviso{color:var(--rosa-suave);font-size:.9rem;min-height:1.5em;margin-top:4px}
+
+/* galería */
+.galeria{background:var(--marfil)}
+.filtros{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:-30px 0 40px}
+.filtros button{font:inherit;background:none;border:1px solid #1b324733;color:var(--texto);padding:10px 26px;border-radius:999px;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+.filtros button[aria-pressed=true]{background:var(--azul);color:#fff;border-color:var(--azul)}
+.rejilla{columns:3 280px;column-gap:10px}
+.rejilla button{display:block;width:100%;margin:0 0 10px;padding:0;border:0;background:none;cursor:zoom-in;break-inside:avoid;overflow:hidden}
+.rejilla button[hidden]{display:none}
+.rejilla img{width:100%;height:auto;transition:transform .7s}
+.rejilla button:hover img{transform:scale(1.04)}
+dialog.visor{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;overflow:hidden}
+dialog.visor::backdrop{background:#050f1af0}
+dialog.visor[open]{display:flex;align-items:center;justify-content:center}
+.visor img{max-width:92vw;max-height:88vh;object-fit:contain}
+.visor button{position:fixed;background:#ffffff1a;border:0;color:#fff;width:52px;height:52px;border-radius:50%;font-size:1.8rem;line-height:1;cursor:pointer}
+.visor button:hover{background:#ffffff40}
+.visor .vx{top:18px;right:18px}.visor .vp{left:14px;top:50%;margin-top:-26px}.visor .vn{right:14px;top:50%;margin-top:-26px}
+
 /* dos fotos */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .duo img{width:100%;height:clamp(260px,42vw,560px);object-fit:cover;display:block}
@@ -124,6 +190,7 @@ section{padding:120px 0}
 .contacto p{color:#b9c9d6;max-width:46ch;margin:0 auto}
 .mail{display:inline-block;margin-top:36px;font-size:clamp(1.1rem,2.8vw,1.6rem);letter-spacing:.06em;text-decoration:none;color:#fff;border-bottom:1px solid var(--rosa);padding-bottom:4px;transition:color .25s}
 .mail:hover{color:var(--rosa-suave)}
+.contacto .num{margin-top:22px;color:#fff;letter-spacing:.12em}
 .contacto small{display:block;margin-top:34px;color:#8aa0b2;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase}
 
 footer{background:#091a2a;color:#8aa0b2;padding:30px 0;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase}
@@ -132,12 +199,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 /* barra fija móvil */
 .barra{display:none}
-@media (max-width:1000px){.exp{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1000px){.exp{grid-template-columns:repeat(2,1fr)}.opciones{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.exp{grid-template-columns:1fr}}
 @media (max-width:860px){
   .nav a.l,.nav .pill{display:none}
   section{padding:84px 0}
-  .ficha{grid-template-columns:1fr;gap:56px}
+  .ficha,.act .wrap{grid-template-columns:1fr;gap:48px}
+  .act.inv .fotos{order:0}
+  .campos{grid-template-columns:1fr}
+  .act .datos{grid-template-columns:1fr 1fr}
   .ficha figure::before{inset:14px -10px -14px 10px}
   .barra{display:block;position:fixed;z-index:40;left:0;right:0;bottom:0;padding:12px 5% calc(12px + env(safe-area-inset-bottom));background:#0c2236f2;backdrop-filter:blur(10px)}
   .barra a{display:block;text-align:center;background:var(--rosa);color:#fff;text-decoration:none;border-radius:999px;padding:14px;font-size:.78rem;letter-spacing:.26em;text-transform:uppercase}
@@ -152,10 +222,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="wrap">
     <a class="logo" href="[[home]]" aria-label="Salty Boat">Salty<b>Boat</b></a>
     <nav class="nav" aria-label="[[nav_label]]">
-      <a class="l" href="#experiencias">[[nav_exp]]</a>
+      <a class="l" href="#actividades">[[nav_exp]]</a>
+      <a class="l" href="#reserva">[[nav_calc]]</a>
+      <a class="l" href="#galeria">[[nav_gal]]</a>
       <a class="l" href="#barco">[[nav_boat]]</a>
-      <a class="l" href="#como">[[nav_how]]</a>
-      <a class="pill" href="#contacto">[[book]]</a>
+      <a class="pill" href="[[wa_info]]" target="_blank" rel="noopener">[[book]]</a>
       <div class="idiomas" role="group" aria-label="Idioma / Language">
         <a href="[[href_es]]" hreflang="es" lang="es" title="Español" aria-label="Español" [[cur_es]]>
           <svg viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#c60b1e"/><rect y=".5" width="3" height="1" fill="#ffc400"/></svg>
@@ -177,26 +248,50 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <div class="linea"></div>
       <p class="tag">[[tag]]</p>
       <div class="acciones">
-        <a class="btn s" href="#contacto">[[book]]</a>
-        <a class="btn o" href="#experiencias">[[see]]</a>
+        <a class="btn s" href="[[wa_info]]" target="_blank" rel="noopener">[[book]]</a>
+        <a class="btn o" href="#actividades">[[see]]</a>
       </div>
     </div>
     <span class="bajar" aria-hidden="true"></span>
   </div>
 
-  <section id="experiencias">
+  <section id="actividades" class="exps">
     <div class="wrap">
       <div class="cab rv">
         <p class="kicker">[[exp_k]]</p>
         <h2>[[exp_h]]</h2>
         <p>[[exp_p]]</p>
       </div>
-      <div class="exp rv">
-        <article><span class="n">01</span><h3>[[c1_h]]</h3><p>[[c1_p]]</p></article>
-        <article><span class="n">02</span><h3>[[c2_h]]</h3><p>[[c2_p]]</p></article>
-        <article><span class="n">03</span><h3>[[c3_h]]</h3><p>[[c3_p]]</p></article>
-        <article><span class="n">04</span><h3>[[c4_h]]</h3><p>[[c4_p]]</p></article>
+      <div class="exp rv">[[exp_cards]]</div>
+    </div>
+  </section>
+
+  [[acts_html]]
+
+  <section class="calc" id="reserva">
+    <div class="wrap">
+      <div class="cab rv">
+        <p class="kicker">[[calc_k]]</p>
+        <h2>[[calc_h]]</h2>
+        <p>[[calc_p]]</p>
       </div>
+      <form class="caja rv" id="calc" onsubmit="return false" novalidate>
+        <fieldset><legend>[[calc_act]]</legend><div class="opciones">[[calc_opciones]]</div></fieldset>
+        <div class="campos">
+          <label class="f"><span>[[calc_fecha]]</span><input type="date" id="fecha" required></label>
+          <div class="f"><span id="lp">[[calc_pers]]</span>
+            <div class="pers" role="group" aria-labelledby="lp">
+              <button type="button" id="menos" aria-label="-">−</button>
+              <output id="npers" aria-live="polite">2</output>
+              <button type="button" id="mas" aria-label="+">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="resumen">
+          <div><p class="t" id="total"></p><p class="aviso" id="aviso" role="status"></p></div>
+          <a class="btn s" id="enviar" href="#" target="_blank" rel="noopener" aria-disabled="true">[[calc_btn]]</a>
+        </div>
+      </form>
     </div>
   </section>
 
@@ -223,20 +318,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </div>
   </section>
 
-  <figure class="banda">
-    <img src="[[base]]img/sant-vicenc.jpg" alt="[[alt_cubierta]]" loading="lazy" data-par>
-    <figcaption><span>[[life_k]]</span>[[life_h]]</figcaption>
-  </figure>
-
-  <figure class="banda">
-    <img src="[[base]]img/delfin.jpg" alt="[[alt_delfin]]" loading="lazy" data-par>
-    <figcaption><span>[[del_k]]</span>[[del_h]]</figcaption>
-  </figure>
-
-  <div class="duo">
-    <figure class="rv"><img src="[[base]]img/cala-clara.jpg" alt="[[alt_clara]]" loading="lazy"></figure>
-    <figure class="rv"><img src="[[base]]img/formentor-aereo.jpg" alt="[[alt_aereo]]" loading="lazy"></figure>
-  </div>
+  <section class="galeria" id="galeria">
+    <div class="wrap">
+      <div class="cab rv">
+        <p class="kicker">[[gal_k]]</p>
+        <h2>[[gal_h]]</h2>
+      </div>
+      <div class="filtros" role="group" aria-label="[[gal_k]]">[[gal_filtros]]</div>
+      <div class="rejilla">[[gal_items]]</div>
+    </div>
+  </section>
 
   <section id="como">
     <div class="wrap">
@@ -255,15 +346,22 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <h2>[[contact_h]]</h2>
       <div class="linea"></div>
       <p>[[contact_p]]</p>
-      <!-- PENDIENTE: cambiar por el correo real de Salty Boat -->
-      <a class="mail" href="mailto:hola@saltyboat.es?subject=[[subject]]">hola@saltyboat.es</a>
+      <a class="btn s grande" href="[[wa_info]]" target="_blank" rel="noopener">[[contact_btn]]</a>
+      <p class="num">[[wa_label]] · [[wa_num]]</p>
       <small>[[note]]</small>
     </div>
   </section>
 </main>
 
 <footer><div class="wrap"><span>© 2026 Salty Boat</span><span>saltyboat.es</span></div><p class="cred">[[creditos]]</p></footer>
-<div class="barra"><a href="#contacto">[[book]]</a></div>
+<dialog class="visor" id="visor" aria-label="[[gal_k]]">
+  <button type="button" class="vx" data-v="x" aria-label="[[cerrar]]">×</button>
+  <button type="button" class="vp" data-v="-1" aria-label="[[ant]]">‹</button>
+  <img alt="" id="vimg">
+  <button type="button" class="vn" data-v="1" aria-label="[[sig]]">›</button>
+</dialog>
+<div class="barra"><a href="[[wa_info]]" target="_blank" rel="noopener">[[book_wa]]</a></div>
+<script>window.SB=[[cfg_json]];</script>
 
 <script>
 const cab=document.getElementById('cab');
@@ -280,6 +378,64 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   const par=()=>{tick=false;const h=innerHeight;ps.forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const p=(r.top+r.height/2-h/2)/h;im.style.transform='translateY('+(p*-6)+'%)'})};
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(par)}},{passive:true});par();
 }
+
+/* galería y visor */
+(()=>{
+  const bs=[...document.querySelectorAll('.rejilla button')],fl=[...document.querySelectorAll('.filtros button')];
+  const v=document.getElementById('visor'),vi=document.getElementById('vimg');let cur=0;
+  fl.forEach(b=>b.addEventListener('click',()=>{fl.forEach(x=>x.setAttribute('aria-pressed',x===b));
+    bs.forEach(x=>x.hidden=!(b.dataset.f==='todo'||x.dataset.g===b.dataset.f))}));
+  const vis=()=>bs.filter(x=>!x.hidden);
+  const show=i=>{const l=vis();cur=(i+l.length)%l.length;const im=l[cur].querySelector('img');vi.src=im.src;vi.alt=im.alt};
+  bs.forEach(b=>b.addEventListener('click',()=>{const l=vis();show(l.indexOf(b));v.showModal()}));
+  v.addEventListener('click',e=>{const d=e.target.dataset.v;if(d==='x'||e.target===v)v.close();else if(d)show(cur+ +d)});
+  v.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+})();
+
+/* calculador */
+(()=>{
+  const C=window.SB,$=id=>document.getElementById(id);
+  const fecha=$('fecha'),n=$('npers'),tot=$('total'),av=$('aviso'),go=$('enviar');
+  const hoy=new Date(),p2=x=>String(x).padStart(2,'0');
+  fecha.min=hoy.getFullYear()+'-'+p2(hoy.getMonth()+1)+'-'+p2(hoy.getDate());
+  let pers=2;
+  const act=()=>document.querySelector('input[name=act]:checked').value;
+  const eur=v=>new Intl.NumberFormat(C.lang==='es'?'es-ES':'en-GB',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(v);
+  function upd(){
+    n.textContent=pers;
+    const a=act(),info=C.acts[a],pr=C.precios[a];
+    let precioTxt='',aviso='',ok=true;
+    if(!fecha.value){aviso=C.js.sel_fecha;ok=false}
+    else{
+      const [y,m,d]=fecha.value.split('-').map(Number),dt=new Date(y,m-1,d);
+      if(dt<new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate())){aviso=C.js.fecha_pasada;ok=false}
+      else if(a==='delfines'&&![1,4].includes(dt.getDay())){aviso=C.js.solo_dias;ok=false}
+    }
+    if(pr==null){tot.textContent=info.nombre+' · '+info.horario;if(ok)aviso=C.js.precio_wa}
+    else{
+      const t=C.tipo==='persona'?pr*pers:pr;
+      tot.textContent=C.js.total_l+': '+eur(t)+(C.tipo==='persona'?C.js.por_persona.replace('{n}',pers).replace('{u}',eur(pr)):'');
+      precioTxt=C.js.precio_est.replace('{p}',eur(t));
+    }
+    av.textContent=aviso;
+    go.setAttribute('aria-disabled',ok?'false':'true');
+    if(ok){
+      const [y,m,d]=fecha.value.split('-').map(Number);
+      const f=new Date(y,m-1,d).toLocaleDateString(C.lang==='es'?'es-ES':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+      const msg=C.msg.replace('{act}',info.nombre).replace('{horario}',info.horario).replace('{fecha}',f).replace('{n}',pers)
+        .replace('{pers}',pers===1?C.pers1:C.persN).replace('{precio}',precioTxt);
+      go.href='https://wa.me/'+C.wa+'?text='+encodeURIComponent(msg);
+    }else go.href='#reserva';
+  }
+  $('menos').onclick=()=>{pers=Math.max(1,pers-1);upd()};
+  $('mas').onclick=()=>{pers=Math.min(C.max,pers+1);upd()};
+  fecha.addEventListener('input',upd);
+  document.querySelectorAll('input[name=act]').forEach(r=>r.addEventListener('change',upd));
+  document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{
+    document.querySelector('input[name=act][value='+a.dataset.pick+']').checked=true;upd()}));
+  go.addEventListener('click',e=>{if(go.getAttribute('aria-disabled')==='true'){e.preventDefault();fecha.focus()}});
+  upd();
+})();
 </script>
 </body>
 </html>

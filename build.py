@@ -1,79 +1,268 @@
 """Genera index.html (español) y en/index.html (inglés) desde plantilla.html.
 
 Uso:  python build.py
-Los textos de cada idioma están abajo. Para cambiar una frase, se cambia aquí y se vuelve a ejecutar.
+Los textos de cada idioma, las actividades y la galería están abajo.
+Para cambiar una frase, un horario o un precio se cambia aquí y se vuelve a ejecutar.
 """
+import html as H
+import json
 import pathlib
+import re
+from urllib.parse import quote
+
+from PIL import Image
 
 RAIZ = pathlib.Path(__file__).parent
 PLANTILLA = (RAIZ / "plantilla.html").read_text(encoding="utf-8")
+
+# ---------------------------------------------------------------- DATOS QUE SE CAMBIAN AQUÍ
+WHATSAPP = "34653658779"          # número de WhatsApp de Salty Boat (con prefijo, sin +)
+WHATSAPP_VISIBLE = "+34 653 658 779"
+
+# PENDIENTE: precios reales. Mientras sea None, el calculador NO muestra importe y dice
+# que el precio se confirma por WhatsApp. Cuando se confirmen, poner la cifra en euros.
+# tipo: "barco" = precio de la salida completa; "persona" = precio por persona.
+PRECIOS = {"delfines": None, "manana": None, "tarde": None, "sunset": None}
+TIPO_PRECIO = "barco"
+MAX_PERSONAS = 12                 # PENDIENTE: capacidad real del barco
+
+# id, horas, duración, fotos
+ACTIVIDADES = [
+    dict(id="delfines", horas="06:00–09:00", dur="3 h", fotos=["delfin", "cala-clara"]),
+    dict(id="manana", horas="10:00–13:00", dur="3 h", fotos=["cap-formentor", "cala"]),
+    dict(id="tarde", horas="13:30–18:30", dur="5 h", fotos=["sant-vicenc", "formentor-aereo"]),
+    dict(id="sunset", horas="19:22", dur=None, fotos=["barco-lateral", "cubierta"]),
+]
+
+# archivo, grupo, texto alternativo ES, EN
+GALERIA = [
+    ("cala", "barco", "Vista aérea del barco fondeado en una cala de aguas turquesa", "Aerial view of the boat anchored in a turquoise cove"),
+    ("barco-cenital", "barco", "Vista aérea del barco: solárium, tobogán rosa y zona de sombra", "Aerial view of the boat: sun deck, pink slide and shaded area"),
+    ("cap-formentor", "mallorca", "Costa azul del Cap de Formentor, en el norte de Mallorca", "Blue coastline of Cap de Formentor in northern Mallorca"),
+    ("barco-lateral", "barco", "El barco fondeado, con toldo y tablas de paddle surf", "The boat at anchor, with an awning and paddle boards"),
+    ("sant-vicenc", "mallorca", "Cala Sant Vicenç, entre acantilados", "Cala Sant Vicenç between cliffs"),
+    ("delfin", "delfines", "Delfín mular nadando cerca de la superficie", "Bottlenose dolphin swimming near the surface"),
+    ("cubierta", "barco", "Solárium del barco con colchonetas, tobogán rosa y remos", "The boat's sun deck with cushions, a pink slide and paddles"),
+    ("cala-clara", "mallorca", "Aguas turquesas y rocas en Cala Clara", "Turquoise water and rocks at Cala Clara"),
+    ("formentor-aereo", "mallorca", "Costa de Formentor vista desde arriba, con veleros fondeados", "Formentor coast from above, with anchored sailboats"),
+]
 
 ES = dict(
     lang="es", locale="es_ES", url="https://www.saltyboat.es/", base="", home="./",
     href_es="./", href_en="en/", cur_es='aria-current="true"', cur_en="",
     title="Salty Boat · Excursiones privadas en barco · Mallorca",
-    desc="Salty Boat: excursiones privadas en barco por Mallorca. Paseos, atardeceres, avistamiento de delfines y celebraciones a bordo.",
-    nav_label="Principal", nav_exp="Experiencias", nav_boat="El barco", nav_how="Cómo funciona", book="Reservar",
-    kicker="Excursiones privadas en barco · Mallorca", tag="El mar, a tu manera.", see="Ver experiencias",
+    desc="Salty Boat: excursiones privadas en barco por Mallorca. Delfines, mañana, tarde y atardecer. Reserva por WhatsApp.",
+    nav_label="Principal", nav_exp="Actividades", nav_calc="Calcula tu salida", nav_gal="Galería", nav_boat="El barco",
+    book="Reservar", book_wa="Reservar por WhatsApp",
+    kicker="Excursiones privadas en barco · Mallorca", tag="El mar, a tu manera.", see="Ver actividades",
     alt_cala="Vista aérea del barco fondeado en una cala de aguas turquesa",
-    exp_k="Experiencias", exp_h="Elige tu plan a bordo",
-    exp_p="Cada salida se adapta al grupo y al día. Pregúntanos y te contamos lo que hay disponible.",
-    c1_h="Paseo", c1_p="Una salida tranquila para ver la costa desde el agua, bañarse y desconectar.",
-    c2_h="Atardecer", c2_p="Navegar con la luz dorada del final del día. Ideal para parejas y amigos.",
-    c3_h="Delfines", c3_p="Salida para avistar delfines en el mar. Depende de la temporada y de la suerte: no se puede garantizar verlos.",
-    c4_h="Celebraciones", c4_p="Cumpleaños, despedidas o planes de empresa en el mar. Lo organizamos contigo.",
+    exp_k="Actividades", exp_h="Elige tu plan a bordo",
+    exp_p="Cuatro salidas, a tu ritmo. Toca la que más te guste para ver los detalles.",
+    mas="Ver más",
     alt_lateral="Costa azul del Cap de Formentor, en el norte de Mallorca, con un islote en el mar", band_k="Norte de Mallorca", band_h="Aguas azules y costas de postal", eslora="12,3 m",
+    calc_k="Calcula tu salida", calc_h="Elige, y te escribimos",
+    calc_p="Escoge la actividad, el día y cuántos sois. Te llevamos a WhatsApp con el mensaje ya redactado.",
+    calc_act="Actividad", calc_fecha="Fecha", calc_pers="Personas", calc_total="Resumen", calc_btn="Reservar por WhatsApp",
     boat_k="El barco", boat_h="Espacio para disfrutar del agua",
     boat_p="Solárium, zona de sombra, tobogán y tablas de paddle surf. Más detalles muy pronto.",
     d1="Eslora", d2h="Solárium", d2="Con colchonetas", d3h="Paddle surf", d3="A bordo", d4h="Tobogán", d4="Para el chapuzón",
     alt_cenital="Vista aérea del barco: solárium con colchonetas, tobogán rosa y zona de sombra",
-    alt_cubierta="Cala Sant Vicenç, con sus acantilados y el mar azul", life_k="Cala Sant Vicenç", life_h="Calas que solo se ven desde el mar", alt_delfin="Delfín mular nadando cerca de la superficie", del_k="Delfines", del_h="Con suerte, te encuentran ellos a ti", alt_clara="Aguas turquesas y rocas en Cala Clara, Cala Sant Vicenç", alt_aereo="Vista aérea de la costa de Formentor con veleros fondeados", creditos="Fotos: Dronepicr (CC BY 3.0), Miquiring (CC BY-SA 4.0), originalpickaxe (CC BY 3.0), Thomas Tolkien (CC BY 2.0) y Kiloueka (CC0), vía Wikimedia Commons. El delfín es una foto ilustrativa.",
+    gal_k="Galería", gal_h="Mallorca desde el agua", f_todo="Todo", f_barco="El barco", f_mallorca="Mallorca",
+    cerrar="Cerrar", ant="Anterior", sig="Siguiente",
+    creditos="Fotos de Mallorca y del delfín: Dronepicr (CC BY 3.0), Miquiring (CC BY-SA 4.0), originalpickaxe (CC BY 3.0), Thomas Tolkien (CC BY 2.0) y Kiloueka (CC0), vía Wikimedia Commons. El delfín es una foto ilustrativa.",
     how_k="Cómo funciona", how_h="Reservar es sencillo",
-    s1_h="Cuéntanos tu plan", s1_p="Cuántos sois, qué día y qué os apetece.",
-    s2_h="Te proponemos la salida", s2_p="Te respondemos con opciones y detalles.",
+    s1_h="Elige tu salida", s1_p="Actividad, día y cuántos sois.",
+    s2_h="Confírmala por WhatsApp", s2_p="Te llevamos al chat con el mensaje ya escrito.",
     s3_h="Sube a bordo", s3_p="Te esperamos en el puerto. Solo falta el bañador.",
     contact_k="Contacto", contact_h="¿Zarpamos?",
-    contact_p="Cuéntanos cuántos sois y qué día queréis salir, y te respondemos con opciones.",
-    subject="Reserva Salty Boat", note="Web en construcción · pronto, reservas en línea",
+    contact_p="Escríbenos por WhatsApp y te respondemos con disponibilidad y detalles.",
+    contact_btn="Escribir por WhatsApp", note="Respondemos por WhatsApp",
+    wa_label="WhatsApp",
+    actividades={
+        "delfines": dict(
+            nombre="Delfines", dias="Lunes y jueves", resumen="Salida de madrugada para buscar delfines en el mar.",
+            lead="Madrugamos para salir cuando el mar suele estar en calma y buscar delfines frente a la costa norte de Mallorca.",
+            texto="Si aparecen, los observamos con respeto y a distancia, sin perseguirlos. Es fauna salvaje: depende de la temporada y de la suerte, y no se puede garantizar verlos. Con o sin delfines, la salida es un buen plan para ver amanecer sobre el mar.",
+            alts=["Delfín mular nadando cerca de la superficie", "Aguas turquesas y rocas en Cala Clara"],
+        ),
+        "manana": dict(
+            nombre="Mañana", dias="Según disponibilidad", resumen="Navegar por la costa y bañarse con la luz suave del día.",
+            lead="Una salida de mañana para recorrer la costa norte, buscar una cala tranquila y bañarse sin prisas.",
+            texto="Navegamos con la luz suave del día, paramos donde el mar invita al baño y disfrutamos del barco: solárium, sombra, tobogán y tablas de paddle surf.",
+            alts=["Costa azul del Cap de Formentor", "Vista aérea del barco fondeado en una cala"],
+        ),
+        "tarde": dict(
+            nombre="Tarde", dias="Según disponibilidad", resumen="La salida más larga: cinco horas para disfrutar sin mirar el reloj.",
+            lead="La salida más larga: cinco horas para navegar sin prisa y quedarse en las calas que más os gusten.",
+            texto="Tiempo de sobra para bañarse, tomar el sol, probar el paddle surf y descubrir rincones de la costa del norte de Mallorca que solo se ven desde el mar.",
+            alts=["Cala Sant Vicenç, entre acantilados", "Costa de Formentor vista desde arriba"],
+        ),
+        "sunset": dict(
+            nombre="Sunset", dias="Según disponibilidad", resumen="Navegar al final del día, con la luz dorada sobre la costa.",
+            lead="Navegar al final del día, con luz dorada sobre la costa y el mar en calma.",
+            texto="Ideal para parejas, amigos o una ocasión especial. Pregúntanos por la hora exacta de la puesta de sol en la fecha que elijas.",
+            alts=["El barco fondeado, con toldo y tablas de paddle surf", "Solárium del barco con colchonetas"],
+        ),
+    },
+    etq_horario="Horario", etq_salida="Salida", etq_dur="Duración", etq_dias="Días", consultar="Consultar", reservar_act="Reservar esta salida", calcular="Calcular",
+    msg_info="Hola, quiero información sobre las excursiones en barco de Salty Boat.",
+    msg_act="Hola, quiero reservar la salida «{act}» ({horario}). ¿Qué disponibilidad hay?",
+    msg_calc="Hola, quiero reservar la salida «{act}» ({horario}) el {fecha} para {n} {pers}.{precio} ¿Está disponible?",
+    pers1="persona", persN="personas",
+    js=dict(
+        sel_fecha="Elige una fecha para continuar.", solo_dias="Los delfines salen los lunes y los jueves. Elige otro día.",
+        precio_wa="El precio te lo confirmamos por WhatsApp.", precio_est=" Precio estimado: {p}.",
+        total_l="Precio estimado", por_persona=" ({n} × {u})", fecha_pasada="Elige una fecha a partir de hoy.",
+    ),
 )
 
 EN = dict(
     lang="en", locale="en_GB", url="https://www.saltyboat.es/en/", base="../", home="./",
     href_es="../", href_en="./", cur_es="", cur_en='aria-current="true"',
     title="Salty Boat · Private boat trips · Mallorca",
-    desc="Salty Boat: private boat trips around Mallorca. Cruises, sunsets, dolphin watching and celebrations on board.",
-    nav_label="Main", nav_exp="Experiences", nav_boat="The boat", nav_how="How it works", book="Book now",
-    kicker="Private boat trips · Mallorca", tag="The sea, your way.", see="See experiences",
+    desc="Salty Boat: private boat trips around Mallorca. Dolphins, morning, afternoon and sunset. Book via WhatsApp.",
+    nav_label="Main", nav_exp="Activities", nav_calc="Plan your trip", nav_gal="Gallery", nav_boat="The boat",
+    book="Book now", book_wa="Book via WhatsApp",
+    kicker="Private boat trips · Mallorca", tag="The sea, your way.", see="See activities",
     alt_cala="Aerial view of the boat anchored in a turquoise cove",
-    exp_k="Experiences", exp_h="Choose your plan on board",
-    exp_p="Every trip is adapted to your group and the day. Ask us and we will tell you what is available.",
-    c1_h="Cruise", c1_p="A relaxed trip to see the coast from the water, swim and switch off.",
-    c2_h="Sunset", c2_p="Sail in the golden light at the end of the day. Ideal for couples and friends.",
-    c3_h="Dolphins", c3_p="A trip to watch for dolphins at sea. It depends on the season and on luck: sightings cannot be guaranteed.",
-    c4_h="Celebrations", c4_p="Birthdays, parties or company outings at sea. We organise it with you.",
+    exp_k="Activities", exp_h="Choose your plan on board",
+    exp_p="Four trips, at your pace. Tap the one you like to see the details.",
+    mas="See more",
     alt_lateral="Blue coastline of Cap de Formentor in northern Mallorca, with a small islet", band_k="North Mallorca", band_h="Blue waters, postcard coastlines", eslora="12.3 m",
+    calc_k="Plan your trip", calc_h="Choose, and we will message you",
+    calc_p="Pick the activity, the day and how many of you there are. We take you to WhatsApp with the message already written.",
+    calc_act="Activity", calc_fecha="Date", calc_pers="Guests", calc_total="Summary", calc_btn="Book via WhatsApp",
     boat_k="The boat", boat_h="Space to enjoy the water",
     boat_p="Sun deck, shaded area, slide and paddle boards. More details coming soon.",
     d1="Length", d2h="Sun deck", d2="With cushions", d3h="Paddle board", d3="On board", d4h="Slide", d4="For a splash",
     alt_cenital="Aerial view of the boat: sun deck with cushions, pink slide and shaded area",
-    alt_cubierta="Cala Sant Vicenç, with its cliffs and blue sea", life_k="Cala Sant Vicenç", life_h="Coves you only see from the sea", alt_delfin="Bottlenose dolphin swimming near the surface", del_k="Dolphins", del_h="With luck, they find you", alt_clara="Turquoise water and rocks at Cala Clara, Cala Sant Vicenç", alt_aereo="Aerial view of the Formentor coast with anchored sailboats", creditos="Photos: Dronepicr (CC BY 3.0), Miquiring (CC BY-SA 4.0), originalpickaxe (CC BY 3.0), Thomas Tolkien (CC BY 2.0) and Kiloueka (CC0), via Wikimedia Commons. The dolphin is an illustrative photo.",
+    gal_k="Gallery", gal_h="Mallorca from the water", f_todo="All", f_barco="The boat", f_mallorca="Mallorca",
+    cerrar="Close", ant="Previous", sig="Next",
+    creditos="Photos of Mallorca and the dolphin: Dronepicr (CC BY 3.0), Miquiring (CC BY-SA 4.0), originalpickaxe (CC BY 3.0), Thomas Tolkien (CC BY 2.0) and Kiloueka (CC0), via Wikimedia Commons. The dolphin is an illustrative photo.",
     how_k="How it works", how_h="Booking is simple",
-    s1_h="Tell us your plan", s1_p="How many of you, which day and what you feel like doing.",
-    s2_h="We suggest the trip", s2_p="We reply with options and details.",
+    s1_h="Choose your trip", s1_p="Activity, day and how many of you.",
+    s2_h="Confirm on WhatsApp", s2_p="We take you to the chat with the message already written.",
     s3_h="Come aboard", s3_p="We will meet you at the port. Just bring your swimsuit.",
     contact_k="Contact", contact_h="Ready to sail?",
-    contact_p="Tell us how many of you there are and which day you would like to go, and we will reply with options.",
-    subject="Salty Boat booking", note="Website under construction · online booking coming soon",
+    contact_p="Message us on WhatsApp and we will reply with availability and details.",
+    contact_btn="Message us on WhatsApp", note="We reply on WhatsApp",
+    wa_label="WhatsApp",
+    actividades={
+        "delfines": dict(
+            nombre="Dolphins", dias="Mondays and Thursdays", resumen="An early-morning trip to look for dolphins at sea.",
+            lead="We set off early, when the sea is usually calm, to look for dolphins off the north coast of Mallorca.",
+            texto="If they appear, we watch them respectfully and from a distance, never chasing them. They are wild animals: it depends on the season and on luck, and sightings cannot be guaranteed. With or without dolphins, it is a lovely way to watch the sunrise over the sea.",
+            alts=["Bottlenose dolphin swimming near the surface", "Turquoise water and rocks at Cala Clara"],
+        ),
+        "manana": dict(
+            nombre="Morning", dias="Subject to availability", resumen="Cruise the coast and swim in the soft morning light.",
+            lead="A morning trip along the north coast, finding a quiet cove and swimming without hurry.",
+            texto="We sail in the soft light of the day, stop where the sea invites a swim and enjoy the boat: sun deck, shade, slide and paddle boards.",
+            alts=["Blue coastline of Cap de Formentor", "Aerial view of the boat anchored in a cove"],
+        ),
+        "tarde": dict(
+            nombre="Afternoon", dias="Subject to availability", resumen="The longest trip: five hours to enjoy without watching the clock.",
+            lead="The longest trip: five hours to sail unhurried and stay in the coves you like most.",
+            texto="Plenty of time to swim, sunbathe, try paddle boarding and discover corners of Mallorca's north coast that you only see from the sea.",
+            alts=["Cala Sant Vicenç between cliffs", "Formentor coast from above"],
+        ),
+        "sunset": dict(
+            nombre="Sunset", dias="Subject to availability", resumen="Sail at the end of the day, in golden light over the coast.",
+            lead="Sail at the end of the day, with golden light over the coast and a calm sea.",
+            texto="Ideal for couples, friends or a special occasion. Ask us for the exact sunset time on the date you choose.",
+            alts=["The boat at anchor, with an awning and paddle boards", "The boat's sun deck with cushions"],
+        ),
+    },
+    etq_horario="Time", etq_salida="Departure", etq_dur="Duration", etq_dias="Days", consultar="Ask us", reservar_act="Book this trip", calcular="Calculate",
+    msg_info="Hi, I would like information about Salty Boat's boat trips.",
+    msg_act="Hi, I would like to book the \"{act}\" trip ({horario}). What availability do you have?",
+    msg_calc="Hi, I would like to book the \"{act}\" trip ({horario}) on {fecha} for {n} {pers}.{precio} Is it available?",
+    pers1="guest", persN="guests",
+    js=dict(
+        sel_fecha="Choose a date to continue.", solo_dias="Dolphin trips run on Mondays and Thursdays. Please choose another day.",
+        precio_wa="We will confirm the price on WhatsApp.", precio_est=" Estimated price: {p}.",
+        total_l="Estimated price", por_persona=" ({n} × {u})", fecha_pasada="Choose a date from today onwards.",
+    ),
 )
 
 
-def generar(textos, destino):
+# ---------------------------------------------------------------- piezas de HTML
+def wa(texto):
+    return "https://wa.me/%s?text=%s" % (WHATSAPP, quote(texto, safe=""))
+
+
+_tam = {}
+def img(nombre, alt, base, lazy=True, extra=""):
+    if nombre not in _tam:
+        with Image.open(RAIZ / "img" / (nombre + ".jpg")) as im:
+            _tam[nombre] = im.size
+    w, h = _tam[nombre]
+    return '<img src="%simg/%s.jpg" width="%d" height="%d" alt="%s"%s%s>' % (
+        base, nombre, w, h, H.escape(alt, quote=True), ' loading="lazy" decoding="async"' if lazy else "", extra)
+
+
+def horario_txt(a, t):
+    return a["horas"] if a["id"] != "sunset" else "%s %s" % (t["etq_salida"].lower(), a["horas"])
+
+
+def piezas(t):
+    base = t["base"]
+    acts = t["actividades"]
+    tarjetas, bloques, opciones = [], [], []
+    for i, a in enumerate(ACTIVIDADES, 1):
+        x = acts[a["id"]]
+        hor = horario_txt(a, t)
+        tarjetas.append(
+            '<a href="#%s" data-card="%s"><span class="n">0%d</span><h3>%s</h3><p class="h">%s</p><p>%s</p><span class="mas">%s →</span></a>'
+            % (a["id"], a["id"], i, x["nombre"], H.escape(hor), x["resumen"], t["mas"]))
+        dur = a["dur"] or t["consultar"]
+        etq_h = t["etq_salida"] if a["id"] == "sunset" else t["etq_horario"]
+        datos = ('<div class="datos"><div><strong>%s</strong><span>%s</span></div><div><strong>%s</strong><span>%s</span></div>'
+                 '<div><strong>%s</strong><span>%s</span></div></div>') % (a["horas"], etq_h, dur, t["etq_dur"], x["dias"], t["etq_dias"])
+        fotos = "".join(img(f, x["alts"][k], base) for k, f in enumerate(a["fotos"]))
+        msg = t["msg_act"].format(act=x["nombre"], horario=hor)
+        bloques.append(
+            '<section class="act%s" id="%s"><div class="wrap"><div class="fotos rv">%s</div><div class="rv">'
+            '<p class="kicker">0%d · %s</p><h2>%s</h2><div class="linea"></div><p class="lead">%s</p><p class="d">%s</p>%s'
+            '<div class="acciones izq"><a class="btn s" href="%s" target="_blank" rel="noopener">%s</a>'
+            '<a class="btn d" href="#reserva" data-pick="%s">%s</a></div></div></div></section>'
+            % (" inv" if i % 2 == 0 else "", a["id"], fotos, i, H.escape(hor), x["nombre"], x["lead"], x["texto"], datos,
+               wa(msg), t["reservar_act"], a["id"], t["calcular"]))
+        opciones.append(
+            '<label><input type="radio" name="act" value="%s"%s><span class="o"><b>%s</b><small>%s</small></span></label>'
+            % (a["id"], " checked" if i == 1 else "", x["nombre"], H.escape(hor)))
+    filtros = "".join('<button type="button" data-f="%s" aria-pressed="%s">%s</button>' % (k, "true" if k == "todo" else "false", t["f_" + k])
+                      for k in ("todo", "barco", "mallorca"))
+    items = []
+    for n, (f, grupo, alt_es, alt_en) in enumerate(GALERIA):
+        alt = alt_es if t["lang"] == "es" else alt_en
+        g = "barco" if grupo == "barco" else "mallorca"
+        items.append('<button type="button" data-g="%s" data-i="%d" aria-label="%s">%s</button>' % (g, n, H.escape(alt, quote=True), img(f, alt, base)))
+    cfg = dict(
+        wa=WHATSAPP, lang=t["lang"], precios=PRECIOS, tipo=TIPO_PRECIO, max=MAX_PERSONAS,
+        pers1=t["pers1"], persN=t["persN"], msg=t["msg_calc"], js=t["js"],
+        acts={a["id"]: dict(nombre=acts[a["id"]]["nombre"], horario=horario_txt(a, t)) for a in ACTIVIDADES},
+        total_pers=t["calc_pers"],
+    )
+    return dict(
+        exp_cards="".join(tarjetas), acts_html="".join(bloques), calc_opciones="".join(opciones),
+        gal_filtros=filtros, gal_items="".join(items),
+        wa_info=wa(t["msg_info"]), wa_info_attr=wa(t["msg_info"]),
+        cfg_json=json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/"),
+        gal_json=json.dumps([[f, (a_es if t["lang"] == "es" else a_en)] for f, _, a_es, a_en in GALERIA], ensure_ascii=False),
+        wa_num=WHATSAPP_VISIBLE, max_pers=str(MAX_PERSONAS),
+    )
+
+
+def generar(t, destino):
+    textos = {k: v for k, v in t.items() if isinstance(v, str)}
+    textos.update(piezas(t))
     html = PLANTILLA
     for clave, valor in textos.items():
         html = html.replace("[[%s]]" % clave, valor)
-    sobran = [p for p in set(__import__("re").findall(r"\[\[(\w+)\]\]", html))]
+    sobran = set(re.findall(r"\[\[(\w+)\]\]", html))
     if sobran:
-        raise SystemExit("Faltan textos en %s: %s" % (destino, ", ".join(sobran)))
+        raise SystemExit("Faltan textos en %s: %s" % (destino, ", ".join(sorted(sobran))))
     ruta = RAIZ / destino
     ruta.parent.mkdir(exist_ok=True)
     ruta.write_text(html, encoding="utf-8", newline="\n")
