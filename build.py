@@ -33,8 +33,8 @@ MAX_PERSONAS = 11                 # máximo de personas a bordo
 ACTIVIDADES = [
     dict(id="delfines", horas="06:00–09:00", dur="3 h", fotos=["delfin", "cala-clara"]),
     dict(id="manana", horas="10:00–13:00", dur="3 h", fotos=["cap-formentor", "cala"]),
-    dict(id="tarde", horas="13:30–18:30", dur="5 h", fotos=["sant-vicenc", "formentor-aereo"]),
-    dict(id="sunset", horas="19:22", dur=None, fotos=["barco-lateral", "cubierta"]),
+    dict(id="tarde", horas="13:30–18:30", dur="5 h", fotos=["sant-vicenc", "barco-lateral"]),
+    dict(id="sunset", horas="19:22", dur=None, fotos=["sunset", "cubierta"]),
 ]
 
 # archivo, grupo, texto alternativo ES, EN
@@ -46,6 +46,7 @@ GALERIA = [
     ("sant-vicenc", "mallorca", "Cala Sant Vicenç, entre acantilados", "Cala Sant Vicenç between cliffs"),
     ("delfin", "delfines", "Delfín mular nadando cerca de la superficie", "Bottlenose dolphin swimming near the surface"),
     ("cubierta", "barco", "Solárium del barco con colchonetas, tobogán rosa y remos", "The boat's sun deck with cushions, a pink slide and paddles"),
+    ("sunset", "mallorca", "Puesta de sol sobre el mar en Mallorca", "Sun setting over the sea in Mallorca"),
     ("cala-clara", "mallorca", "Aguas turquesas y rocas en Cala Clara", "Turquoise water and rocks at Cala Clara"),
     ("formentor-aereo", "mallorca", "Costa de Formentor vista desde arriba, con veleros fondeados", "Formentor coast from above, with anchored sailboats"),
 ]
@@ -98,13 +99,13 @@ ES = dict(
             nombre="Tarde", dias="Según disponibilidad", resumen="La salida más larga: cinco horas para disfrutar sin mirar el reloj.",
             lead="La salida más larga: cinco horas para navegar sin prisa y quedarse en las calas que más os gusten.",
             texto="Tiempo de sobra para bañarse, tomar el sol, probar el paddle surf y descubrir rincones de la costa del norte de Mallorca que solo se ven desde el mar.",
-            alts=["Cala Sant Vicenç, entre acantilados", "Costa de Formentor vista desde arriba"],
+            alts=["Cala Sant Vicenç, entre acantilados", "El barco fondeado, con toldo y tablas de paddle surf"],
         ),
         "sunset": dict(
             nombre="Sunset", dias="Según disponibilidad", resumen="Navegar al final del día, con la luz dorada sobre la costa.",
             lead="Navegar al final del día, con luz dorada sobre la costa y el mar en calma.",
             texto="Ideal para parejas, amigos o una ocasión especial. Pregúntanos por la hora exacta de la puesta de sol en la fecha que elijas.",
-            alts=["El barco fondeado, con toldo y tablas de paddle surf", "Solárium del barco con colchonetas"],
+            alts=["Puesta de sol sobre el mar en Mallorca", "Solárium del barco con colchonetas"],
         ),
     },
     precio_fijo="{b} € la salida", precio_inc="{b} € hasta {i} personas · +{e} € por persona extra (máx. {m})", etq_precio="Precio", etq_horario="Horario", etq_salida="Salida", etq_dur="Duración", etq_dias="Días", consultar="Consultar", reservar_act="Reservar esta salida", calcular="Calcular",
@@ -167,13 +168,13 @@ EN = dict(
             nombre="Afternoon", dias="Subject to availability", resumen="The longest trip: five hours to enjoy without watching the clock.",
             lead="The longest trip: five hours to sail unhurried and stay in the coves you like most.",
             texto="Plenty of time to swim, sunbathe, try paddle boarding and discover corners of Mallorca's north coast that you only see from the sea.",
-            alts=["Cala Sant Vicenç between cliffs", "Formentor coast from above"],
+            alts=["Cala Sant Vicenç between cliffs", "The boat at anchor, with an awning and paddle boards"],
         ),
         "sunset": dict(
             nombre="Sunset", dias="Subject to availability", resumen="Sail at the end of the day, in golden light over the coast.",
             lead="Sail at the end of the day, with golden light over the coast and a calm sea.",
             texto="Ideal for couples, friends or a special occasion. Ask us for the exact sunset time on the date you choose.",
-            alts=["The boat at anchor, with an awning and paddle boards", "The boat's sun deck with cushions"],
+            alts=["Sun setting over the sea in Mallorca", "The boat's sun deck with cushions"],
         ),
     },
     precio_fijo="€{b} per trip", precio_inc="€{b} up to {i} guests · +€{e} per extra guest (max. {m})", etq_precio="Price", etq_horario="Time", etq_salida="Departure", etq_dur="Duration", etq_dias="Days", consultar="Ask us", reservar_act="Book this trip", calcular="Calculate",
@@ -243,11 +244,12 @@ def piezas(t):
             % (a["id"], " checked" if i == 1 else "", x["nombre"], H.escape(hor)))
     filtros = "".join('<button type="button" data-f="%s" aria-pressed="%s">%s</button>' % (k, "true" if k == "todo" else "false", t["f_" + k])
                       for k in ("todo", "barco", "mallorca"))
-    items = []
+    items, minis = [], []
     for n, (f, grupo, alt_es, alt_en) in enumerate(GALERIA):
         alt = alt_es if t["lang"] == "es" else alt_en
         g = "barco" if grupo == "barco" else "mallorca"
-        items.append('<button type="button" data-g="%s" data-i="%d" aria-label="%s">%s</button>' % (g, n, H.escape(alt, quote=True), img(f, alt, base)))
+        items.append('<figure class="sl" data-g="%s">%s</figure>' % (g, img(f, alt, base, lazy=n > 0)))
+        minis.append('<button type="button" data-g="%s" aria-label="%s"><img src="%simg/%s.jpg" alt="" loading="lazy" decoding="async"></button>' % (g, H.escape(alt, quote=True), base, f))
     cfg = dict(
         wa=WHATSAPP, lang=t["lang"], precios=PRECIOS, max=MAX_PERSONAS,
         pers1=t["pers1"], persN=t["persN"], msg=t["msg_calc"], js=t["js"],
@@ -256,7 +258,7 @@ def piezas(t):
     )
     return dict(
         exp_cards="".join(tarjetas), acts_html="".join(bloques), calc_opciones="".join(opciones),
-        gal_filtros=filtros, gal_items="".join(items),
+        gal_filtros=filtros, gal_items="".join(items), gal_minis="".join(minis),
         wa_info=wa(t["msg_info"]), wa_info_attr=wa(t["msg_info"]),
         cfg_json=json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/"),
         gal_json=json.dumps([[f, (a_es if t["lang"] == "es" else a_en)] for f, _, a_es, a_en in GALERIA], ensure_ascii=False),

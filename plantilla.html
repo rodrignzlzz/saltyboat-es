@@ -160,19 +160,25 @@ section{padding:120px 0}
 .filtros{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:-30px 0 40px}
 .filtros button{font:inherit;background:none;border:1px solid #1b324733;color:var(--texto);padding:10px 26px;border-radius:999px;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
 .filtros button[aria-pressed=true]{background:var(--azul);color:#fff;border-color:var(--azul)}
-.rejilla{columns:3 280px;column-gap:10px}
-.rejilla button{display:block;width:100%;margin:0 0 10px;padding:0;border:0;background:none;cursor:zoom-in;break-inside:avoid;overflow:hidden}
-.rejilla button[hidden]{display:none}
-.rejilla img{width:100%;height:auto;transition:transform .7s}
-.rejilla button:hover img{transform:scale(1.04)}
-dialog.visor{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;overflow:hidden}
-dialog.visor::backdrop{background:#050f1af0}
-dialog.visor[open]{display:flex;align-items:center;justify-content:center}
-.visor img{max-width:92vw;max-height:88vh;object-fit:contain}
-.visor button{position:fixed;background:#ffffff1a;border:0;color:#fff;width:52px;height:52px;border-radius:50%;font-size:1.8rem;line-height:1;cursor:pointer}
-.visor button:hover{background:#ffffff40}
-.visor .vx{top:18px;right:18px}.visor .vp{left:14px;top:50%;margin-top:-26px}.visor .vn{right:14px;top:50%;margin-top:-26px}
 
+.slider{position:relative}
+.pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--r,22px);box-shadow:0 30px 70px -30px #0c223699;outline-offset:6px}
+.pista::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:start;height:clamp(300px,64vw,720px)}
+.sl[hidden]{display:none}
+.sl img{width:100%;height:100%;object-fit:cover}
+.fl{position:absolute;top:50%;margin-top:-28px;width:56px;height:56px;border-radius:50%;border:1px solid #ffffff66;background:#0c223666;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font-size:2rem;line-height:1;cursor:pointer;transition:background .2s,transform .2s;display:grid;place-items:center;padding:0 0 4px}
+.fl:hover{background:var(--rosa);transform:scale(1.07)}
+.fa{left:18px}.fs{right:18px}
+.cuenta{position:absolute;right:18px;bottom:16px;margin:0;padding:6px 16px;border-radius:999px;background:#0c223680;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:.78rem;letter-spacing:.18em}
+.mini{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin-top:14px;padding:4px 2px;position:relative}
+.mini::-webkit-scrollbar{display:none}
+.mini button{flex:0 0 auto;width:104px;height:70px;padding:0;border:2px solid transparent;border-radius:14px;overflow:hidden;cursor:pointer;opacity:.6;background:none;transition:opacity .2s,border-color .2s}
+.mini button[hidden]{display:none}
+.mini button:hover{opacity:1}
+.mini button[aria-current=true]{opacity:1;border-color:var(--rosa)}
+.mini img{width:100%;height:100%;object-fit:cover}
+@media(max-width:700px){.fl{width:44px;height:44px;font-size:1.6rem;margin-top:-22px}.fa{left:10px}.fs{right:10px}.mini button{width:84px;height:58px}}
 /* dos fotos */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .duo img{width:100%;height:clamp(260px,42vw,560px);object-fit:cover;display:block}
@@ -237,8 +243,6 @@ header.solido{border-bottom:1px solid #ffffff1f}
 .opciones .o{border-radius:var(--r2);background:#ffffff0d}
 .caja input[type=date],.pers{border-radius:var(--r2);background:#ffffff0d}
 .pers button{border-radius:var(--r2)}
-.rejilla button{border-radius:var(--r2)}
-.visor img{border-radius:var(--r2)}
 .contacto .btn.grande{box-shadow:0 14px 40px -14px var(--rosa)}
 @media (max-width:860px){
   .barra{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:8px;border-radius:999px;background:#0c223699;-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid #ffffff2e;box-shadow:0 14px 40px -14px #000a}
@@ -357,7 +361,13 @@ header.solido{border-bottom:1px solid #ffffff1f}
         <h2>[[gal_h]]</h2>
       </div>
       <div class="filtros" role="group" aria-label="[[gal_k]]">[[gal_filtros]]</div>
-      <div class="rejilla">[[gal_items]]</div>
+      <div class="slider" role="region" aria-roledescription="carousel" aria-label="[[gal_k]]">
+        <div class="pista" tabindex="0">[[gal_items]]</div>
+        <button type="button" class="fl fa" aria-label="[[ant]]">‹</button>
+        <button type="button" class="fl fs" aria-label="[[sig]]">›</button>
+        <p class="cuenta" id="cuenta" aria-live="polite"></p>
+      </div>
+      <div class="mini">[[gal_minis]]</div>
     </div>
   </section>
 
@@ -386,12 +396,6 @@ header.solido{border-bottom:1px solid #ffffff1f}
 </main>
 
 <footer><div class="wrap"><span>© 2026 Salty Boat</span><span>saltyboat.es</span></div><p class="cred">[[creditos]]</p></footer>
-<dialog class="visor" id="visor" aria-label="[[gal_k]]">
-  <button type="button" class="vx" data-v="x" aria-label="[[cerrar]]">×</button>
-  <button type="button" class="vp" data-v="-1" aria-label="[[ant]]">‹</button>
-  <img alt="" id="vimg">
-  <button type="button" class="vn" data-v="1" aria-label="[[sig]]">›</button>
-</dialog>
 <div class="barra"><a href="[[wa_info]]" target="_blank" rel="noopener">[[book_wa]]</a></div>
 <script>window.SB=[[cfg_json]];</script>
 
@@ -411,17 +415,32 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(par)}},{passive:true});par();
 }
 
-/* galería y visor */
+/* galería */
 (()=>{
-  const bs=[...document.querySelectorAll('.rejilla button')],fl=[...document.querySelectorAll('.filtros button')];
-  const v=document.getElementById('visor'),vi=document.getElementById('vimg');let cur=0;
-  fl.forEach(b=>b.addEventListener('click',()=>{fl.forEach(x=>x.setAttribute('aria-pressed',x===b));
-    bs.forEach(x=>x.hidden=!(b.dataset.f==='todo'||x.dataset.g===b.dataset.f))}));
-  const vis=()=>bs.filter(x=>!x.hidden);
-  const show=i=>{const l=vis();cur=(i+l.length)%l.length;const im=l[cur].querySelector('img');vi.src=im.src;vi.alt=im.alt};
-  bs.forEach(b=>b.addEventListener('click',()=>{const l=vis();show(l.indexOf(b));v.showModal()}));
-  v.addEventListener('click',e=>{const d=e.target.dataset.v;if(d==='x'||e.target===v)v.close();else if(d)show(cur+ +d)});
-  v.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+  const pista=document.querySelector('.pista'),sl=[...pista.children],th=[...document.querySelectorAll('.mini button')],
+        fl=[...document.querySelectorAll('.filtros button')],cu=document.getElementById('cuenta');
+  const vis=()=>sl.filter(x=>!x.hidden),w=()=>pista.clientWidth;
+  let cur=0;const idx=()=>cur;
+  const ir=(i,suave=true)=>{const n=vis().length;i=(i+n)%n;cur=i;marca();pista.scrollTo({left:i*w(),behavior:suave?'smooth':'auto'})};
+  function marca(){
+    const v=vis(),i=Math.min(cur,v.length-1);
+    cu.textContent=(i+1)+' / '+v.length;
+    th.forEach((t,k)=>t.setAttribute('aria-current',sl[k]===v[i]));
+    const a=th.find(t=>t.getAttribute('aria-current')==='true');
+    if(a)a.parentElement.scrollTo({left:a.offsetLeft-a.parentElement.clientWidth/2+a.clientWidth/2,behavior:'smooth'});
+  }
+  let tk=0;pista.addEventListener('scroll',()=>{clearTimeout(tk);tk=setTimeout(()=>{const n=Math.round(pista.scrollLeft/w());if(n!==cur){cur=n;marca()}},140)},{passive:true});
+  document.querySelector('.fa').onclick=()=>ir(idx()-1);
+  document.querySelector('.fs').onclick=()=>ir(idx()+1);
+  pista.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();ir(idx()+1)}if(e.key==='ArrowLeft'){e.preventDefault();ir(idx()-1)}});
+  th.forEach((t,k)=>t.addEventListener('click',()=>ir(vis().indexOf(sl[k]))));
+  fl.forEach(b=>b.addEventListener('click',()=>{
+    fl.forEach(x=>x.setAttribute('aria-pressed',x===b));
+    sl.forEach((x,k)=>{x.hidden=th[k].hidden=!(b.dataset.f==='todo'||x.dataset.g===b.dataset.f)});
+    ir(0,false);marca();
+  }));
+  addEventListener('resize',()=>ir(idx(),false));
+  marca();
 })();
 
 /* calculador */
