@@ -105,6 +105,11 @@ section{padding:120px 0}
 .ficha figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .ficha figure::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--rosa);z-index:-1}
 
+/* dos fotos */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.duo img{width:100%;height:clamp(260px,42vw,560px);object-fit:cover;display:block}
+@media(max-width:700px){.duo{grid-template-columns:1fr}}
+
 /* pasos */
 .pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:50px}
 .pasos div{text-align:center}
@@ -122,6 +127,7 @@ section{padding:120px 0}
 .contacto small{display:block;margin-top:34px;color:#8aa0b2;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase}
 
 footer{background:#091a2a;color:#8aa0b2;padding:30px 0;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase}
+footer .cred{max-width:1160px;margin:18px auto 0;padding:0 5%;font-size:.66rem;letter-spacing:.06em;text-transform:none;line-height:1.7;color:#6f879a}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 /* barra fija móvil */
@@ -195,8 +201,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </section>
 
   <figure class="banda">
-    <img src="[[base]]img/barco-lateral.jpg" alt="[[alt_lateral]]" loading="lazy" data-par>
-    <figcaption><span>Salty Boat</span>[[band_h]]</figcaption>
+    <img src="[[base]]img/cap-formentor.jpg" alt="[[alt_lateral]]" loading="lazy" data-par>
+    <figcaption><span>[[band_k]]</span>[[band_h]]</figcaption>
   </figure>
 
   <section class="barco" id="barco">
@@ -207,7 +213,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <div class="linea"></div>
         <p class="d">[[boat_p]]</p>
         <div class="datos">
-          <div><strong>12 m</strong><span>[[d1]]</span></div>
+          <div><strong>[[eslora]]</strong><span>[[d1]]</span></div>
           <div><strong>[[d2h]]</strong><span>[[d2]]</span></div>
           <div><strong>[[d3h]]</strong><span>[[d3]]</span></div>
           <div><strong>[[d4h]]</strong><span>[[d4]]</span></div>
@@ -218,9 +224,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </section>
 
   <figure class="banda">
-    <img src="[[base]]img/cubierta.jpg" alt="[[alt_cubierta]]" loading="lazy" data-par>
+    <img src="[[base]]img/sant-vicenc.jpg" alt="[[alt_cubierta]]" loading="lazy" data-par>
     <figcaption><span>[[life_k]]</span>[[life_h]]</figcaption>
   </figure>
+
+  <figure class="banda">
+    <img src="[[base]]img/delfin.jpg" alt="[[alt_delfin]]" loading="lazy" data-par>
+    <figcaption><span>[[del_k]]</span>[[del_h]]</figcaption>
+  </figure>
+
+  <div class="duo">
+    <figure class="rv"><img src="[[base]]img/cala-clara.jpg" alt="[[alt_clara]]" loading="lazy"></figure>
+    <figure class="rv"><img src="[[base]]img/formentor-aereo.jpg" alt="[[alt_aereo]]" loading="lazy"></figure>
+  </div>
 
   <section id="como">
     <div class="wrap">
@@ -246,7 +262,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Salty Boat</span><span>saltyboat.es</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Salty Boat</span><span>saltyboat.es</span></div><p class="cred">[[creditos]]</p></footer>
 <div class="barra"><a href="#contacto">[[book]]</a></div>
 
 <script>

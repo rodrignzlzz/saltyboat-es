@@ -105,6 +105,11 @@ section{padding:120px 0}
 .ficha figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .ficha figure::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--rosa);z-index:-1}
 
+/* dos fotos */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.duo img{width:100%;height:clamp(260px,42vw,560px);object-fit:cover;display:block}
+@media(max-width:700px){.duo{grid-template-columns:1fr}}
+
 /* pasos */
 .pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:50px}
 .pasos div{text-align:center}
@@ -122,6 +127,7 @@ section{padding:120px 0}
 .contacto small{display:block;margin-top:34px;color:#8aa0b2;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase}
 
 footer{background:#091a2a;color:#8aa0b2;padding:30px 0;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase}
+footer .cred{max-width:1160px;margin:18px auto 0;padding:0 5%;font-size:.66rem;letter-spacing:.06em;text-transform:none;line-height:1.7;color:#6f879a}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 /* barra fija móvil */
@@ -195,8 +201,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </section>
 
   <figure class="banda">
-    <img src="img/barco-lateral.jpg" alt="Barco de 12 metros de Salty Boat fondeado, con toldo y tablas de paddle surf" loading="lazy" data-par>
-    <figcaption><span>Salty Boat</span>Tu barco, tu plan</figcaption>
+    <img src="img/cap-formentor.jpg" alt="Costa azul del Cap de Formentor, en el norte de Mallorca, con un islote en el mar" loading="lazy" data-par>
+    <figcaption><span>Norte de Mallorca</span>Aguas azules y costas de postal</figcaption>
   </figure>
 
   <section class="barco" id="barco">
@@ -207,7 +213,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <div class="linea"></div>
         <p class="d">Solárium, zona de sombra, tobogán y tablas de paddle surf. Más detalles muy pronto.</p>
         <div class="datos">
-          <div><strong>12 m</strong><span>Eslora</span></div>
+          <div><strong>12,3 m</strong><span>Eslora</span></div>
           <div><strong>Solárium</strong><span>Con colchonetas</span></div>
           <div><strong>Paddle surf</strong><span>A bordo</span></div>
           <div><strong>Tobogán</strong><span>Para el chapuzón</span></div>
@@ -218,9 +224,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </section>
 
   <figure class="banda">
-    <img src="img/cubierta.jpg" alt="Solárium del barco con colchonetas, tobogán rosa y remos" loading="lazy" data-par>
-    <figcaption><span>A bordo</span>Tu día en el agua</figcaption>
+    <img src="img/sant-vicenc.jpg" alt="Cala Sant Vicenç, con sus acantilados y el mar azul" loading="lazy" data-par>
+    <figcaption><span>Cala Sant Vicenç</span>Calas que solo se ven desde el mar</figcaption>
   </figure>
+
+  <figure class="banda">
+    <img src="img/delfin.jpg" alt="Delfín mular nadando cerca de la superficie" loading="lazy" data-par>
+    <figcaption><span>Delfines</span>Con suerte, te encuentran ellos a ti</figcaption>
+  </figure>
+
+  <div class="duo">
+    <figure class="rv"><img src="img/cala-clara.jpg" alt="Aguas turquesas y rocas en Cala Clara, Cala Sant Vicenç" loading="lazy"></figure>
+    <figure class="rv"><img src="img/formentor-aereo.jpg" alt="Vista aérea de la costa de Formentor con veleros fondeados" loading="lazy"></figure>
+  </div>
 
   <section id="como">
     <div class="wrap">
@@ -246,7 +262,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Salty Boat</span><span>saltyboat.es</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Salty Boat</span><span>saltyboat.es</span></div><p class="cred">Fotos: Dronepicr (CC BY 3.0), Miquiring (CC BY-SA 4.0), originalpickaxe (CC BY 3.0), Thomas Tolkien (CC BY 2.0) y Kiloueka (CC0), vía Wikimedia Commons. El delfín es una foto ilustrativa.</p></footer>
 <div class="barra"><a href="#contacto">Reservar</a></div>
 
 <script>

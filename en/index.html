@@ -105,6 +105,11 @@ section{padding:120px 0}
 .ficha figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .ficha figure::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--rosa);z-index:-1}
 
+/* dos fotos */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.duo img{width:100%;height:clamp(260px,42vw,560px);object-fit:cover;display:block}
+@media(max-width:700px){.duo{grid-template-columns:1fr}}
+
 /* pasos */
 .pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:50px}
 .pasos div{text-align:center}
@@ -122,6 +127,7 @@ section{padding:120px 0}
 .contacto small{display:block;margin-top:34px;color:#8aa0b2;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase}
 
 footer{background:#091a2a;color:#8aa0b2;padding:30px 0;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase}
+footer .cred{max-width:1160px;margin:18px auto 0;padding:0 5%;font-size:.66rem;letter-spacing:.06em;text-transform:none;line-height:1.7;color:#6f879a}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 /* barra fija móvil */
@@ -195,8 +201,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </section>
 
   <figure class="banda">
-    <img src="../img/barco-lateral.jpg" alt="Salty Boat's 12-metre boat at anchor, with an awning and paddle boards" loading="lazy" data-par>
-    <figcaption><span>Salty Boat</span>Your boat, your plan</figcaption>
+    <img src="../img/cap-formentor.jpg" alt="Blue coastline of Cap de Formentor in northern Mallorca, with a small islet" loading="lazy" data-par>
+    <figcaption><span>North Mallorca</span>Blue waters, postcard coastlines</figcaption>
   </figure>
 
   <section class="barco" id="barco">
@@ -207,7 +213,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <div class="linea"></div>
         <p class="d">Sun deck, shaded area, slide and paddle boards. More details coming soon.</p>
         <div class="datos">
-          <div><strong>12 m</strong><span>Length</span></div>
+          <div><strong>12.3 m</strong><span>Length</span></div>
           <div><strong>Sun deck</strong><span>With cushions</span></div>
           <div><strong>Paddle board</strong><span>On board</span></div>
           <div><strong>Slide</strong><span>For a splash</span></div>
@@ -218,9 +224,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </section>
 
   <figure class="banda">
-    <img src="../img/cubierta.jpg" alt="The boat's sun deck with cushions, a pink slide and paddles" loading="lazy" data-par>
-    <figcaption><span>On board</span>Your day on the water</figcaption>
+    <img src="../img/sant-vicenc.jpg" alt="Cala Sant Vicenç, with its cliffs and blue sea" loading="lazy" data-par>
+    <figcaption><span>Cala Sant Vicenç</span>Coves you only see from the sea</figcaption>
   </figure>
+
+  <figure class="banda">
+    <img src="../img/delfin.jpg" alt="Bottlenose dolphin swimming near the surface" loading="lazy" data-par>
+    <figcaption><span>Dolphins</span>With luck, they find you</figcaption>
+  </figure>
+
+  <div class="duo">
+    <figure class="rv"><img src="../img/cala-clara.jpg" alt="Turquoise water and rocks at Cala Clara, Cala Sant Vicenç" loading="lazy"></figure>
+    <figure class="rv"><img src="../img/formentor-aereo.jpg" alt="Aerial view of the Formentor coast with anchored sailboats" loading="lazy"></figure>
+  </div>
 
   <section id="como">
     <div class="wrap">
@@ -246,7 +262,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Salty Boat</span><span>saltyboat.es</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Salty Boat</span><span>saltyboat.es</span></div><p class="cred">Photos: Dronepicr (CC BY 3.0), Miquiring (CC BY-SA 4.0), originalpickaxe (CC BY 3.0), Thomas Tolkien (CC BY 2.0) and Kiloueka (CC0), via Wikimedia Commons. The dolphin is an illustrative photo.</p></footer>
 <div class="barra"><a href="#contacto">Book now</a></div>
 
 <script>
