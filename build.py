@@ -29,6 +29,7 @@ PRECIOS = {
     "tarde": dict(base=400, incl=7, extra=50),
     "sunset": dict(base=650),
 }
+TEMPORADA = ("2027-03-15", "2027-10-15")   # primer y último día que se puede reservar
 MAX_PERSONAS = 11                 # máximo de personas a bordo
 
 # id, horas, duración, fotos
@@ -93,6 +94,7 @@ ES = dict(
     contact_k="Contacto", contact_h="¿Zarpamos?",
     contact_p="Escríbenos por WhatsApp y te respondemos con disponibilidad y detalles.",
     contact_btn="Escribir por WhatsApp", note="Respondemos por WhatsApp",
+    mes_ant="Mes anterior", mes_sig="Mes siguiente", temporada="Temporada 2027: del 15 de marzo al 15 de octubre.",
     saltar="Saltar al contenido", menu_l="Menú", menos_l="Una persona menos", mas_l="Una persona más",
     max_txt="Máximo {m} personas a bordo", slide_l="Foto {i} de {n}", pista_l="Fotos de la galería",
     pie_txt="Excursiones privadas en barco por el norte de Mallorca.",
@@ -135,7 +137,7 @@ ES = dict(
     msg_calc="Hola, quiero reservar la salida «{act}» ({horario}) el {fecha} para {n} {pers}.{precio} ¿Está disponible?",
     pers1="persona", persN="personas",
     js=dict(
-        sel_fecha="Elige una fecha para continuar.", solo_dias="Los delfines salen los lunes y los jueves. Elige otro día.",
+        sel_fecha="Elige un día en el calendario.", solo_dias="Los delfines salen los lunes y los jueves: elige uno en el calendario.",
         precio_est=" Precio estimado: {p}.",
         total_l="Precio estimado", det_extra=" ({b} + {n} × {e})", fecha_pasada="Elige una fecha a partir de hoy.",
     ),
@@ -171,6 +173,7 @@ EN = dict(
     contact_k="Contact", contact_h="Ready to sail?",
     contact_p="Message us on WhatsApp and we will reply with availability and details.",
     contact_btn="Message us on WhatsApp", note="We reply on WhatsApp",
+    mes_ant="Previous month", mes_sig="Next month", temporada="2027 season: 15 March to 15 October.",
     saltar="Skip to content", menu_l="Menu", menos_l="One guest fewer", mas_l="One more guest",
     max_txt="Maximum {m} guests on board", slide_l="Photo {i} of {n}", pista_l="Gallery photos",
     pie_txt="Private boat trips around the north of Mallorca.",
@@ -213,7 +216,7 @@ EN = dict(
     msg_calc="Hi, I would like to book the \"{act}\" trip ({horario}) on {fecha} for {n} {pers}.{precio} Is it available?",
     pers1="guest", persN="guests",
     js=dict(
-        sel_fecha="Choose a date to continue.", solo_dias="Dolphin trips run on Mondays and Thursdays. Please choose another day.",
+        sel_fecha="Choose a day on the calendar.", solo_dias="Dolphin trips run on Mondays and Thursdays: pick one on the calendar.",
         precio_est=" Estimated price: {p}.",
         total_l="Estimated price", det_extra=" ({b} + {n} × {e})", fecha_pasada="Choose a date from today onwards.",
     ),
@@ -310,7 +313,7 @@ def piezas(t):
         minis.append('<button type="button" data-g="%s" aria-label="%s"><img src="%simg/r/%s-480.webp" width="104" height="70" alt="" loading="lazy" decoding="async"></button>'
                      % (g, H.escape(alt, quote=True), base, f))
     cfg = dict(
-        wa=WHATSAPP, lang=t["lang"], precios=PRECIOS, max=MAX_PERSONAS,
+        wa=WHATSAPP, lang=t["lang"], precios=PRECIOS, max=MAX_PERSONAS, desde=TEMPORADA[0], hasta=TEMPORADA[1],
         pers1=t["pers1"], persN=t["persN"], msg=t["msg_calc"], js=t["js"], slide=t["slide_l"],
         acts={a["id"]: dict(nombre=acts[a["id"]]["nombre"], horario=horario_txt(a, t)) for a in ACTIVIDADES},
     )

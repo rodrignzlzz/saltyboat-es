@@ -158,8 +158,21 @@ section{padding:120px 0}
 .opciones input:focus-visible+.o{outline:2px solid var(--rosa);outline-offset:3px}
 .opciones b{display:block;font-weight:400;font-size:1.25rem;line-height:1.2}
 .opciones small{color:#9fb4c4;font-size:.8rem;letter-spacing:.04em}
-.campos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.caja input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;width:100%;height:54px;background:transparent;border:1px solid #ffffff33;color:#fff;padding:0 14px;font:inherit;color-scheme:dark}
+.campos{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:start}
+.cal{border:1px solid #ffffff33;border-radius:var(--r,22px);background:#ffffff0d;padding:16px}
+.cal-cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-cab strong{font-weight:400;font-size:1.15rem}
+.cal-cab strong::first-letter{text-transform:uppercase}
+.cal-cab button{width:42px;height:42px;border-radius:50%;border:1px solid #ffffff33;background:none;color:#fff;font-size:1.4rem;line-height:1;cursor:pointer;padding:0 0 3px;transition:background .2s}
+.cal-cab button:hover{background:#ffffff1f}
+.cal-cab button:disabled{opacity:.25;cursor:default;background:none}
+.cal-sem,.cal-dias{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-sem span{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#9fb4c4;padding:6px 0}
+.cal-dias button{height:42px;border:0;border-radius:12px;background:#ffffff1a;color:#fff;font:inherit;font-size:.95rem;cursor:pointer;padding:0;transition:background .15s,transform .15s}
+.cal-dias button:hover{background:#ffffff38}
+.cal-dias button[aria-pressed=true]{background:var(--rosa-b);font-weight:500;box-shadow:0 8px 20px -8px var(--rosa)}
+.cal-dias button:disabled{background:none;color:#ffffff40;cursor:default}
+.cal-nota{margin-top:12px;font-size:.78rem;color:#9fb4c4;letter-spacing:.04em}
 .pers{display:flex;align-items:center;border:1px solid #ffffff33;height:54px}
 .pers button{width:54px;height:100%;background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer;transition:background .2s}
 .pers button:hover{background:#ffffff14}
@@ -282,7 +295,7 @@ header.solido{border-bottom:1px solid #ffffff1f}
 .calc{background:radial-gradient(700px 380px at 12% 8%,#ff5a9633,transparent 70%),radial-gradient(800px 460px at 95% 92%,#3aa6d633,transparent 70%),var(--azul)}
 .caja{border-radius:30px;background:#ffffff14;border:1px solid #ffffff33;-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);box-shadow:0 30px 80px -30px #000a}
 .opciones .o{border-radius:var(--r2);background:#ffffff0d}
-.caja input[type=date],.pers{border-radius:var(--r2);background:#ffffff0d}
+.pers{border-radius:var(--r2);background:#ffffff0d}
 .pers button{border-radius:var(--r2)}
 .contacto .btn.grande{box-shadow:0 14px 40px -14px var(--rosa)}
 header.abierto{background:#0c2236ee}
@@ -360,7 +373,18 @@ header.abierto{background:#0c2236ee}
       <form class="caja rv" id="calc" onsubmit="return false" novalidate>
         <fieldset><legend>[[calc_act]]</legend><div class="opciones">[[calc_opciones]]</div></fieldset>
         <div class="campos">
-          <label class="f"><span>[[calc_fecha]]</span><input type="date" id="fecha" required></label>
+          <div class="f"><span id="lf">[[calc_fecha]]</span>
+            <div class="cal" id="cal" role="group" aria-labelledby="lf">
+              <div class="cal-cab">
+                <button type="button" id="cal-ant" aria-label="[[mes_ant]]">‹</button>
+                <strong id="cal-mes" aria-live="polite"></strong>
+                <button type="button" id="cal-sig" aria-label="[[mes_sig]]">›</button>
+              </div>
+              <div class="cal-sem" aria-hidden="true"></div>
+              <div class="cal-dias" id="cal-dias"></div>
+              <p class="cal-nota">[[temporada]]</p>
+            </div>
+          </div>
           <div class="f"><span id="lp">[[calc_pers]]</span>
             <div class="pers" role="group" aria-labelledby="lp">
               <button type="button" id="menos" aria-label="[[menos_l]]">−</button>
@@ -520,42 +544,58 @@ if(!calmado){
 /* calculador */
 (()=>{
   const C=window.SB,$=id=>document.getElementById(id);
-  const fecha=$('fecha'),n=$('npers'),tot=$('total'),av=$('aviso'),go=$('enviar');
-  const hoy=new Date(),p2=x=>String(x).padStart(2,'0');
-  fecha.min=hoy.getFullYear()+'-'+p2(hoy.getMonth()+1)+'-'+p2(hoy.getDate());
-  let pers=2;
+  const n=$('npers'),tot=$('total'),av=$('aviso'),go=$('enviar'),dias=$('cal-dias'),mesT=$('cal-mes'),ant=$('cal-ant'),sig=$('cal-sig');
+  const loc=C.lang==='es'?'es-ES':'en-GB';
+  const D=t=>{const [y,m,d]=t.split('-').map(Number);return new Date(y,m-1,d)};
+  const ini=D(C.desde),fin=D(C.hasta),h=new Date(),hoy=new Date(h.getFullYear(),h.getMonth(),h.getDate());
+  const primero=hoy>ini?hoy:ini,ix=d=>d.getFullYear()*12+d.getMonth();
+  const minM=Math.min(ix(primero),ix(fin)),maxM=ix(fin);
+  let pers=2,sel=null,vm=minM;
   const act=()=>document.querySelector('input[name=act]:checked').value;
-  const eur=v=>new Intl.NumberFormat(C.lang==='es'?'es-ES':'en-GB',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(v);
+  const vale=d=>d>=primero&&d<=fin&&(act()!=='delfines'||[1,4].includes(d.getDay()));
+  const eur=v=>new Intl.NumberFormat(loc,{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(v);
+  const sem=document.querySelector('.cal-sem');
+  for(let i=0;i<7;i++){const x=document.createElement('span');x.textContent=new Date(2024,0,1+i).toLocaleDateString(loc,{weekday:'short'}).slice(0,2);sem.appendChild(x)}
+  function pinta(){
+    const y=Math.floor(vm/12),m=vm%12;
+    mesT.textContent=new Date(y,m,1).toLocaleDateString(loc,{month:'long',year:'numeric'});
+    ant.disabled=vm<=minM;sig.disabled=vm>=maxM;
+    dias.textContent='';
+    const hueco=(new Date(y,m,1).getDay()+6)%7,total=new Date(y,m+1,0).getDate();
+    for(let i=0;i<hueco;i++)dias.appendChild(document.createElement('span'));
+    for(let d=1;d<=total;d++){
+      const dt=new Date(y,m,d),b=document.createElement('button');
+      b.type='button';b.textContent=d;b.disabled=!vale(dt);
+      b.setAttribute('aria-label',dt.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long'}));
+      b.setAttribute('aria-pressed',!!sel&&+sel===+dt);
+      b.onclick=()=>{sel=dt;upd();const p=dias.querySelector('[aria-pressed=true]');if(p)p.focus()};
+      dias.appendChild(b);
+    }
+  }
   function upd(){
     n.textContent=pers;$('menos').disabled=pers<=1;$('mas').disabled=pers>=C.max;
     const a=act(),info=C.acts[a],pr=C.precios[a];
-    let precioTxt='',aviso='',ok=true;
-    if(!fecha.value){aviso=C.js.sel_fecha;ok=false}
-    else{
-      const [y,m,d]=fecha.value.split('-').map(Number),dt=new Date(y,m-1,d);
-      if(dt<new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate())){aviso=C.js.fecha_pasada;ok=false}
-      else if(a==='delfines'&&![1,4].includes(dt.getDay())){aviso=C.js.solo_dias;ok=false}
-    }
+    if(sel&&!vale(sel))sel=null;
+    pinta();
     const ex=pr.incl?Math.max(0,pers-pr.incl):0,t=pr.base+ex*(pr.extra||0);
     tot.textContent=C.js.total_l+': '+eur(t)+(ex?C.js.det_extra.replace('{b}',eur(pr.base)).replace('{n}',ex).replace('{e}',eur(pr.extra)):'');
-    precioTxt=C.js.precio_est.replace('{p}',eur(t));
-    av.textContent=aviso;
-    go.setAttribute('aria-disabled',ok?'false':'true');
-    if(ok){
-      const [y,m,d]=fecha.value.split('-').map(Number);
-      const f=new Date(y,m-1,d).toLocaleDateString(C.lang==='es'?'es-ES':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    av.textContent=sel?sel.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'}):(a==='delfines'?C.js.solo_dias:C.js.sel_fecha);
+    go.setAttribute('aria-disabled',sel?'false':'true');
+    if(sel){
+      const f=sel.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
       const msg=C.msg.replace('{act}',info.nombre).replace('{horario}',info.horario).replace('{fecha}',f).replace('{n}',pers)
-        .replace('{pers}',pers===1?C.pers1:C.persN).replace('{precio}',precioTxt);
+        .replace('{pers}',pers===1?C.pers1:C.persN).replace('{precio}',C.js.precio_est.replace('{p}',eur(t)));
       go.href='https://wa.me/'+C.wa+'?text='+encodeURIComponent(msg);
     }else go.href='#reserva';
   }
+  ant.onclick=()=>{vm=Math.max(minM,vm-1);pinta()};
+  sig.onclick=()=>{vm=Math.min(maxM,vm+1);pinta()};
   $('menos').onclick=()=>{pers=Math.max(1,pers-1);upd()};
   $('mas').onclick=()=>{pers=Math.min(C.max,pers+1);upd()};
-  fecha.addEventListener('input',upd);
   document.querySelectorAll('input[name=act]').forEach(r=>r.addEventListener('change',upd));
   document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{
     document.querySelector('input[name=act][value='+a.dataset.pick+']').checked=true;upd()}));
-  go.addEventListener('click',e=>{if(go.getAttribute('aria-disabled')==='true'){e.preventDefault();fecha.focus()}});
+  go.addEventListener('click',e=>{if(go.getAttribute('aria-disabled')==='true'){e.preventDefault();$('cal').scrollIntoView({block:'center',behavior:calmado?'auto':'smooth'})}});
   upd();
 })();
 </script>
