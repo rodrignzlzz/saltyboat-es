@@ -34,9 +34,9 @@ MAX_PERSONAS = 11                 # máximo de personas a bordo
 # id, horas, duración, fotos
 ACTIVIDADES = [
     dict(id="delfines", horas="06:00–09:00", dur="3 h", fotos=["delfin", "cala-clara"]),
-    dict(id="manana", horas="10:00–13:00", dur="3 h", fotos=["cap-formentor", "cala"]),
-    dict(id="mediodia", horas="13:30–16:30", dur="3 h", fotos=["formentor-aereo", "barco-cenital"]),
-    dict(id="tarde", horas="17:00–20:00", dur="3 h", fotos=["sant-vicenc", "barco-lateral"]),
+    dict(id="manana", horas="09:30–12:30", dur="3 h", fotos=["cap-formentor", "cala"]),
+    dict(id="mediodia", horas="13:00–16:00", dur="3 h", fotos=["formentor-aereo", "barco-cenital"]),
+    dict(id="tarde", horas="16:30–19:30", dur="3 h", fotos=["sant-vicenc", "barco-lateral"]),
     dict(id="sunset", horas=None, dur=None, fotos=["sunset", "cubierta"]),   # la hora cambia con la puesta de sol
 ]
 
@@ -103,13 +103,13 @@ ES = dict(
         ),
         "mediodia": dict(
             nombre="Mediodía", dias="Según disponibilidad", resumen="Las horas de más sol: fondear en una cala y tirarse al agua.",
-            lead="De 13:30 a 16:30, las horas centrales del día: el momento de fondear en una cala y tirarse al agua.",
+            lead="De 13:00 a 16:00, las horas centrales del día: el momento de fondear en una cala y tirarse al agua.",
             texto="Navegamos por la costa norte, paramos a bañarnos donde el mar invite y disfrutamos del barco: solárium, sombra, tobogán y tablas de paddle surf.",
             alts=["Costa de Formentor vista desde arriba, con veleros fondeados", "Vista aérea del barco: solárium, tobogán rosa y zona de sombra"],
         ),
         "tarde": dict(
             nombre="Tarde", dias="Según disponibilidad", resumen="Tres horas de tarde para navegar, bañarse y relajarse a bordo.",
-            lead="De 17:00 a 20:00, una salida para navegar con la luz más cálida del día.",
+            lead="De 16:30 a 19:30, una salida para navegar con la luz más cálida del día.",
             texto="Tiempo para bañarse, tomar el sol, probar el paddle surf y descubrir rincones de la costa norte de Mallorca que solo se ven desde el mar.",
             alts=["Cala Sant Vicenç, entre acantilados", "El barco fondeado, con toldo y tablas de paddle surf"],
         ),
@@ -181,13 +181,13 @@ EN = dict(
         ),
         "mediodia": dict(
             nombre="Midday", dias="Subject to availability", resumen="The sunniest hours: anchor in a cove and jump in.",
-            lead="From 13:30 to 16:30, the middle of the day: the moment to anchor in a cove and jump into the water.",
+            lead="From 13:00 to 16:00, the middle of the day: the moment to anchor in a cove and jump into the water.",
             texto="We cruise the north coast, stop to swim wherever the sea invites us and enjoy the boat: sun deck, shade, slide and paddle boards.",
             alts=["Formentor coast from above, with anchored sailboats", "Aerial view of the boat: sun deck, pink slide and shaded area"],
         ),
         "tarde": dict(
             nombre="Afternoon", dias="Subject to availability", resumen="Three afternoon hours to cruise, swim and unwind on board.",
-            lead="From 17:00 to 20:00, a trip in the warmest light of the day.",
+            lead="From 16:30 to 19:30, a trip in the warmest light of the day.",
             texto="Time to swim, sunbathe, try paddle boarding and discover corners of Mallorca's north coast that you only see from the sea.",
             alts=["Cala Sant Vicenç between cliffs", "The boat at anchor, with an awning and paddle boards"],
         ),
