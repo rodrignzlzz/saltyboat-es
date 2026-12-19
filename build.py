@@ -25,6 +25,7 @@ WHATSAPP_VISIBLE = "+34 653 658 779"
 PRECIOS = {
     "delfines": dict(base=700),
     "manana": dict(base=400, incl=7, extra=50),
+    "mediodia": dict(base=400, incl=7, extra=50),
     "tarde": dict(base=400, incl=7, extra=50),
     "sunset": dict(base=650),
 }
@@ -34,8 +35,9 @@ MAX_PERSONAS = 11                 # máximo de personas a bordo
 ACTIVIDADES = [
     dict(id="delfines", horas="06:00–09:00", dur="3 h", fotos=["delfin", "cala-clara"]),
     dict(id="manana", horas="10:00–13:00", dur="3 h", fotos=["cap-formentor", "cala"]),
-    dict(id="tarde", horas="13:30–18:30", dur="5 h", fotos=["sant-vicenc", "barco-lateral"]),
-    dict(id="sunset", horas="19:22", dur=None, fotos=["sunset", "cubierta"]),
+    dict(id="mediodia", horas="13:30–16:30", dur="3 h", fotos=["formentor-aereo", "barco-cenital"]),
+    dict(id="tarde", horas="17:00–20:00", dur="3 h", fotos=["sant-vicenc", "barco-lateral"]),
+    dict(id="sunset", horas=None, dur=None, fotos=["sunset", "cubierta"]),   # la hora cambia con la puesta de sol
 ]
 
 # archivo, grupo, texto alternativo ES, EN
@@ -56,13 +58,13 @@ ES = dict(
     lang="es", locale="es_ES", url="https://www.saltyboat.es/", base="", home="./",
     href_es="./", href_en="en/", cur_es='aria-current="true"', cur_en="",
     title="Salty Boat · Excursiones privadas en barco · Mallorca",
-    desc="Salty Boat: excursiones privadas en barco por Mallorca. Delfines, mañana, tarde y atardecer. Reserva por WhatsApp.",
+    desc="Salty Boat: excursiones privadas en barco por Mallorca. Delfines, mañana, mediodía, tarde y atardecer. Reserva por WhatsApp.",
     nav_label="Principal", nav_exp="Actividades", nav_calc="Calcula tu salida", nav_gal="Galería", nav_boat="El barco",
     book="Reservar", book_wa="Reservar por WhatsApp",
     kicker="Excursiones privadas en barco · Mallorca", tag="El mar, a tu manera.", see="Ver actividades",
     alt_cala="Vista aérea del barco fondeado en una cala de aguas turquesa",
     exp_k="Actividades", exp_h="Elige tu plan a bordo",
-    exp_p="Cuatro salidas, a tu ritmo. Toca la que más te guste para ver los detalles.",
+    exp_p="Cinco salidas, a tu ritmo. Toca la que más te guste para ver los detalles.",
     mas="Ver más",
     alt_lateral="Costa azul del Cap de Formentor, en el norte de Mallorca, con un islote en el mar", band_k="Norte de Mallorca", band_h="Aguas azules y costas de postal", eslora="12,3 m",
     calc_k="Calcula tu salida", calc_h="Elige, y te escribimos",
@@ -99,20 +101,26 @@ ES = dict(
             texto="Navegamos con la luz suave del día, paramos donde el mar invita al baño y disfrutamos del barco: solárium, sombra, tobogán y tablas de paddle surf.",
             alts=["Costa azul del Cap de Formentor", "Vista aérea del barco fondeado en una cala"],
         ),
+        "mediodia": dict(
+            nombre="Mediodía", dias="Según disponibilidad", resumen="Las horas de más sol: fondear en una cala y tirarse al agua.",
+            lead="De 13:30 a 16:30, las horas centrales del día: el momento de fondear en una cala y tirarse al agua.",
+            texto="Navegamos por la costa norte, paramos a bañarnos donde el mar invite y disfrutamos del barco: solárium, sombra, tobogán y tablas de paddle surf.",
+            alts=["Costa de Formentor vista desde arriba, con veleros fondeados", "Vista aérea del barco: solárium, tobogán rosa y zona de sombra"],
+        ),
         "tarde": dict(
-            nombre="Tarde", dias="Según disponibilidad", resumen="La salida más larga: cinco horas para disfrutar sin mirar el reloj.",
-            lead="La salida más larga: cinco horas para navegar sin prisa y quedarse en las calas que más os gusten.",
-            texto="Tiempo de sobra para bañarse, tomar el sol, probar el paddle surf y descubrir rincones de la costa del norte de Mallorca que solo se ven desde el mar.",
+            nombre="Tarde", dias="Según disponibilidad", resumen="Tres horas de tarde para navegar, bañarse y relajarse a bordo.",
+            lead="De 17:00 a 20:00, una salida para navegar con la luz más cálida del día.",
+            texto="Tiempo para bañarse, tomar el sol, probar el paddle surf y descubrir rincones de la costa norte de Mallorca que solo se ven desde el mar.",
             alts=["Cala Sant Vicenç, entre acantilados", "El barco fondeado, con toldo y tablas de paddle surf"],
         ),
         "sunset": dict(
             nombre="Sunset", dias="Según disponibilidad", resumen="Navegar al final del día, con la luz dorada sobre la costa.",
             lead="Navegar al final del día, con luz dorada sobre la costa y el mar en calma.",
-            texto="Ideal para parejas, amigos o una ocasión especial. Pregúntanos por la hora exacta de la puesta de sol en la fecha que elijas.",
+            texto="Ideal para parejas, amigos o una ocasión especial. La hora de salida cambia con la puesta de sol: te la confirmamos por WhatsApp para la fecha que elijas.",
             alts=["Puesta de sol sobre el mar en Mallorca", "Solárium del barco con colchonetas"],
         ),
     },
-    precio_fijo="{b} € la salida", precio_inc="{b} € hasta {i} personas · +{e} € por persona extra (máx. {m})", etq_precio="Precio", etq_horario="Horario", etq_salida="Salida", etq_dur="Duración", etq_dias="Días", consultar="Consultar", reservar_act="Reservar esta salida", calcular="Calcular",
+    precio_fijo="{b} € la salida", precio_inc="{b} € hasta {i} personas · +{e} € por persona extra (máx. {m})", hora_sunset="Al atardecer", etq_precio="Precio", etq_horario="Horario", etq_salida="Salida", etq_dur="Duración", etq_dias="Días", consultar="Consultar", reservar_act="Reservar esta salida", calcular="Calcular",
     msg_info="Hola, quiero información sobre las excursiones en barco de Salty Boat.",
     msg_act="Hola, quiero reservar la salida «{act}» ({horario}). ¿Qué disponibilidad hay?",
     msg_calc="Hola, quiero reservar la salida «{act}» ({horario}) el {fecha} para {n} {pers}.{precio} ¿Está disponible?",
@@ -128,13 +136,13 @@ EN = dict(
     lang="en", locale="en_GB", url="https://www.saltyboat.es/en/", base="../", home="./",
     href_es="../", href_en="./", cur_es="", cur_en='aria-current="true"',
     title="Salty Boat · Private boat trips · Mallorca",
-    desc="Salty Boat: private boat trips around Mallorca. Dolphins, morning, afternoon and sunset. Book via WhatsApp.",
+    desc="Salty Boat: private boat trips around Mallorca. Dolphins, morning, midday, afternoon and sunset. Book via WhatsApp.",
     nav_label="Main", nav_exp="Activities", nav_calc="Plan your trip", nav_gal="Gallery", nav_boat="The boat",
     book="Book now", book_wa="Book via WhatsApp",
     kicker="Private boat trips · Mallorca", tag="The sea, your way.", see="See activities",
     alt_cala="Aerial view of the boat anchored in a turquoise cove",
     exp_k="Activities", exp_h="Choose your plan on board",
-    exp_p="Four trips, at your pace. Tap the one you like to see the details.",
+    exp_p="Five trips, at your pace. Tap the one you like to see the details.",
     mas="See more",
     alt_lateral="Blue coastline of Cap de Formentor in northern Mallorca, with a small islet", band_k="North Mallorca", band_h="Blue waters, postcard coastlines", eslora="12.3 m",
     calc_k="Plan your trip", calc_h="Choose, and we will message you",
@@ -171,20 +179,26 @@ EN = dict(
             texto="We sail in the soft light of the day, stop where the sea invites a swim and enjoy the boat: sun deck, shade, slide and paddle boards.",
             alts=["Blue coastline of Cap de Formentor", "Aerial view of the boat anchored in a cove"],
         ),
+        "mediodia": dict(
+            nombre="Midday", dias="Subject to availability", resumen="The sunniest hours: anchor in a cove and jump in.",
+            lead="From 13:30 to 16:30, the middle of the day: the moment to anchor in a cove and jump into the water.",
+            texto="We cruise the north coast, stop to swim wherever the sea invites us and enjoy the boat: sun deck, shade, slide and paddle boards.",
+            alts=["Formentor coast from above, with anchored sailboats", "Aerial view of the boat: sun deck, pink slide and shaded area"],
+        ),
         "tarde": dict(
-            nombre="Afternoon", dias="Subject to availability", resumen="The longest trip: five hours to enjoy without watching the clock.",
-            lead="The longest trip: five hours to sail unhurried and stay in the coves you like most.",
-            texto="Plenty of time to swim, sunbathe, try paddle boarding and discover corners of Mallorca's north coast that you only see from the sea.",
+            nombre="Afternoon", dias="Subject to availability", resumen="Three afternoon hours to cruise, swim and unwind on board.",
+            lead="From 17:00 to 20:00, a trip in the warmest light of the day.",
+            texto="Time to swim, sunbathe, try paddle boarding and discover corners of Mallorca's north coast that you only see from the sea.",
             alts=["Cala Sant Vicenç between cliffs", "The boat at anchor, with an awning and paddle boards"],
         ),
         "sunset": dict(
             nombre="Sunset", dias="Subject to availability", resumen="Sail at the end of the day, in golden light over the coast.",
             lead="Sail at the end of the day, with golden light over the coast and a calm sea.",
-            texto="Ideal for couples, friends or a special occasion. Ask us for the exact sunset time on the date you choose.",
+            texto="Ideal for couples, friends or a special occasion. The departure time changes with the sunset: we confirm it on WhatsApp for the date you choose.",
             alts=["Sun setting over the sea in Mallorca", "The boat's sun deck with cushions"],
         ),
     },
-    precio_fijo="€{b} per trip", precio_inc="€{b} up to {i} guests · +€{e} per extra guest (max. {m})", etq_precio="Price", etq_horario="Time", etq_salida="Departure", etq_dur="Duration", etq_dias="Days", consultar="Ask us", reservar_act="Book this trip", calcular="Calculate",
+    precio_fijo="€{b} per trip", precio_inc="€{b} up to {i} guests · +€{e} per extra guest (max. {m})", hora_sunset="At sunset", etq_precio="Price", etq_horario="Time", etq_salida="Departure", etq_dur="Duration", etq_dias="Days", consultar="Ask us", reservar_act="Book this trip", calcular="Calculate",
     msg_info="Hi, I would like information about Salty Boat's boat trips.",
     msg_act="Hi, I would like to book the \"{act}\" trip ({horario}). What availability do you have?",
     msg_calc="Hi, I would like to book the \"{act}\" trip ({horario}) on {fecha} for {n} {pers}.{precio} Is it available?",
@@ -239,7 +253,7 @@ def img(nombre, alt, base, tam, lazy=True, extra=""):
 
 
 def horario_txt(a, t):
-    return a["horas"] if a["id"] != "sunset" else "%s %s" % (t["etq_salida"].lower(), a["horas"])
+    return a["horas"] or t["hora_sunset"].lower()
 
 
 def precio_txt(id_, t):
@@ -260,9 +274,9 @@ def piezas(t):
             '<a href="#%s"><span class="n">0%d</span><h3>%s</h3><p class="h">%s</p><p>%s</p><span class="mas">%s <span aria-hidden="true">→</span></span></a>'
             % (a["id"], i, x["nombre"], H.escape(hor), x["resumen"], t["mas"]))
         dur = a["dur"] or t["consultar"]
-        etq_h = t["etq_salida"] if a["id"] == "sunset" else t["etq_horario"]
+        etq_h = t["etq_horario"]
         datos = ('<div class="datos"><div><strong>%s</strong><span>%s</span></div><div><strong>%s</strong><span>%s</span></div>'
-                 '<div><strong>%s</strong><span>%s</span></div></div>') % (a["horas"], etq_h, dur, t["etq_dur"], x["dias"], t["etq_dias"])
+                 '<div><strong>%s</strong><span>%s</span></div></div>') % (a["horas"] or t["hora_sunset"], etq_h, dur, t["etq_dur"], x["dias"], t["etq_dias"])
         fotos = "".join(img(f, x["alts"][k], base, T_MEDIA) for k, f in enumerate(a["fotos"]))
         msg = t["msg_act"].format(act=x["nombre"], horario=hor)
         bloques.append(
