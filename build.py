@@ -40,6 +40,15 @@ ACTIVIDADES = [
     dict(id="sunset", horas=None, dur=None, fotos=["sunset", "cubierta"]),   # la hora cambia con la puesta de sol
 ]
 
+# icono de cada tarjeta (dibujo de línea, 24x24)
+ICONOS = {
+    "delfines": '<path d="M8.5 14c.6-4.6 3.6-8 8-9-1.2 3-1.2 6 .3 9"/><path d="M2 15c1.7 0 1.7 1.4 3.3 1.4S7 15 8.7 15s1.6 1.4 3.3 1.4 1.7-1.4 3.3-1.4 1.7 1.4 3.4 1.4S20.300 15 22 15"/><path d="M5 19.500c1.200 0 1.200 1 2.300 1s1.200-1 2.400-1 1.100 1 2.300 1 1.200-1 2.300-1 1.200 1 2.400 1 1.100-1 2.300-1"/>',
+    "manana": '<path d="M2 18h20"/><path d="M6.500 18a5.500 5.500 0 0 1 11 0"/><path d="M12 4v4"/><path d="M9.500 6.500 12 4l2.500 2.500"/><path d="m4.200 10.200 1.500 1.500M19.800 10.200l-1.500 1.500"/><path d="M7 21.500h10"/>',
+    "mediodia": '<circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M18.700 5.300 17 7M7 17l-1.700 1.700"/>',
+    "tarde": '<path d="M12 3v12"/><path d="M12 4.500 19 15h-7z"/><path d="M12 7 6.500 15H12"/><path d="M4 17.500h16l-2 3.500H6z"/>',
+    "sunset": '<path d="M2 14h20"/><path d="M6.500 14a5.500 5.500 0 0 1 11 0"/><path d="M12 3v3M4.600 6.600l1.800 1.800M19.400 6.600l-1.800 1.800"/><path d="M6 17.500h12M9 21h6"/>',
+}
+
 # archivo, grupo, texto alternativo ES, EN
 GALERIA = [
     ("cala", "barco", "Vista aérea del barco fondeado en una cala de aguas turquesa", "Aerial view of the boat anchored in a turquoise cove"),
@@ -271,8 +280,8 @@ def piezas(t):
         x = acts[a["id"]]
         hor = horario_txt(a, t)
         tarjetas.append(
-            '<a href="#%s"><span class="n">0%d</span><h3>%s</h3><p class="h">%s</p><p>%s</p><span class="mas">%s <span aria-hidden="true">→</span></span></a>'
-            % (a["id"], i, x["nombre"], H.escape(hor), x["resumen"], t["mas"]))
+            '<a href="#%s"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">%s</svg></span><span class="n">0%d</span><h3>%s</h3><p class="h">%s</p><p>%s</p><span class="mas">%s <span aria-hidden="true">→</span></span></a>'
+            % (a["id"], ICONOS[a["id"]], i, x["nombre"], H.escape(hor), x["resumen"], t["mas"]))
         dur = a["dur"] or t["consultar"]
         etq_h = t["etq_horario"]
         datos = ('<div class="datos"><div><strong>%s</strong><span>%s</span></div><div><strong>%s</strong><span>%s</span></div>'
