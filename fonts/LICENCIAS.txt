@@ -1,0 +1,7 @@
+Fuentes alojadas en este repositorio (subconjunto latino, obtenidas de Google Fonts).
+
+- Jost: Copyright The Jost Project Authors (https://github.com/indestructible-type/Jost)
+- Cormorant Garamond: Copyright The Cormorant Project Authors (https://github.com/CatharsisFonts/Cormorant)
+
+Ambas bajo SIL Open Font License 1.1: uso libre, también comercial, sin vender las fuentes por separado.
+Texto completo: https://openfontlicense.org
