@@ -14,23 +14,34 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.saltyboat.es/">
 <meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Salty Boat">
 <meta property="og:image" content="https://www.saltyboat.es/img/cala.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c2236">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c2236'/%3E%3Cpath d='M32 12v28M32 14l14 22H32zM18 44h28l-5 8H23z' fill='%23ff5a96'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="preload" as="image" href="img/r/cala-1600.webp" imagesrcset="img/r/cala-480.webp 480w, img/r/cala-800.webp 800w, img/r/cala-1200.webp 1200w, img/r/cala-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Salty Boat", "url": "https://www.saltyboat.es/", "description": "Salty Boat: excursiones privadas en barco por Mallorca. Delfines, mañana, tarde y atardecer. Reserva por WhatsApp.", "image": "https://www.saltyboat.es/img/cala.jpg", "telephone": "+34653658779", "areaServed": "Mallorca", "address": {"@type": "PostalAddress", "addressRegion": "Illes Balears", "addressCountry": "ES"}, "makesOffer": [{"@type": "Offer", "name": "Delfines", "description": "Salida de madrugada para buscar delfines en el mar.", "price": 700, "priceCurrency": "EUR", "url": "https://www.saltyboat.es/#delfines"}, {"@type": "Offer", "name": "Mañana", "description": "Navegar por la costa y bañarse con la luz suave del día.", "price": 400, "priceCurrency": "EUR", "url": "https://www.saltyboat.es/#manana"}, {"@type": "Offer", "name": "Tarde", "description": "La salida más larga: cinco horas para disfrutar sin mirar el reloj.", "price": 400, "priceCurrency": "EUR", "url": "https://www.saltyboat.es/#tarde"}, {"@type": "Offer", "name": "Sunset", "description": "Navegar al final del día, con la luz dorada sobre la costa.", "price": 650, "priceCurrency": "EUR", "url": "https://www.saltyboat.es/#sunset"}]}</script>
 <script>document.documentElement.classList.add('js')</script>
 <style>
-:root{--azul:#0c2236;--azul2:#102c45;--marfil:#f7f3ec;--arena:#ece3d3;--rosa:#ff5a96;--rosa-suave:#ffc2d8;--texto:#1b3247;--suave:#66798a;
+:root{--azul:#0c2236;--azul2:#102c45;--marfil:#f7f3ec;--arena:#ece3d3;--rosa:#ff5a96;--rosa-b:#dc2a6c;--rosa-t:#c4175a;--rosa-suave:#ffc2d8;--texto:#1b3247;--suave:#4f6375;
   --sans:"Jost","Avenir Next","Century Gothic","Segoe UI",system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{background:var(--marfil);color:var(--texto);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img{display:block;max-width:100%}
 .wrap{width:min(1160px,90%);margin-inline:auto}
 :focus-visible{outline:2px solid var(--rosa);outline-offset:4px}
-.kicker{font-size:.74rem;letter-spacing:.38em;text-transform:uppercase;color:var(--rosa);font-weight:500}
+.kicker{font-size:.74rem;letter-spacing:.38em;text-transform:uppercase;color:var(--rosa-t);font-weight:500}
+.calc .kicker,.contacto .kicker{color:var(--rosa-suave)}
 .linea{width:64px;height:2px;background:var(--rosa);margin:26px 0}
-h1,h2,h3{font-weight:400;line-height:1.08;color:var(--azul)}
+h1,h2,h3{font-weight:400;line-height:1.08;color:var(--azul);text-wrap:balance}
+p{text-wrap:pretty}
+.salto{position:fixed;left:12px;top:-80px;z-index:60;background:#fff;color:var(--azul);padding:12px 20px;border-radius:999px;text-decoration:none;transition:top .2s}
+.salto:focus{top:12px}
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
 .js .rv.ve{opacity:1;transform:none}
 
@@ -43,8 +54,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:2
 .nav a.l{font-size:.76rem;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:#fff;position:relative;padding:4px 0}
 .nav a.l::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:100%;background:var(--rosa);transform:scaleX(0);transform-origin:left;transition:transform .3s}
 .nav a.l:hover::after{transform:scaleX(1)}
-.pill{border:1px solid var(--rosa);color:#fff;background:var(--rosa);border-radius:999px;padding:10px 26px;font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;transition:background .25s,color .25s}
-.pill:hover{background:transparent;color:var(--rosa)}
+.pill{border:1px solid var(--rosa-b);color:#fff;background:var(--rosa-b);border-radius:999px;padding:10px 26px;font-size:.74rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;transition:filter .25s,transform .25s}
+.pill:hover{filter:brightness(1.1);transform:translateY(-1px)}
 .idiomas{display:flex;gap:8px}
 .idiomas a{display:block;width:30px;height:30px;border-radius:50%;overflow:hidden;border:2px solid transparent;opacity:.75;transition:opacity .2s,transform .2s,border-color .2s}
 .idiomas a:hover{opacity:1;transform:scale(1.08)}
@@ -63,9 +74,10 @@ header.solido{background:#0c2236ee;backdrop-filter:blur(12px);padding:13px 0;box
 .hero .linea{margin:20px auto}
 .hero .tag{font-size:clamp(1.1rem,2.4vw,1.55rem);color:#fff;letter-spacing:.04em}
 .acciones{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-block;border-radius:999px;padding:15px 38px;font-size:.78rem;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;border:1px solid var(--rosa);transition:background .25s,color .25s,transform .25s}
-.btn.s{background:var(--rosa);color:#fff}
-.btn.s:hover{background:transparent;color:var(--rosa);transform:translateY(-2px)}
+.btn{display:inline-block;border-radius:999px;padding:15px 38px;font-size:.78rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;text-align:center;border:1px solid var(--rosa-b);transition:background .25s,color .25s,transform .25s,filter .25s}
+.btn.s{background:var(--rosa-b);color:#fff}
+.btn.s:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.btn:active,.pill:active{transform:translateY(0) scale(.98)}
 .btn.o{border-color:#ffffffb0;color:#fff}
 .btn.o:hover{background:#fff;color:var(--azul);transform:translateY(-2px)}
 .bajar{position:absolute;z-index:2;bottom:34px;left:50%;width:1px;height:56px;background:linear-gradient(#fff,#fff0);animation:baja 2.2s ease-in-out infinite}
@@ -84,8 +96,9 @@ section{padding:120px 0}
 .exp a:hover p{color:#c9d6e0}
 .exp .h{font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;color:var(--azul);margin:0 0 14px}
 .exp a:hover .h{color:var(--rosa-suave)}
-.exp .mas{display:block;margin-top:22px;font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;color:var(--rosa)}
-.exp .n{font-size:.8rem;letter-spacing:.3em;color:var(--rosa)}
+.exp .mas{display:block;margin-top:22px;font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;color:var(--rosa-t);transition:color .35s}
+.exp .n{font-size:.8rem;letter-spacing:.3em;color:var(--rosa-t);transition:color .35s}
+.exp a:hover .mas,.exp a:hover .n{color:var(--rosa-suave)}
 .exp h3{font-size:1.8rem;margin:16px 0 12px;transition:color .35s}
 .exp p{color:var(--suave);font-size:.98rem;transition:color .35s}
 
@@ -119,14 +132,14 @@ section{padding:120px 0}
 .act h2{font-size:clamp(2rem,4.2vw,3.1rem);margin-top:16px}
 .act .lead{font-size:1.15rem;color:var(--texto)}
 .act p.d{color:var(--suave);margin-top:14px}
-.act .datos{grid-template-columns:repeat(3,1fr)}
+.act .datos{grid-template-columns:auto auto minmax(0,1fr);gap:26px 36px}
 .precio{margin-top:26px;font-size:1.05rem;color:var(--azul)}
-.precio span{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--rosa);margin-right:10px}
+.precio span{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--rosa-t);margin-right:10px}
 .act .datos strong{font-size:clamp(1.1rem,2.2vw,1.5rem)}
 .acciones.izq{justify-content:flex-start;margin-top:36px}
 .btn.d{border-color:var(--azul);color:var(--azul)}
 .btn.d:hover{background:var(--azul);color:#fff;transform:translateY(-2px)}
-.btn[aria-disabled=true]{opacity:.45}
+.btn[aria-disabled=true]{opacity:.5;filter:saturate(.6);cursor:not-allowed}
 .btn.grande{margin-top:34px;padding:19px 46px}
 .exps{padding-bottom:90px}
 
@@ -146,10 +159,12 @@ section{padding:120px 0}
 .opciones b{display:block;font-weight:400;font-size:1.25rem;line-height:1.2}
 .opciones small{color:#9fb4c4;font-size:.8rem;letter-spacing:.04em}
 .campos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.caja input[type=date]{width:100%;height:54px;background:transparent;border:1px solid #ffffff33;color:#fff;padding:0 14px;font:inherit;color-scheme:dark}
+.caja input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;width:100%;height:54px;background:transparent;border:1px solid #ffffff33;color:#fff;padding:0 14px;font:inherit;color-scheme:dark}
 .pers{display:flex;align-items:center;border:1px solid #ffffff33;height:54px}
 .pers button{width:54px;height:100%;background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer;transition:background .2s}
 .pers button:hover{background:#ffffff14}
+.pers button:disabled{opacity:.3;cursor:default;background:none}
+.tope{display:block;margin-top:8px;font-size:.78rem;color:#9fb4c4;letter-spacing:.04em}
 .pers output{flex:1;text-align:center;font-size:1.25rem}
 .resumen{border-top:1px solid #ffffff26;padding-top:28px;display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
 .resumen .t{font-size:clamp(1.2rem,2.6vw,1.6rem);line-height:1.3}
@@ -168,7 +183,7 @@ section{padding:120px 0}
 .sl[hidden]{display:none}
 .sl img{width:100%;height:100%;object-fit:cover}
 .fl{position:absolute;top:50%;margin-top:-28px;width:56px;height:56px;border-radius:50%;border:1px solid #ffffff66;background:#0c223666;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font-size:2rem;line-height:1;cursor:pointer;transition:background .2s,transform .2s;display:grid;place-items:center;padding:0 0 4px}
-.fl:hover{background:var(--rosa);transform:scale(1.07)}
+.fl:hover{background:var(--rosa-b);transform:scale(1.07)}
 .fa{left:18px}.fs{right:18px}
 .cuenta{position:absolute;right:18px;bottom:16px;margin:0;padding:6px 16px;border-radius:999px;background:#0c223680;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:.78rem;letter-spacing:.18em}
 .mini{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin-top:14px;padding:4px 2px;position:relative}
@@ -176,18 +191,14 @@ section{padding:120px 0}
 .mini button{flex:0 0 auto;width:104px;height:70px;padding:0;border:2px solid transparent;border-radius:14px;overflow:hidden;cursor:pointer;opacity:.6;background:none;transition:opacity .2s,border-color .2s}
 .mini button[hidden]{display:none}
 .mini button:hover{opacity:1}
-.mini button[aria-current=true]{opacity:1;border-color:var(--rosa)}
+.mini button[aria-current=true]{opacity:1;border-color:var(--rosa-b)}
 .mini img{width:100%;height:100%;object-fit:cover}
 @media(max-width:700px){.fl{width:44px;height:44px;font-size:1.6rem;margin-top:-22px}.fa{left:10px}.fs{right:10px}.mini button{width:84px;height:58px}}
-/* dos fotos */
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.duo img{width:100%;height:clamp(260px,42vw,560px);object-fit:cover;display:block}
-@media(max-width:700px){.duo{grid-template-columns:1fr}}
 
 /* pasos */
 .pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:50px}
 .pasos div{text-align:center}
-.pasos span{display:block;font-size:3.4rem;color:var(--rosa);line-height:1;font-weight:300}
+.pasos span{display:block;font-size:3.4rem;color:var(--rosa-t);line-height:1;font-weight:300}
 .pasos h3{font-size:1.5rem;margin:14px 0 8px}
 .pasos p{color:var(--suave)}
 
@@ -196,21 +207,38 @@ section{padding:120px 0}
 .contacto h2{color:#fff;font-size:clamp(2.4rem,7vw,5.4rem);letter-spacing:.06em;margin:16px 0 0;text-transform:uppercase}
 .contacto .linea{margin:28px auto}
 .contacto p{color:#b9c9d6;max-width:46ch;margin:0 auto}
-.mail{display:inline-block;margin-top:36px;font-size:clamp(1.1rem,2.8vw,1.6rem);letter-spacing:.06em;text-decoration:none;color:#fff;border-bottom:1px solid var(--rosa);padding-bottom:4px;transition:color .25s}
-.mail:hover{color:var(--rosa-suave)}
-.contacto .num{margin-top:22px;color:#fff;letter-spacing:.12em}
+.contacto .num{margin-top:22px;letter-spacing:.12em}
+.contacto .num a{color:#fff;text-decoration:none;border-bottom:1px solid #ffffff55}
 .contacto small{display:block;margin-top:34px;color:#8aa0b2;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase}
 
-footer{background:#091a2a;color:#8aa0b2;padding:30px 0;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase}
+footer{background:#091a2a;color:#8aa0b2;padding:54px 0 30px;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase}
+footer .arriba{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:26px;padding-bottom:30px;margin-bottom:24px;border-bottom:1px solid #ffffff14}
+footer .logo{font-size:1rem}
+footer .lema{margin-top:10px;text-transform:none;letter-spacing:.02em;font-size:.9rem;color:#8aa0b2;max-width:34ch}
+footer nav{display:flex;flex-wrap:wrap;gap:10px 26px}
+footer nav a{text-decoration:none;color:#c3d0da;padding:6px 0}
+footer nav a:hover{color:#fff}
 footer .cred{max-width:1160px;margin:18px auto 0;padding:0 5%;font-size:.66rem;letter-spacing:.06em;text-transform:none;line-height:1.7;color:#6f879a}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 /* barra fija móvil */
 .barra{display:none}
+.enlaces{display:contents}
+.menu-btn{display:none}
 @media (max-width:1000px){.exp{grid-template-columns:repeat(2,1fr)}.opciones{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.exp{grid-template-columns:1fr}}
 @media (max-width:860px){
-  .nav a.l,.nav .pill{display:none}
+  .nav{gap:12px}
+  .menu-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff4d;background:#ffffff1a;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer;padding:0;order:3}
+  .menu-btn i{display:block;width:18px;height:2px;background:#fff;border-radius:2px;box-shadow:0 6px 0 #fff,0 -6px 0 #fff;transition:box-shadow .2s,transform .2s}
+  .menu-btn[aria-expanded=true] i{box-shadow:none;transform:rotate(45deg)}
+  .menu-btn[aria-expanded=true] i::after{content:"";display:block;width:18px;height:2px;background:#fff;border-radius:2px;transform:rotate(90deg)}
+  .enlaces{display:grid;gap:2px;position:fixed;left:12px;right:12px;top:72px;padding:14px;border-radius:24px;background:#0c2236e6;-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border:1px solid #ffffff2e;box-shadow:0 30px 70px -20px #000c;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s,transform .25s,visibility .25s}
+  .enlaces.ab{opacity:1;visibility:visible;transform:none}
+  .enlaces a.l{display:block;padding:16px 14px;font-size:.84rem;border-radius:14px}
+  .enlaces a.l::after{display:none}
+  .enlaces a.l:active{background:#ffffff14}
+  .enlaces .pill{display:block;text-align:center;margin-top:8px;padding:15px}
   section{padding:84px 0}
   .hero>img{top:12%;height:88%}
   .hero .acciones{flex-wrap:nowrap;gap:10px;margin-top:22px}
@@ -219,12 +247,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .act.inv .fotos{order:0}
   .campos{grid-template-columns:1fr}
   .act .datos{grid-template-columns:1fr 1fr}
+  .act .datos div:last-child{grid-column:1/-1}
+  .resumen .btn{width:100%}
+  .acciones.izq .btn{flex:1 1 auto}
   .ficha figure::before{inset:14px -10px -14px 10px}
-  .barra{display:block;position:fixed;z-index:40;left:0;right:0;bottom:0;padding:12px 5% calc(12px + env(safe-area-inset-bottom));background:#0c2236f2;backdrop-filter:blur(10px)}
-  .barra a{display:block;text-align:center;background:var(--rosa);color:#fff;text-decoration:none;border-radius:999px;padding:14px;font-size:.78rem;letter-spacing:.26em;text-transform:uppercase}
+  .barra{display:block;position:fixed;z-index:25;left:0;right:0;bottom:0;padding:12px 5% calc(12px + env(safe-area-inset-bottom));background:#0c2236f2;transition:transform .35s,opacity .35s}
+  .barra.oc{transform:translateY(160%);opacity:0;pointer-events:none}
+  .barra a{display:block;text-align:center;background:var(--rosa-b);font-weight:500;color:#fff;text-decoration:none;border-radius:999px;padding:14px;font-size:.78rem;letter-spacing:.26em;text-transform:uppercase}
   footer{padding-bottom:90px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero>img,.bajar{animation:none;transform:none}.js .rv{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero>img,.bajar{animation:none;transform:none}.js .rv{opacity:1;transform:none;transition:none}.exp a:hover,.btn:hover,.fl:hover{transform:none}}
 
 .nav a.l{white-space:nowrap}
 @media(max-width:1180px){.nav{gap:20px}.nav a.l{letter-spacing:.16em;font-size:.72rem}.pill{padding:10px 20px}}
@@ -247,6 +279,7 @@ header.solido{border-bottom:1px solid #ffffff1f}
 .caja input[type=date],.pers{border-radius:var(--r2);background:#ffffff0d}
 .pers button{border-radius:var(--r2)}
 .contacto .btn.grande{box-shadow:0 14px 40px -14px var(--rosa)}
+header.abierto{background:#0c2236ee}
 @media (max-width:860px){
   .barra{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:8px;border-radius:999px;background:#0c223699;-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid #ffffff2e;box-shadow:0 14px 40px -14px #000a}
   .barra a{padding:13px}
@@ -256,16 +289,20 @@ header.solido{border-bottom:1px solid #ffffff1f}
 </style>
 </head>
 <body>
+<a class="salto" href="#actividades">Saltar al contenido</a>
 
 <header id="cab">
   <div class="wrap">
     <a class="logo" href="./" aria-label="Salty Boat">Salty<b>Boat</b></a>
     <nav class="nav" aria-label="Principal">
-      <a class="l" href="#actividades">Actividades</a>
-      <a class="l" href="#reserva">Calcula tu salida</a>
-      <a class="l" href="#galeria">Galería</a>
-      <a class="l" href="#barco">El barco</a>
-      <a class="pill" href="https://wa.me/34653658779?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20excursiones%20en%20barco%20de%20Salty%20Boat." target="_blank" rel="noopener">Reservar</a>
+      <div class="enlaces" id="menu">
+        <a class="l" href="#actividades">Actividades</a>
+        <a class="l" href="#reserva">Calcula tu salida</a>
+        <a class="l" href="#galeria">Galería</a>
+        <a class="l" href="#barco">El barco</a>
+        <a class="pill" href="https://wa.me/34653658779?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20excursiones%20en%20barco%20de%20Salty%20Boat." target="_blank" rel="noopener">Reservar</a>
+      </div>
+      <button type="button" class="menu-btn" id="menu-btn" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i></button>
       <div class="idiomas" role="group" aria-label="Idioma / Language">
         <a href="./" hreflang="es" lang="es" title="Español" aria-label="Español" aria-current="true">
           <svg viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#c60b1e"/><rect y=".5" width="3" height="1" fill="#ffc400"/></svg>
@@ -280,7 +317,7 @@ header.solido{border-bottom:1px solid #ffffff1f}
 
 <main>
   <div class="hero">
-    <img src="img/cala.jpg" alt="Vista aérea del barco fondeado en una cala de aguas turquesa" fetchpriority="high">
+    <img src="img/cala.jpg" srcset="img/r/cala-480.webp 480w, img/r/cala-800.webp 800w, img/r/cala-1200.webp 1200w, img/r/cala-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="Vista aérea del barco fondeado en una cala de aguas turquesa" fetchpriority="high">
     <div class="in">
       <p class="kicker" style="color:var(--rosa-suave)">Excursiones privadas en barco · Mallorca</p>
       <h1>Salty <b>Boat</b></h1>
@@ -301,11 +338,11 @@ header.solido{border-bottom:1px solid #ffffff1f}
         <h2>Elige tu plan a bordo</h2>
         <p>Cuatro salidas, a tu ritmo. Toca la que más te guste para ver los detalles.</p>
       </div>
-      <div class="exp rv"><a href="#delfines" data-card="delfines"><span class="n">01</span><h3>Delfines</h3><p class="h">06:00–09:00</p><p>Salida de madrugada para buscar delfines en el mar.</p><span class="mas">Ver más →</span></a><a href="#manana" data-card="manana"><span class="n">02</span><h3>Mañana</h3><p class="h">10:00–13:00</p><p>Navegar por la costa y bañarse con la luz suave del día.</p><span class="mas">Ver más →</span></a><a href="#tarde" data-card="tarde"><span class="n">03</span><h3>Tarde</h3><p class="h">13:30–18:30</p><p>La salida más larga: cinco horas para disfrutar sin mirar el reloj.</p><span class="mas">Ver más →</span></a><a href="#sunset" data-card="sunset"><span class="n">04</span><h3>Sunset</h3><p class="h">salida 19:22</p><p>Navegar al final del día, con la luz dorada sobre la costa.</p><span class="mas">Ver más →</span></a></div>
+      <div class="exp rv"><a href="#delfines"><span class="n">01</span><h3>Delfines</h3><p class="h">06:00–09:00</p><p>Salida de madrugada para buscar delfines en el mar.</p><span class="mas">Ver más <span aria-hidden="true">→</span></span></a><a href="#manana"><span class="n">02</span><h3>Mañana</h3><p class="h">10:00–13:00</p><p>Navegar por la costa y bañarse con la luz suave del día.</p><span class="mas">Ver más <span aria-hidden="true">→</span></span></a><a href="#tarde"><span class="n">03</span><h3>Tarde</h3><p class="h">13:30–18:30</p><p>La salida más larga: cinco horas para disfrutar sin mirar el reloj.</p><span class="mas">Ver más <span aria-hidden="true">→</span></span></a><a href="#sunset"><span class="n">04</span><h3>Sunset</h3><p class="h">salida 19:22</p><p>Navegar al final del día, con la luz dorada sobre la costa.</p><span class="mas">Ver más <span aria-hidden="true">→</span></span></a></div>
     </div>
   </section>
 
-  <section class="act" id="delfines"><div class="wrap"><div class="fotos rv"><img src="img/delfin.jpg" width="1230" height="692" alt="Delfín mular nadando cerca de la superficie" loading="lazy" decoding="async"><img src="img/cala-clara.jpg" width="1600" height="1023" alt="Aguas turquesas y rocas en Cala Clara" loading="lazy" decoding="async"></div><div class="rv"><p class="kicker">01 · 06:00–09:00</p><h2>Delfines</h2><div class="linea"></div><p class="lead">Madrugamos para salir cuando el mar suele estar en calma y buscar delfines frente a la costa norte de Mallorca.</p><p class="d">Si aparecen, los observamos con respeto y a distancia, sin perseguirlos. Es fauna salvaje: depende de la temporada y de la suerte, y no se puede garantizar verlos. Con o sin delfines, la salida es un buen plan para ver amanecer sobre el mar.</p><div class="datos"><div><strong>06:00–09:00</strong><span>Horario</span></div><div><strong>3 h</strong><span>Duración</span></div><div><strong>Lunes y jueves</strong><span>Días</span></div></div><p class="precio"><span>Precio</span> 700 € la salida</p><div class="acciones izq"><a class="btn s" href="https://wa.me/34653658779?text=Hola%2C%20quiero%20reservar%20la%20salida%20%C2%ABDelfines%C2%BB%20%2806%3A00%E2%80%9309%3A00%29.%20%C2%BFQu%C3%A9%20disponibilidad%20hay%3F" target="_blank" rel="noopener">Reservar esta salida</a><a class="btn d" href="#reserva" data-pick="delfines">Calcular</a></div></div></div></section><section class="act inv" id="manana"><div class="wrap"><div class="fotos rv"><img src="img/cap-formentor.jpg" width="1600" height="1098" alt="Costa azul del Cap de Formentor" loading="lazy" decoding="async"><img src="img/cala.jpg" width="1600" height="900" alt="Vista aérea del barco fondeado en una cala" loading="lazy" decoding="async"></div><div class="rv"><p class="kicker">02 · 10:00–13:00</p><h2>Mañana</h2><div class="linea"></div><p class="lead">Una salida de mañana para recorrer la costa norte, buscar una cala tranquila y bañarse sin prisas.</p><p class="d">Navegamos con la luz suave del día, paramos donde el mar invita al baño y disfrutamos del barco: solárium, sombra, tobogán y tablas de paddle surf.</p><div class="datos"><div><strong>10:00–13:00</strong><span>Horario</span></div><div><strong>3 h</strong><span>Duración</span></div><div><strong>Según disponibilidad</strong><span>Días</span></div></div><p class="precio"><span>Precio</span> 400 € hasta 7 personas · +50 € por persona extra (máx. 11)</p><div class="acciones izq"><a class="btn s" href="https://wa.me/34653658779?text=Hola%2C%20quiero%20reservar%20la%20salida%20%C2%ABMa%C3%B1ana%C2%BB%20%2810%3A00%E2%80%9313%3A00%29.%20%C2%BFQu%C3%A9%20disponibilidad%20hay%3F" target="_blank" rel="noopener">Reservar esta salida</a><a class="btn d" href="#reserva" data-pick="manana">Calcular</a></div></div></div></section><section class="act" id="tarde"><div class="wrap"><div class="fotos rv"><img src="img/sant-vicenc.jpg" width="1600" height="1001" alt="Cala Sant Vicenç, entre acantilados" loading="lazy" decoding="async"><img src="img/barco-lateral.jpg" width="1600" height="900" alt="El barco fondeado, con toldo y tablas de paddle surf" loading="lazy" decoding="async"></div><div class="rv"><p class="kicker">03 · 13:30–18:30</p><h2>Tarde</h2><div class="linea"></div><p class="lead">La salida más larga: cinco horas para navegar sin prisa y quedarse en las calas que más os gusten.</p><p class="d">Tiempo de sobra para bañarse, tomar el sol, probar el paddle surf y descubrir rincones de la costa del norte de Mallorca que solo se ven desde el mar.</p><div class="datos"><div><strong>13:30–18:30</strong><span>Horario</span></div><div><strong>5 h</strong><span>Duración</span></div><div><strong>Según disponibilidad</strong><span>Días</span></div></div><p class="precio"><span>Precio</span> 400 € hasta 7 personas · +50 € por persona extra (máx. 11)</p><div class="acciones izq"><a class="btn s" href="https://wa.me/34653658779?text=Hola%2C%20quiero%20reservar%20la%20salida%20%C2%ABTarde%C2%BB%20%2813%3A30%E2%80%9318%3A30%29.%20%C2%BFQu%C3%A9%20disponibilidad%20hay%3F" target="_blank" rel="noopener">Reservar esta salida</a><a class="btn d" href="#reserva" data-pick="tarde">Calcular</a></div></div></div></section><section class="act inv" id="sunset"><div class="wrap"><div class="fotos rv"><img src="img/sunset.jpg" width="1920" height="1080" alt="Puesta de sol sobre el mar en Mallorca" loading="lazy" decoding="async"><img src="img/cubierta.jpg" width="1600" height="900" alt="Solárium del barco con colchonetas" loading="lazy" decoding="async"></div><div class="rv"><p class="kicker">04 · salida 19:22</p><h2>Sunset</h2><div class="linea"></div><p class="lead">Navegar al final del día, con luz dorada sobre la costa y el mar en calma.</p><p class="d">Ideal para parejas, amigos o una ocasión especial. Pregúntanos por la hora exacta de la puesta de sol en la fecha que elijas.</p><div class="datos"><div><strong>19:22</strong><span>Salida</span></div><div><strong>Consultar</strong><span>Duración</span></div><div><strong>Según disponibilidad</strong><span>Días</span></div></div><p class="precio"><span>Precio</span> 650 € la salida</p><div class="acciones izq"><a class="btn s" href="https://wa.me/34653658779?text=Hola%2C%20quiero%20reservar%20la%20salida%20%C2%ABSunset%C2%BB%20%28salida%2019%3A22%29.%20%C2%BFQu%C3%A9%20disponibilidad%20hay%3F" target="_blank" rel="noopener">Reservar esta salida</a><a class="btn d" href="#reserva" data-pick="sunset">Calcular</a></div></div></div></section>
+  <section class="act" id="delfines" aria-labelledby="t-delfines"><div class="wrap"><div class="fotos rv"><img src="img/delfin.jpg" srcset="img/r/delfin-480.webp 480w, img/r/delfin-800.webp 800w, img/r/delfin-1200.webp 1200w" sizes="(max-width:860px) 90vw, 560px" width="1230" height="692" alt="Delfín mular nadando cerca de la superficie" loading="lazy" decoding="async"><img src="img/cala-clara.jpg" srcset="img/r/cala-clara-480.webp 480w, img/r/cala-clara-800.webp 800w, img/r/cala-clara-1200.webp 1200w, img/r/cala-clara-1600.webp 1600w" sizes="(max-width:860px) 90vw, 560px" width="1600" height="1023" alt="Aguas turquesas y rocas en Cala Clara" loading="lazy" decoding="async"></div><div class="rv"><p class="kicker">01 · 06:00–09:00</p><h2 id="t-delfines">Delfines</h2><div class="linea"></div><p class="lead">Madrugamos para salir cuando el mar suele estar en calma y buscar delfines frente a la costa norte de Mallorca.</p><p class="d">Si aparecen, los observamos con respeto y a distancia, sin perseguirlos. Es fauna salvaje: depende de la temporada y de la suerte, y no se puede garantizar verlos. Con o sin delfines, la salida es un buen plan para ver amanecer sobre el mar.</p><div class="datos"><div><strong>06:00–09:00</strong><span>Horario</span></div><div><strong>3 h</strong><span>Duración</span></div><div><strong>Lunes y jueves</strong><span>Días</span></div></div><p class="precio"><span>Precio</span> 700 € la salida</p><div class="acciones izq"><a class="btn s" href="https://wa.me/34653658779?text=Hola%2C%20quiero%20reservar%20la%20salida%20%C2%ABDelfines%C2%BB%20%2806%3A00%E2%80%9309%3A00%29.%20%C2%BFQu%C3%A9%20disponibilidad%20hay%3F" target="_blank" rel="noopener">Reservar esta salida</a><a class="btn d" href="#reserva" data-pick="delfines">Calcular</a></div></div></div></section><section class="act inv" id="manana" aria-labelledby="t-manana"><div class="wrap"><div class="fotos rv"><img src="img/cap-formentor.jpg" srcset="img/r/cap-formentor-480.webp 480w, img/r/cap-formentor-800.webp 800w, img/r/cap-formentor-1200.webp 1200w, img/r/cap-formentor-1600.webp 1600w" sizes="(max-width:860px) 90vw, 560px" width="1600" height="1098" alt="Costa azul del Cap de Formentor" loading="lazy" decoding="async"><img src="img/cala.jpg" srcset="img/r/cala-480.webp 480w, img/r/cala-800.webp 800w, img/r/cala-1200.webp 1200w, img/r/cala-1600.webp 1600w" sizes="(max-width:860px) 90vw, 560px" width="1600" height="900" alt="Vista aérea del barco fondeado en una cala" loading="lazy" decoding="async"></div><div class="rv"><p class="kicker">02 · 10:00–13:00</p><h2 id="t-manana">Mañana</h2><div class="linea"></div><p class="lead">Una salida de mañana para recorrer la costa norte, buscar una cala tranquila y bañarse sin prisas.</p><p class="d">Navegamos con la luz suave del día, paramos donde el mar invita al baño y disfrutamos del barco: solárium, sombra, tobogán y tablas de paddle surf.</p><div class="datos"><div><strong>10:00–13:00</strong><span>Horario</span></div><div><strong>3 h</strong><span>Duración</span></div><div><strong>Según disponibilidad</strong><span>Días</span></div></div><p class="precio"><span>Precio</span> 400 € hasta 7 personas · +50 € por persona extra (máx. 11)</p><div class="acciones izq"><a class="btn s" href="https://wa.me/34653658779?text=Hola%2C%20quiero%20reservar%20la%20salida%20%C2%ABMa%C3%B1ana%C2%BB%20%2810%3A00%E2%80%9313%3A00%29.%20%C2%BFQu%C3%A9%20disponibilidad%20hay%3F" target="_blank" rel="noopener">Reservar esta salida</a><a class="btn d" href="#reserva" data-pick="manana">Calcular</a></div></div></div></section><section class="act" id="tarde" aria-labelledby="t-tarde"><div class="wrap"><div class="fotos rv"><img src="img/sant-vicenc.jpg" srcset="img/r/sant-vicenc-480.webp 480w, img/r/sant-vicenc-800.webp 800w, img/r/sant-vicenc-1200.webp 1200w, img/r/sant-vicenc-1600.webp 1600w" sizes="(max-width:860px) 90vw, 560px" width="1600" height="1001" alt="Cala Sant Vicenç, entre acantilados" loading="lazy" decoding="async"><img src="img/barco-lateral.jpg" srcset="img/r/barco-lateral-480.webp 480w, img/r/barco-lateral-800.webp 800w, img/r/barco-lateral-1200.webp 1200w, img/r/barco-lateral-1600.webp 1600w" sizes="(max-width:860px) 90vw, 560px" width="1600" height="900" alt="El barco fondeado, con toldo y tablas de paddle surf" loading="lazy" decoding="async"></div><div class="rv"><p class="kicker">03 · 13:30–18:30</p><h2 id="t-tarde">Tarde</h2><div class="linea"></div><p class="lead">La salida más larga: cinco horas para navegar sin prisa y quedarse en las calas que más os gusten.</p><p class="d">Tiempo de sobra para bañarse, tomar el sol, probar el paddle surf y descubrir rincones de la costa del norte de Mallorca que solo se ven desde el mar.</p><div class="datos"><div><strong>13:30–18:30</strong><span>Horario</span></div><div><strong>5 h</strong><span>Duración</span></div><div><strong>Según disponibilidad</strong><span>Días</span></div></div><p class="precio"><span>Precio</span> 400 € hasta 7 personas · +50 € por persona extra (máx. 11)</p><div class="acciones izq"><a class="btn s" href="https://wa.me/34653658779?text=Hola%2C%20quiero%20reservar%20la%20salida%20%C2%ABTarde%C2%BB%20%2813%3A30%E2%80%9318%3A30%29.%20%C2%BFQu%C3%A9%20disponibilidad%20hay%3F" target="_blank" rel="noopener">Reservar esta salida</a><a class="btn d" href="#reserva" data-pick="tarde">Calcular</a></div></div></div></section><section class="act inv" id="sunset" aria-labelledby="t-sunset"><div class="wrap"><div class="fotos rv"><img src="img/sunset.jpg" srcset="img/r/sunset-480.webp 480w, img/r/sunset-800.webp 800w, img/r/sunset-1200.webp 1200w, img/r/sunset-1600.webp 1600w" sizes="(max-width:860px) 90vw, 560px" width="1920" height="1080" alt="Puesta de sol sobre el mar en Mallorca" loading="lazy" decoding="async"><img src="img/cubierta.jpg" srcset="img/r/cubierta-480.webp 480w, img/r/cubierta-800.webp 800w, img/r/cubierta-1200.webp 1200w, img/r/cubierta-1600.webp 1600w" sizes="(max-width:860px) 90vw, 560px" width="1600" height="900" alt="Solárium del barco con colchonetas" loading="lazy" decoding="async"></div><div class="rv"><p class="kicker">04 · salida 19:22</p><h2 id="t-sunset">Sunset</h2><div class="linea"></div><p class="lead">Navegar al final del día, con luz dorada sobre la costa y el mar en calma.</p><p class="d">Ideal para parejas, amigos o una ocasión especial. Pregúntanos por la hora exacta de la puesta de sol en la fecha que elijas.</p><div class="datos"><div><strong>19:22</strong><span>Salida</span></div><div><strong>Consultar</strong><span>Duración</span></div><div><strong>Según disponibilidad</strong><span>Días</span></div></div><p class="precio"><span>Precio</span> 650 € la salida</p><div class="acciones izq"><a class="btn s" href="https://wa.me/34653658779?text=Hola%2C%20quiero%20reservar%20la%20salida%20%C2%ABSunset%C2%BB%20%28salida%2019%3A22%29.%20%C2%BFQu%C3%A9%20disponibilidad%20hay%3F" target="_blank" rel="noopener">Reservar esta salida</a><a class="btn d" href="#reserva" data-pick="sunset">Calcular</a></div></div></div></section>
 
   <section class="calc" id="reserva">
     <div class="wrap">
@@ -320,10 +357,11 @@ header.solido{border-bottom:1px solid #ffffff1f}
           <label class="f"><span>Fecha</span><input type="date" id="fecha" required></label>
           <div class="f"><span id="lp">Personas</span>
             <div class="pers" role="group" aria-labelledby="lp">
-              <button type="button" id="menos" aria-label="-">−</button>
+              <button type="button" id="menos" aria-label="Una persona menos">−</button>
               <output id="npers" aria-live="polite">2</output>
-              <button type="button" id="mas" aria-label="+">+</button>
+              <button type="button" id="mas" aria-label="Una persona más">+</button>
             </div>
+            <small class="tope">Máximo 11 personas a bordo</small>
           </div>
         </div>
         <div class="resumen">
@@ -335,7 +373,7 @@ header.solido{border-bottom:1px solid #ffffff1f}
   </section>
 
   <figure class="banda">
-    <img src="img/cap-formentor.jpg" alt="Costa azul del Cap de Formentor, en el norte de Mallorca, con un islote en el mar" loading="lazy" data-par>
+    <img src="img/cap-formentor.jpg" srcset="img/r/cap-formentor-480.webp 480w, img/r/cap-formentor-800.webp 800w, img/r/cap-formentor-1200.webp 1200w, img/r/cap-formentor-1600.webp 1600w" sizes="100vw" width="1600" height="1098" alt="Costa azul del Cap de Formentor, en el norte de Mallorca, con un islote en el mar" loading="lazy" decoding="async" data-par>
     <figcaption><span>Norte de Mallorca</span>Aguas azules y costas de postal</figcaption>
   </figure>
 
@@ -353,7 +391,7 @@ header.solido{border-bottom:1px solid #ffffff1f}
           <div><strong>Tobogán</strong><span>Para el chapuzón</span></div>
         </div>
       </div>
-      <figure class="rv"><img src="img/barco-cenital.jpg" alt="Vista aérea del barco: solárium con colchonetas, tobogán rosa y zona de sombra" loading="lazy"></figure>
+      <figure class="rv"><img src="img/barco-cenital.jpg" srcset="img/r/barco-cenital-480.webp 480w, img/r/barco-cenital-800.webp 800w, img/r/barco-cenital-1200.webp 1200w, img/r/barco-cenital-1600.webp 1600w" sizes="(max-width:860px) 90vw, 560px" width="1600" height="900" alt="Vista aérea del barco: solárium con colchonetas, tobogán rosa y zona de sombra" loading="lazy" decoding="async"></figure>
     </div>
   </section>
 
@@ -365,12 +403,12 @@ header.solido{border-bottom:1px solid #ffffff1f}
       </div>
       <div class="filtros" role="group" aria-label="Galería"><button type="button" data-f="todo" aria-pressed="true">Todo</button><button type="button" data-f="barco" aria-pressed="false">El barco</button><button type="button" data-f="mallorca" aria-pressed="false">Mallorca</button></div>
       <div class="slider" role="region" aria-roledescription="carousel" aria-label="Galería">
-        <div class="pista" tabindex="0"><figure class="sl" data-g="barco"><img src="img/cala.jpg" width="1600" height="900" alt="Vista aérea del barco fondeado en una cala de aguas turquesa"></figure><figure class="sl" data-g="barco"><img src="img/barco-cenital.jpg" width="1600" height="900" alt="Vista aérea del barco: solárium, tobogán rosa y zona de sombra" loading="lazy" decoding="async"></figure><figure class="sl" data-g="mallorca"><img src="img/cap-formentor.jpg" width="1600" height="1098" alt="Costa azul del Cap de Formentor, en el norte de Mallorca" loading="lazy" decoding="async"></figure><figure class="sl" data-g="barco"><img src="img/barco-lateral.jpg" width="1600" height="900" alt="El barco fondeado, con toldo y tablas de paddle surf" loading="lazy" decoding="async"></figure><figure class="sl" data-g="mallorca"><img src="img/sant-vicenc.jpg" width="1600" height="1001" alt="Cala Sant Vicenç, entre acantilados" loading="lazy" decoding="async"></figure><figure class="sl" data-g="mallorca"><img src="img/delfin.jpg" width="1230" height="692" alt="Delfín mular nadando cerca de la superficie" loading="lazy" decoding="async"></figure><figure class="sl" data-g="barco"><img src="img/cubierta.jpg" width="1600" height="900" alt="Solárium del barco con colchonetas, tobogán rosa y remos" loading="lazy" decoding="async"></figure><figure class="sl" data-g="mallorca"><img src="img/sunset.jpg" width="1920" height="1080" alt="Puesta de sol sobre el mar en Mallorca" loading="lazy" decoding="async"></figure><figure class="sl" data-g="mallorca"><img src="img/cala-clara.jpg" width="1600" height="1023" alt="Aguas turquesas y rocas en Cala Clara" loading="lazy" decoding="async"></figure><figure class="sl" data-g="mallorca"><img src="img/formentor-aereo.jpg" width="1600" height="1060" alt="Costa de Formentor vista desde arriba, con veleros fondeados" loading="lazy" decoding="async"></figure></div>
+        <div class="pista" tabindex="0" aria-label="Fotos de la galería"><figure class="sl" data-g="barco" role="group" aria-roledescription="slide"><img src="img/cala.jpg" srcset="img/r/cala-480.webp 480w, img/r/cala-800.webp 800w, img/r/cala-1200.webp 1200w, img/r/cala-1600.webp 1600w" sizes="(max-width:1290px) 90vw, 1160px" width="1600" height="900" alt="Vista aérea del barco fondeado en una cala de aguas turquesa"></figure><figure class="sl" data-g="barco" role="group" aria-roledescription="slide"><img src="img/barco-cenital.jpg" srcset="img/r/barco-cenital-480.webp 480w, img/r/barco-cenital-800.webp 800w, img/r/barco-cenital-1200.webp 1200w, img/r/barco-cenital-1600.webp 1600w" sizes="(max-width:1290px) 90vw, 1160px" width="1600" height="900" alt="Vista aérea del barco: solárium, tobogán rosa y zona de sombra" loading="lazy" decoding="async"></figure><figure class="sl" data-g="mallorca" role="group" aria-roledescription="slide"><img src="img/cap-formentor.jpg" srcset="img/r/cap-formentor-480.webp 480w, img/r/cap-formentor-800.webp 800w, img/r/cap-formentor-1200.webp 1200w, img/r/cap-formentor-1600.webp 1600w" sizes="(max-width:1290px) 90vw, 1160px" width="1600" height="1098" alt="Costa azul del Cap de Formentor, en el norte de Mallorca" loading="lazy" decoding="async"></figure><figure class="sl" data-g="barco" role="group" aria-roledescription="slide"><img src="img/barco-lateral.jpg" srcset="img/r/barco-lateral-480.webp 480w, img/r/barco-lateral-800.webp 800w, img/r/barco-lateral-1200.webp 1200w, img/r/barco-lateral-1600.webp 1600w" sizes="(max-width:1290px) 90vw, 1160px" width="1600" height="900" alt="El barco fondeado, con toldo y tablas de paddle surf" loading="lazy" decoding="async"></figure><figure class="sl" data-g="mallorca" role="group" aria-roledescription="slide"><img src="img/sant-vicenc.jpg" srcset="img/r/sant-vicenc-480.webp 480w, img/r/sant-vicenc-800.webp 800w, img/r/sant-vicenc-1200.webp 1200w, img/r/sant-vicenc-1600.webp 1600w" sizes="(max-width:1290px) 90vw, 1160px" width="1600" height="1001" alt="Cala Sant Vicenç, entre acantilados" loading="lazy" decoding="async"></figure><figure class="sl" data-g="mallorca" role="group" aria-roledescription="slide"><img src="img/delfin.jpg" srcset="img/r/delfin-480.webp 480w, img/r/delfin-800.webp 800w, img/r/delfin-1200.webp 1200w" sizes="(max-width:1290px) 90vw, 1160px" width="1230" height="692" alt="Delfín mular nadando cerca de la superficie" loading="lazy" decoding="async"></figure><figure class="sl" data-g="barco" role="group" aria-roledescription="slide"><img src="img/cubierta.jpg" srcset="img/r/cubierta-480.webp 480w, img/r/cubierta-800.webp 800w, img/r/cubierta-1200.webp 1200w, img/r/cubierta-1600.webp 1600w" sizes="(max-width:1290px) 90vw, 1160px" width="1600" height="900" alt="Solárium del barco con colchonetas, tobogán rosa y remos" loading="lazy" decoding="async"></figure><figure class="sl" data-g="mallorca" role="group" aria-roledescription="slide"><img src="img/sunset.jpg" srcset="img/r/sunset-480.webp 480w, img/r/sunset-800.webp 800w, img/r/sunset-1200.webp 1200w, img/r/sunset-1600.webp 1600w" sizes="(max-width:1290px) 90vw, 1160px" width="1920" height="1080" alt="Puesta de sol sobre el mar en Mallorca" loading="lazy" decoding="async"></figure><figure class="sl" data-g="mallorca" role="group" aria-roledescription="slide"><img src="img/cala-clara.jpg" srcset="img/r/cala-clara-480.webp 480w, img/r/cala-clara-800.webp 800w, img/r/cala-clara-1200.webp 1200w, img/r/cala-clara-1600.webp 1600w" sizes="(max-width:1290px) 90vw, 1160px" width="1600" height="1023" alt="Aguas turquesas y rocas en Cala Clara" loading="lazy" decoding="async"></figure><figure class="sl" data-g="mallorca" role="group" aria-roledescription="slide"><img src="img/formentor-aereo.jpg" srcset="img/r/formentor-aereo-480.webp 480w, img/r/formentor-aereo-800.webp 800w, img/r/formentor-aereo-1200.webp 1200w, img/r/formentor-aereo-1600.webp 1600w" sizes="(max-width:1290px) 90vw, 1160px" width="1600" height="1060" alt="Costa de Formentor vista desde arriba, con veleros fondeados" loading="lazy" decoding="async"></figure></div>
         <button type="button" class="fl fa" aria-label="Anterior">‹</button>
         <button type="button" class="fl fs" aria-label="Siguiente">›</button>
         <p class="cuenta" id="cuenta" aria-live="polite"></p>
       </div>
-      <div class="mini"><button type="button" data-g="barco" aria-label="Vista aérea del barco fondeado en una cala de aguas turquesa"><img src="img/cala.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" data-g="barco" aria-label="Vista aérea del barco: solárium, tobogán rosa y zona de sombra"><img src="img/barco-cenital.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" data-g="mallorca" aria-label="Costa azul del Cap de Formentor, en el norte de Mallorca"><img src="img/cap-formentor.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" data-g="barco" aria-label="El barco fondeado, con toldo y tablas de paddle surf"><img src="img/barco-lateral.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" data-g="mallorca" aria-label="Cala Sant Vicenç, entre acantilados"><img src="img/sant-vicenc.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" data-g="mallorca" aria-label="Delfín mular nadando cerca de la superficie"><img src="img/delfin.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" data-g="barco" aria-label="Solárium del barco con colchonetas, tobogán rosa y remos"><img src="img/cubierta.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" data-g="mallorca" aria-label="Puesta de sol sobre el mar en Mallorca"><img src="img/sunset.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" data-g="mallorca" aria-label="Aguas turquesas y rocas en Cala Clara"><img src="img/cala-clara.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" data-g="mallorca" aria-label="Costa de Formentor vista desde arriba, con veleros fondeados"><img src="img/formentor-aereo.jpg" alt="" loading="lazy" decoding="async"></button></div>
+      <div class="mini"><button type="button" data-g="barco" aria-label="Vista aérea del barco fondeado en una cala de aguas turquesa"><img src="img/r/cala-480.webp" width="104" height="70" alt="" loading="lazy" decoding="async"></button><button type="button" data-g="barco" aria-label="Vista aérea del barco: solárium, tobogán rosa y zona de sombra"><img src="img/r/barco-cenital-480.webp" width="104" height="70" alt="" loading="lazy" decoding="async"></button><button type="button" data-g="mallorca" aria-label="Costa azul del Cap de Formentor, en el norte de Mallorca"><img src="img/r/cap-formentor-480.webp" width="104" height="70" alt="" loading="lazy" decoding="async"></button><button type="button" data-g="barco" aria-label="El barco fondeado, con toldo y tablas de paddle surf"><img src="img/r/barco-lateral-480.webp" width="104" height="70" alt="" loading="lazy" decoding="async"></button><button type="button" data-g="mallorca" aria-label="Cala Sant Vicenç, entre acantilados"><img src="img/r/sant-vicenc-480.webp" width="104" height="70" alt="" loading="lazy" decoding="async"></button><button type="button" data-g="mallorca" aria-label="Delfín mular nadando cerca de la superficie"><img src="img/r/delfin-480.webp" width="104" height="70" alt="" loading="lazy" decoding="async"></button><button type="button" data-g="barco" aria-label="Solárium del barco con colchonetas, tobogán rosa y remos"><img src="img/r/cubierta-480.webp" width="104" height="70" alt="" loading="lazy" decoding="async"></button><button type="button" data-g="mallorca" aria-label="Puesta de sol sobre el mar en Mallorca"><img src="img/r/sunset-480.webp" width="104" height="70" alt="" loading="lazy" decoding="async"></button><button type="button" data-g="mallorca" aria-label="Aguas turquesas y rocas en Cala Clara"><img src="img/r/cala-clara-480.webp" width="104" height="70" alt="" loading="lazy" decoding="async"></button><button type="button" data-g="mallorca" aria-label="Costa de Formentor vista desde arriba, con veleros fondeados"><img src="img/r/formentor-aereo-480.webp" width="104" height="70" alt="" loading="lazy" decoding="async"></button></div>
     </div>
   </section>
 
@@ -392,26 +430,52 @@ header.solido{border-bottom:1px solid #ffffff1f}
       <div class="linea"></div>
       <p>Escríbenos por WhatsApp y te respondemos con disponibilidad y detalles.</p>
       <a class="btn s grande" href="https://wa.me/34653658779?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20excursiones%20en%20barco%20de%20Salty%20Boat." target="_blank" rel="noopener">Escribir por WhatsApp</a>
-      <p class="num">WhatsApp · +34 653 658 779</p>
+      <p class="num">WhatsApp · <a href="tel:+34653658779">+34 653 658 779</a></p>
       <small>Respondemos por WhatsApp</small>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Salty Boat</span><span>saltyboat.es</span></div><p class="cred">Fotos de Mallorca: Dronepicr (CC BY 3.0), Miquiring (CC BY-SA 4.0), originalpickaxe (CC BY 3.0), Thomas Tolkien (CC BY 2.0), vía Wikimedia Commons.</p></footer>
+<footer>
+  <div class="wrap arriba">
+    <div><a class="logo" href="./" aria-label="Salty Boat">Salty<b>Boat</b></a><p class="lema">Excursiones privadas en barco por el norte de Mallorca.</p></div>
+    <nav aria-label="Principal 2">
+      <a href="#actividades">Actividades</a><a href="#reserva">Calcula tu salida</a><a href="#galeria">Galería</a><a href="#barco">El barco</a>
+      <a href="https://wa.me/34653658779?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20excursiones%20en%20barco%20de%20Salty%20Boat." target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+  <div class="wrap"><span>© 2026 Salty Boat</span><span>saltyboat.es</span></div>
+  <p class="cred">Fotos de Mallorca: Dronepicr (CC BY 3.0), Miquiring (CC BY-SA 4.0), originalpickaxe (CC BY 3.0), Thomas Tolkien (CC BY 2.0), vía Wikimedia Commons.</p>
+</footer>
 <div class="barra"><a href="https://wa.me/34653658779?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20excursiones%20en%20barco%20de%20Salty%20Boat." target="_blank" rel="noopener">Reservar por WhatsApp</a></div>
-<script>window.SB={"wa": "34653658779", "lang": "es", "precios": {"delfines": {"base": 700}, "manana": {"base": 400, "incl": 7, "extra": 50}, "tarde": {"base": 400, "incl": 7, "extra": 50}, "sunset": {"base": 650}}, "max": 11, "pers1": "persona", "persN": "personas", "msg": "Hola, quiero reservar la salida «{act}» ({horario}) el {fecha} para {n} {pers}.{precio} ¿Está disponible?", "js": {"sel_fecha": "Elige una fecha para continuar.", "solo_dias": "Los delfines salen los lunes y los jueves. Elige otro día.", "precio_est": " Precio estimado: {p}.", "total_l": "Precio estimado", "det_extra": " ({b} + {n} × {e})", "fecha_pasada": "Elige una fecha a partir de hoy."}, "acts": {"delfines": {"nombre": "Delfines", "horario": "06:00–09:00"}, "manana": {"nombre": "Mañana", "horario": "10:00–13:00"}, "tarde": {"nombre": "Tarde", "horario": "13:30–18:30"}, "sunset": {"nombre": "Sunset", "horario": "salida 19:22"}}, "total_pers": "Personas"};</script>
+<script>window.SB={"wa": "34653658779", "lang": "es", "precios": {"delfines": {"base": 700}, "manana": {"base": 400, "incl": 7, "extra": 50}, "tarde": {"base": 400, "incl": 7, "extra": 50}, "sunset": {"base": 650}}, "max": 11, "pers1": "persona", "persN": "personas", "msg": "Hola, quiero reservar la salida «{act}» ({horario}) el {fecha} para {n} {pers}.{precio} ¿Está disponible?", "js": {"sel_fecha": "Elige una fecha para continuar.", "solo_dias": "Los delfines salen los lunes y los jueves. Elige otro día.", "precio_est": " Precio estimado: {p}.", "total_l": "Precio estimado", "det_extra": " ({b} + {n} × {e})", "fecha_pasada": "Elige una fecha a partir de hoy."}, "slide": "Foto {i} de {n}", "acts": {"delfines": {"nombre": "Delfines", "horario": "06:00–09:00"}, "manana": {"nombre": "Mañana", "horario": "10:00–13:00"}, "tarde": {"nombre": "Tarde", "horario": "13:30–18:30"}, "sunset": {"nombre": "Sunset", "horario": "salida 19:22"}}};</script>
 
 <script>
 const cab=document.getElementById('cab');
 const f=()=>cab.classList.toggle('solido',scrollY>60);
 f();addEventListener('scroll',f,{passive:true});
+const calmado=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* menú del móvil */
+(()=>{
+  const b=document.getElementById('menu-btn'),m=document.getElementById('menu');
+  const set=o=>{b.setAttribute('aria-expanded',o);m.classList.toggle('ab',o);cab.classList.toggle('abierto',o)};
+  b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));
+  m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}});
+  document.addEventListener('click',e=>{if(!e.target.closest('#cab'))set(false)});
+})();
+/* la barra del móvil se aparta donde ya hay un botón de reservar */
+(()=>{
+  const ba=document.querySelector('.barra');if(!('IntersectionObserver' in window))return;
+  const v=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?v.add(e.target):v.delete(e.target));ba.classList.toggle('oc',v.size>0)},{threshold:.15});
+  document.querySelectorAll('.hero,.act .acciones,#calc,#contacto,footer').forEach(x=>io.observe(x));
+})();
 const rv=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ve');io.unobserve(e.target)}}),{threshold:.12});
   rv.forEach(el=>io.observe(el));
 }else rv.forEach(el=>el.classList.add('ve'));
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+if(!calmado){
   const ps=[...document.querySelectorAll('[data-par]')];
   let tick=false;
   const par=()=>{tick=false;const h=innerHeight;ps.forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const p=(r.top+r.height/2-h/2)/h;im.style.transform='translateY('+(p*-6)+'%)'})};
@@ -424,13 +488,14 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
         fl=[...document.querySelectorAll('.filtros button')],cu=document.getElementById('cuenta');
   const vis=()=>sl.filter(x=>!x.hidden),w=()=>pista.clientWidth;
   let cur=0;const idx=()=>cur;
-  const ir=(i,suave=true)=>{const n=vis().length;i=(i+n)%n;cur=i;marca();pista.scrollTo({left:i*w(),behavior:suave?'smooth':'auto'})};
+  const ir=(i,suave=true)=>{const n=vis().length;i=(i+n)%n;cur=i;marca();pista.scrollTo({left:i*w(),behavior:suave&&!calmado?'smooth':'auto'})};
   function marca(){
     const v=vis(),i=Math.min(cur,v.length-1);
     cu.textContent=(i+1)+' / '+v.length;
+    v.forEach((x,k)=>x.setAttribute('aria-label',window.SB.slide.replace('{i}',k+1).replace('{n}',v.length)));
     th.forEach((t,k)=>t.setAttribute('aria-current',sl[k]===v[i]));
     const a=th.find(t=>t.getAttribute('aria-current')==='true');
-    if(a)a.parentElement.scrollTo({left:a.offsetLeft-a.parentElement.clientWidth/2+a.clientWidth/2,behavior:'smooth'});
+    if(a)a.parentElement.scrollTo({left:a.offsetLeft-a.parentElement.clientWidth/2+a.clientWidth/2,behavior:calmado?'auto':'smooth'});
   }
   let tk=0;pista.addEventListener('scroll',()=>{clearTimeout(tk);tk=setTimeout(()=>{const n=Math.round(pista.scrollLeft/w());if(n!==cur){cur=n;marca()}},140)},{passive:true});
   document.querySelector('.fa').onclick=()=>ir(idx()-1);
@@ -456,7 +521,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   const act=()=>document.querySelector('input[name=act]:checked').value;
   const eur=v=>new Intl.NumberFormat(C.lang==='es'?'es-ES':'en-GB',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(v);
   function upd(){
-    n.textContent=pers;
+    n.textContent=pers;$('menos').disabled=pers<=1;$('mas').disabled=pers>=C.max;
     const a=act(),info=C.acts[a],pr=C.precios[a];
     let precioTxt='',aviso='',ok=true;
     if(!fecha.value){aviso=C.js.sel_fecha;ok=false}

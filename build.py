@@ -4,6 +4,7 @@ Uso:  python build.py
 Los textos de cada idioma, las actividades y la galería están abajo.
 Para cambiar una frase, un horario o un precio se cambia aquí y se vuelve a ejecutar.
 """
+import datetime
 import html as H
 import json
 import pathlib
@@ -81,6 +82,9 @@ ES = dict(
     contact_k="Contacto", contact_h="¿Zarpamos?",
     contact_p="Escríbenos por WhatsApp y te respondemos con disponibilidad y detalles.",
     contact_btn="Escribir por WhatsApp", note="Respondemos por WhatsApp",
+    saltar="Saltar al contenido", menu_l="Menú", menos_l="Una persona menos", mas_l="Una persona más",
+    max_txt="Máximo {m} personas a bordo", slide_l="Foto {i} de {n}", pista_l="Fotos de la galería",
+    pie_txt="Excursiones privadas en barco por el norte de Mallorca.",
     wa_label="WhatsApp",
     actividades={
         "delfines": dict(
@@ -150,6 +154,9 @@ EN = dict(
     contact_k="Contact", contact_h="Ready to sail?",
     contact_p="Message us on WhatsApp and we will reply with availability and details.",
     contact_btn="Message us on WhatsApp", note="We reply on WhatsApp",
+    saltar="Skip to content", menu_l="Menu", menos_l="One guest fewer", mas_l="One more guest",
+    max_txt="Maximum {m} guests on board", slide_l="Photo {i} of {n}", pista_l="Gallery photos",
+    pie_txt="Private boat trips around the north of Mallorca.",
     wa_label="WhatsApp",
     actividades={
         "delfines": dict(
@@ -191,18 +198,44 @@ EN = dict(
 
 
 # ---------------------------------------------------------------- piezas de HTML
+ANCHOS = (480, 800, 1200, 1600)   # versiones de cada foto, para no mandar al móvil la foto grande
+T_100 = "100vw"
+T_MEDIA = "(max-width:860px) 90vw, 560px"
+T_GAL = "(max-width:1290px) 90vw, 1160px"
+
+
 def wa(texto):
     return "https://wa.me/%s?text=%s" % (WHATSAPP, quote(texto, safe=""))
 
 
-_tam = {}
-def img(nombre, alt, base, lazy=True, extra=""):
-    if nombre not in _tam:
-        with Image.open(RAIZ / "img" / (nombre + ".jpg")) as im:
-            _tam[nombre] = im.size
-    w, h = _tam[nombre]
-    return '<img src="%simg/%s.jpg" width="%d" height="%d" alt="%s"%s%s>' % (
-        base, nombre, w, h, H.escape(alt, quote=True), ' loading="lazy" decoding="async"' if lazy else "", extra)
+_fotos = {}
+def foto(nombre):
+    """Tamaño original y anchos disponibles; crea las versiones WebP que falten en img/r/."""
+    if nombre in _fotos:
+        return _fotos[nombre]
+    origen = RAIZ / "img" / (nombre + ".jpg")
+    (RAIZ / "img" / "r").mkdir(exist_ok=True)
+    with Image.open(origen) as im:
+        im = im.convert("RGB")
+        w, h = im.size
+        anchos = [a for a in ANCHOS if a <= w]
+        for a in anchos:
+            dest = RAIZ / "img" / "r" / ("%s-%d.webp" % (nombre, a))
+            if not dest.exists() or dest.stat().st_mtime < origen.stat().st_mtime:
+                im.resize((a, round(h * a / w)), Image.LANCZOS).save(dest, "WEBP", quality=78, method=6)
+    _fotos[nombre] = (w, h, anchos)
+    return _fotos[nombre]
+
+
+def srcset(nombre, base):
+    return ", ".join("%simg/r/%s-%d.webp %dw" % (base, nombre, a, a) for a in foto(nombre)[2])
+
+
+def img(nombre, alt, base, tam, lazy=True, extra=""):
+    w, h, _ = foto(nombre)
+    return '<img src="%simg/%s.jpg" srcset="%s" sizes="%s" width="%d" height="%d" alt="%s"%s%s>' % (
+        base, nombre, srcset(nombre, base), tam, w, h, H.escape(alt, quote=True),
+        ' loading="lazy" decoding="async"' if lazy else "", extra)
 
 
 def horario_txt(a, t):
@@ -219,50 +252,63 @@ def precio_txt(id_, t):
 def piezas(t):
     base = t["base"]
     acts = t["actividades"]
-    tarjetas, bloques, opciones = [], [], []
+    tarjetas, bloques, opciones, ofertas = [], [], [], []
     for i, a in enumerate(ACTIVIDADES, 1):
         x = acts[a["id"]]
         hor = horario_txt(a, t)
         tarjetas.append(
-            '<a href="#%s" data-card="%s"><span class="n">0%d</span><h3>%s</h3><p class="h">%s</p><p>%s</p><span class="mas">%s →</span></a>'
-            % (a["id"], a["id"], i, x["nombre"], H.escape(hor), x["resumen"], t["mas"]))
+            '<a href="#%s"><span class="n">0%d</span><h3>%s</h3><p class="h">%s</p><p>%s</p><span class="mas">%s <span aria-hidden="true">→</span></span></a>'
+            % (a["id"], i, x["nombre"], H.escape(hor), x["resumen"], t["mas"]))
         dur = a["dur"] or t["consultar"]
         etq_h = t["etq_salida"] if a["id"] == "sunset" else t["etq_horario"]
         datos = ('<div class="datos"><div><strong>%s</strong><span>%s</span></div><div><strong>%s</strong><span>%s</span></div>'
                  '<div><strong>%s</strong><span>%s</span></div></div>') % (a["horas"], etq_h, dur, t["etq_dur"], x["dias"], t["etq_dias"])
-        fotos = "".join(img(f, x["alts"][k], base) for k, f in enumerate(a["fotos"]))
+        fotos = "".join(img(f, x["alts"][k], base, T_MEDIA) for k, f in enumerate(a["fotos"]))
         msg = t["msg_act"].format(act=x["nombre"], horario=hor)
         bloques.append(
-            '<section class="act%s" id="%s"><div class="wrap"><div class="fotos rv">%s</div><div class="rv">'
-            '<p class="kicker">0%d · %s</p><h2>%s</h2><div class="linea"></div><p class="lead">%s</p><p class="d">%s</p>%s'
+            '<section class="act%s" id="%s" aria-labelledby="t-%s"><div class="wrap"><div class="fotos rv">%s</div><div class="rv">'
+            '<p class="kicker">0%d · %s</p><h2 id="t-%s">%s</h2><div class="linea"></div><p class="lead">%s</p><p class="d">%s</p>%s'
             '<p class="precio"><span>%s</span> %s</p><div class="acciones izq"><a class="btn s" href="%s" target="_blank" rel="noopener">%s</a>'
             '<a class="btn d" href="#reserva" data-pick="%s">%s</a></div></div></div></section>'
-            % (" inv" if i % 2 == 0 else "", a["id"], fotos, i, H.escape(hor), x["nombre"], x["lead"], x["texto"], datos,
+            % (" inv" if i % 2 == 0 else "", a["id"], a["id"], fotos, i, H.escape(hor), a["id"], x["nombre"], x["lead"], x["texto"], datos,
                t["etq_precio"], precio_txt(a["id"], t), wa(msg), t["reservar_act"], a["id"], t["calcular"]))
         opciones.append(
             '<label><input type="radio" name="act" value="%s"%s><span class="o"><b>%s</b><small>%s</small></span></label>'
             % (a["id"], " checked" if i == 1 else "", x["nombre"], H.escape(hor)))
+        ofertas.append({"@type": "Offer", "name": x["nombre"], "description": x["resumen"], "price": PRECIOS[a["id"]]["base"],
+                        "priceCurrency": "EUR", "url": t["url"] + "#" + a["id"]})
     filtros = "".join('<button type="button" data-f="%s" aria-pressed="%s">%s</button>' % (k, "true" if k == "todo" else "false", t["f_" + k])
                       for k in ("todo", "barco", "mallorca"))
     items, minis = [], []
     for n, (f, grupo, alt_es, alt_en) in enumerate(GALERIA):
         alt = alt_es if t["lang"] == "es" else alt_en
         g = "barco" if grupo == "barco" else "mallorca"
-        items.append('<figure class="sl" data-g="%s">%s</figure>' % (g, img(f, alt, base, lazy=n > 0)))
-        minis.append('<button type="button" data-g="%s" aria-label="%s"><img src="%simg/%s.jpg" alt="" loading="lazy" decoding="async"></button>' % (g, H.escape(alt, quote=True), base, f))
+        items.append('<figure class="sl" data-g="%s" role="group" aria-roledescription="slide">%s</figure>' % (g, img(f, alt, base, T_GAL, lazy=n > 0)))
+        minis.append('<button type="button" data-g="%s" aria-label="%s"><img src="%simg/r/%s-480.webp" width="104" height="70" alt="" loading="lazy" decoding="async"></button>'
+                     % (g, H.escape(alt, quote=True), base, f))
     cfg = dict(
         wa=WHATSAPP, lang=t["lang"], precios=PRECIOS, max=MAX_PERSONAS,
-        pers1=t["pers1"], persN=t["persN"], msg=t["msg_calc"], js=t["js"],
+        pers1=t["pers1"], persN=t["persN"], msg=t["msg_calc"], js=t["js"], slide=t["slide_l"],
         acts={a["id"]: dict(nombre=acts[a["id"]]["nombre"], horario=horario_txt(a, t)) for a in ACTIVIDADES},
-        total_pers=t["calc_pers"],
     )
+    ld = {
+        "@context": "https://schema.org", "@type": "LocalBusiness", "name": "Salty Boat", "url": t["url"],
+        "description": t["desc"], "image": "https://www.saltyboat.es/img/cala.jpg", "telephone": "+" + WHATSAPP,
+        "areaServed": "Mallorca", "address": {"@type": "PostalAddress", "addressRegion": "Illes Balears", "addressCountry": "ES"},
+        "makesOffer": ofertas,
+    }
     return dict(
         exp_cards="".join(tarjetas), acts_html="".join(bloques), calc_opciones="".join(opciones),
         gal_filtros=filtros, gal_items="".join(items), gal_minis="".join(minis),
-        wa_info=wa(t["msg_info"]), wa_info_attr=wa(t["msg_info"]),
+        wa_info=wa(t["msg_info"]),
         cfg_json=json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/"),
-        gal_json=json.dumps([[f, (a_es if t["lang"] == "es" else a_en)] for f, _, a_es, a_en in GALERIA], ensure_ascii=False),
-        wa_num=WHATSAPP_VISIBLE, max_pers=str(MAX_PERSONAS),
+        ld_json=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
+        wa_num=WHATSAPP_VISIBLE, wa_tel="+" + WHATSAPP,
+        max_txt=t["max_txt"].format(m=MAX_PERSONAS),
+        hero_img=img("cala", t["alt_cala"], base, T_100, lazy=False, extra=' fetchpriority="high"'),
+        hero_pre='<link rel="preload" as="image" href="%simg/r/cala-1600.webp" imagesrcset="%s" imagesizes="100vw" fetchpriority="high">' % (base, srcset("cala", base)),
+        banda_img=img("cap-formentor", t["alt_lateral"], base, T_100, extra=" data-par"),
+        barco_img=img("barco-cenital", t["alt_cenital"], base, T_MEDIA),
     )
 
 
@@ -281,5 +327,42 @@ def generar(t, destino):
     print("escrito", destino)
 
 
+def extras():
+    """Archivos para buscadores, página de error e icono para el móvil."""
+    hoy = datetime.date.today().isoformat()
+    urls = "".join(
+        '<url><loc>%s</loc><lastmod>%s</lastmod>'
+        '<xhtml:link rel="alternate" hreflang="es" href="https://www.saltyboat.es/"/>'
+        '<xhtml:link rel="alternate" hreflang="en" href="https://www.saltyboat.es/en/"/></url>' % (u, hoy)
+        for u in ("https://www.saltyboat.es/", "https://www.saltyboat.es/en/"))
+    (RAIZ / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml">%s</urlset>\n' % urls, encoding="utf-8", newline="\n")
+    (RAIZ / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: https://www.saltyboat.es/sitemap.xml\n", encoding="utf-8", newline="\n")
+    (RAIZ / "404.html").write_text("""<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página no encontrada · Salty Boat</title><meta name="robots" content="noindex">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;background:#0c2236;color:#fff;
+font-family:"Jost","Avenir Next","Century Gothic","Segoe UI",system-ui,sans-serif;padding:24px}
+p.k{letter-spacing:.38em;text-transform:uppercase;font-size:.74rem;color:#ffc2d8}h1{font-weight:400;font-size:clamp(2rem,7vw,4rem);margin:.4em 0}
+p{color:#b9c9d6;line-height:1.7}a{display:inline-block;margin:28px 8px 0;padding:15px 34px;border-radius:999px;background:#dc2a6c;color:#fff;
+text-decoration:none;letter-spacing:.24em;text-transform:uppercase;font-size:.78rem}a.o{background:none;border:1px solid #ffffff80}</style></head>
+<body><main><p class="k">Salty Boat</p><h1>Esta página se ha ido a la deriva</h1>
+<p>La dirección no existe o ha cambiado.<br><span lang="en">This page does not exist or has moved.</span></p>
+<a href="/">Volver al inicio</a><a class="o" href="/en/" lang="en">Back to home</a></main></body></html>
+""", encoding="utf-8", newline="\n")
+    icono = RAIZ / "img" / "icono-180.png"
+    if not icono.exists():
+        from PIL import ImageDraw
+        e = 4 * 180 / 64
+        im = Image.new("RGB", (720, 720), "#0c2236")
+        d = ImageDraw.Draw(im)
+        d.line([(32 * e, 12 * e), (32 * e, 40 * e)], fill="#ff5a96", width=int(1.6 * e))
+        d.polygon([(32 * e, 14 * e), (46 * e, 36 * e), (32 * e, 36 * e)], fill="#ff5a96")
+        d.polygon([(18 * e, 44 * e), (46 * e, 44 * e), (41 * e, 52 * e), (23 * e, 52 * e)], fill="#ff5a96")
+        im.resize((180, 180), Image.LANCZOS).save(icono, "PNG", optimize=True)
+
+
 generar(ES, "index.html")
 generar(EN, "en/index.html")
+extras()
