@@ -19,12 +19,15 @@ PLANTILLA = (RAIZ / "plantilla.html").read_text(encoding="utf-8")
 WHATSAPP = "34653658779"          # número de WhatsApp de Salty Boat (con prefijo, sin +)
 WHATSAPP_VISIBLE = "+34 653 658 779"
 
-# PENDIENTE: precios reales. Mientras sea None, el calculador NO muestra importe y dice
-# que el precio se confirma por WhatsApp. Cuando se confirmen, poner la cifra en euros.
-# tipo: "barco" = precio de la salida completa; "persona" = precio por persona.
-PRECIOS = {"delfines": None, "manana": None, "tarde": None, "sunset": None}
-TIPO_PRECIO = "barco"
-MAX_PERSONAS = 12                 # PENDIENTE: capacidad real del barco
+# Precios en euros por salida (barco privado). "incl" = personas incluidas en el precio base,
+# "extra" = euros por cada persona de más. Si no hay "incl", el precio es fijo.
+PRECIOS = {
+    "delfines": dict(base=700),
+    "manana": dict(base=400, incl=7, extra=50),
+    "tarde": dict(base=400, incl=7, extra=50),
+    "sunset": dict(base=650),
+}
+MAX_PERSONAS = 11                 # máximo de personas a bordo
 
 # id, horas, duración, fotos
 ACTIVIDADES = [
@@ -104,15 +107,15 @@ ES = dict(
             alts=["El barco fondeado, con toldo y tablas de paddle surf", "Solárium del barco con colchonetas"],
         ),
     },
-    etq_horario="Horario", etq_salida="Salida", etq_dur="Duración", etq_dias="Días", consultar="Consultar", reservar_act="Reservar esta salida", calcular="Calcular",
+    precio_fijo="{b} € la salida", precio_inc="{b} € hasta {i} personas · +{e} € por persona extra (máx. {m})", etq_precio="Precio", etq_horario="Horario", etq_salida="Salida", etq_dur="Duración", etq_dias="Días", consultar="Consultar", reservar_act="Reservar esta salida", calcular="Calcular",
     msg_info="Hola, quiero información sobre las excursiones en barco de Salty Boat.",
     msg_act="Hola, quiero reservar la salida «{act}» ({horario}). ¿Qué disponibilidad hay?",
     msg_calc="Hola, quiero reservar la salida «{act}» ({horario}) el {fecha} para {n} {pers}.{precio} ¿Está disponible?",
     pers1="persona", persN="personas",
     js=dict(
         sel_fecha="Elige una fecha para continuar.", solo_dias="Los delfines salen los lunes y los jueves. Elige otro día.",
-        precio_wa="El precio te lo confirmamos por WhatsApp.", precio_est=" Precio estimado: {p}.",
-        total_l="Precio estimado", por_persona=" ({n} × {u})", fecha_pasada="Elige una fecha a partir de hoy.",
+        precio_est=" Precio estimado: {p}.",
+        total_l="Precio estimado", det_extra=" ({b} + {n} × {e})", fecha_pasada="Elige una fecha a partir de hoy.",
     ),
 )
 
@@ -173,15 +176,15 @@ EN = dict(
             alts=["The boat at anchor, with an awning and paddle boards", "The boat's sun deck with cushions"],
         ),
     },
-    etq_horario="Time", etq_salida="Departure", etq_dur="Duration", etq_dias="Days", consultar="Ask us", reservar_act="Book this trip", calcular="Calculate",
+    precio_fijo="€{b} per trip", precio_inc="€{b} up to {i} guests · +€{e} per extra guest (max. {m})", etq_precio="Price", etq_horario="Time", etq_salida="Departure", etq_dur="Duration", etq_dias="Days", consultar="Ask us", reservar_act="Book this trip", calcular="Calculate",
     msg_info="Hi, I would like information about Salty Boat's boat trips.",
     msg_act="Hi, I would like to book the \"{act}\" trip ({horario}). What availability do you have?",
     msg_calc="Hi, I would like to book the \"{act}\" trip ({horario}) on {fecha} for {n} {pers}.{precio} Is it available?",
     pers1="guest", persN="guests",
     js=dict(
         sel_fecha="Choose a date to continue.", solo_dias="Dolphin trips run on Mondays and Thursdays. Please choose another day.",
-        precio_wa="We will confirm the price on WhatsApp.", precio_est=" Estimated price: {p}.",
-        total_l="Estimated price", por_persona=" ({n} × {u})", fecha_pasada="Choose a date from today onwards.",
+        precio_est=" Estimated price: {p}.",
+        total_l="Estimated price", det_extra=" ({b} + {n} × {e})", fecha_pasada="Choose a date from today onwards.",
     ),
 )
 
@@ -205,6 +208,13 @@ def horario_txt(a, t):
     return a["horas"] if a["id"] != "sunset" else "%s %s" % (t["etq_salida"].lower(), a["horas"])
 
 
+def precio_txt(id_, t):
+    p = PRECIOS[id_]
+    if "incl" in p:
+        return t["precio_inc"].format(b=p["base"], i=p["incl"], e=p["extra"], m=MAX_PERSONAS)
+    return t["precio_fijo"].format(b=p["base"])
+
+
 def piezas(t):
     base = t["base"]
     acts = t["actividades"]
@@ -224,10 +234,10 @@ def piezas(t):
         bloques.append(
             '<section class="act%s" id="%s"><div class="wrap"><div class="fotos rv">%s</div><div class="rv">'
             '<p class="kicker">0%d · %s</p><h2>%s</h2><div class="linea"></div><p class="lead">%s</p><p class="d">%s</p>%s'
-            '<div class="acciones izq"><a class="btn s" href="%s" target="_blank" rel="noopener">%s</a>'
+            '<p class="precio"><span>%s</span> %s</p><div class="acciones izq"><a class="btn s" href="%s" target="_blank" rel="noopener">%s</a>'
             '<a class="btn d" href="#reserva" data-pick="%s">%s</a></div></div></div></section>'
             % (" inv" if i % 2 == 0 else "", a["id"], fotos, i, H.escape(hor), x["nombre"], x["lead"], x["texto"], datos,
-               wa(msg), t["reservar_act"], a["id"], t["calcular"]))
+               t["etq_precio"], precio_txt(a["id"], t), wa(msg), t["reservar_act"], a["id"], t["calcular"]))
         opciones.append(
             '<label><input type="radio" name="act" value="%s"%s><span class="o"><b>%s</b><small>%s</small></span></label>'
             % (a["id"], " checked" if i == 1 else "", x["nombre"], H.escape(hor)))
@@ -239,7 +249,7 @@ def piezas(t):
         g = "barco" if grupo == "barco" else "mallorca"
         items.append('<button type="button" data-g="%s" data-i="%d" aria-label="%s">%s</button>' % (g, n, H.escape(alt, quote=True), img(f, alt, base)))
     cfg = dict(
-        wa=WHATSAPP, lang=t["lang"], precios=PRECIOS, tipo=TIPO_PRECIO, max=MAX_PERSONAS,
+        wa=WHATSAPP, lang=t["lang"], precios=PRECIOS, max=MAX_PERSONAS,
         pers1=t["pers1"], persN=t["persN"], msg=t["msg_calc"], js=t["js"],
         acts={a["id"]: dict(nombre=acts[a["id"]]["nombre"], horario=horario_txt(a, t)) for a in ACTIVIDADES},
         total_pers=t["calc_pers"],

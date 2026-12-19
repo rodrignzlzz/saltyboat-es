@@ -120,6 +120,8 @@ section{padding:120px 0}
 .act .lead{font-size:1.15rem;color:var(--texto)}
 .act p.d{color:var(--suave);margin-top:14px}
 .act .datos{grid-template-columns:repeat(3,1fr)}
+.precio{margin-top:26px;font-size:1.05rem;color:var(--azul)}
+.precio span{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--rosa);margin-right:10px}
 .act .datos strong{font-size:clamp(1.1rem,2.2vw,1.5rem)}
 .acciones.izq{justify-content:flex-start;margin-top:36px}
 .btn.d{border-color:var(--azul);color:var(--azul)}
@@ -411,12 +413,9 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
       if(dt<new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate())){aviso=C.js.fecha_pasada;ok=false}
       else if(a==='delfines'&&![1,4].includes(dt.getDay())){aviso=C.js.solo_dias;ok=false}
     }
-    if(pr==null){tot.textContent=info.nombre+' · '+info.horario;if(ok)aviso=C.js.precio_wa}
-    else{
-      const t=C.tipo==='persona'?pr*pers:pr;
-      tot.textContent=C.js.total_l+': '+eur(t)+(C.tipo==='persona'?C.js.por_persona.replace('{n}',pers).replace('{u}',eur(pr)):'');
-      precioTxt=C.js.precio_est.replace('{p}',eur(t));
-    }
+    const ex=pr.incl?Math.max(0,pers-pr.incl):0,t=pr.base+ex*(pr.extra||0);
+    tot.textContent=C.js.total_l+': '+eur(t)+(ex?C.js.det_extra.replace('{b}',eur(pr.base)).replace('{n}',ex).replace('{e}',eur(pr.extra)):'');
+    precioTxt=C.js.precio_est.replace('{p}',eur(t));
     av.textContent=aviso;
     go.setAttribute('aria-disabled',ok?'false':'true');
     if(ok){
