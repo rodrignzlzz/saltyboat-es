@@ -7,7 +7,7 @@ Se publica con GitHub Pages en https://www.saltyboat.es (el archivo `CNAME` fija
 ## Cómo se cambia algo
 
 - `plantilla.html`: el diseño (igual para los dos idiomas).
-- `build.py`: los textos en español e inglés, las actividades, los precios, el WhatsApp y la galería.
+- `build.py`: los textos en español e inglés, las actividades, el WhatsApp, las fotos del barco y el punto de encuentro.
 
 Después de cambiar algo, ejecutar `python build.py` (necesita Python con Pillow). Regenera:
 
@@ -18,9 +18,10 @@ Después de cambiar algo, ejecutar `python build.py` (necesita Python con Pillow
 ## Dónde está cada dato (arriba de `build.py`)
 
 - `WHATSAPP`: número al que van todos los botones de reservar.
-- `PRECIOS` y `MAX_PERSONAS`: lo que usa el calculador y lo que se muestra en cada actividad.
-- `ACTIVIDADES`: horario, duración y fotos de cada salida. Los textos están en `ES` y `EN`.
-- `GALERIA`: fotos del carrusel. Para añadir una: guardar el `.jpg` en `img/` y añadir su línea.
+- `TEMPORADA` y `MAX_PERSONAS`: lo que usa el calendario de reserva. Los precios y los horarios no se muestran (precio «a consultar»); los últimos que hubo están apuntados en un comentario de `build.py`.
+- `ACTIVIDADES`: la foto de cada salida. Los textos y los días están en `ES` y `EN`.
+- `BARCO`: fotos de la sección del barco. Para añadir una: guardar el `.jpg` en `img/` y añadir su línea.
+- `LUGAR_LAT`, `LUGAR_LON` y `LUGAR_MAPS`: el punto del mapa de «Dónde encontrarnos» y el destino del botón «Cómo llegar».
 
 ## Pendiente
 

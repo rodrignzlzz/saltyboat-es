@@ -1,0 +1,6 @@
+Fuente alojada en este repositorio (subconjunto latino, obtenida de Google Fonts).
+
+- Jost: Copyright The Jost Project Authors (https://github.com/indestructible-type/Jost)
+
+Bajo SIL Open Font License 1.1: uso libre, tambien comercial, sin vender la fuente por separado.
+Texto completo: https://openfontlicense.org
