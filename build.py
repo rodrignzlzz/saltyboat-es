@@ -51,9 +51,9 @@ ICONOS = {
 
 # fotos del barco (las que se pasan con las flechas): archivo, texto alternativo ES, EN
 BARCO = [
-    ("barco-cenital", "Vista aérea del barco: solárium, tobogán y zona de sombra", "Aerial view of the boat: sun deck, slide and shaded area"),
+    ("barco-cenital", "Vista aérea del barco: solárium y zona de sombra", "Aerial view of the boat: sun deck and shaded area"),
     ("barco-lateral", "El barco fondeado, con toldo y tablas de paddle surf", "The boat at anchor, with an awning and paddle boards"),
-    ("cubierta", "Solárium del barco con colchonetas, tobogán y remos", "The boat's sun deck with cushions, a slide and paddles"),
+    ("cubierta", "Solárium del barco con colchonetas y remos", "The boat's sun deck with cushions and paddles"),
     ("cala", "Vista aérea del barco fondeado en una cala de aguas turquesa", "Aerial view of the boat anchored in a turquoise cove"),
 ]
 
@@ -67,8 +67,8 @@ ES = dict(
     kicker="Port de Pollença · Mallorca", tag="El mar, a tu manera.", see="Ver actividades",
     alt_cala="Vista aérea del barco fondeado en una cala de aguas turquesa",
     boat_k="El barco", boat_h="Espacio para disfrutar del agua",
-    boat_p="Un barco de 12,3 metros pensado para pasar el día en el mar: solárium con colchonetas, zona de sombra, tobogán y tablas de paddle surf. Solo para tu grupo, hasta 11 personas.",
-    eslora="12,3 m", boat_badge="Port de Pollença", d1="Eslora", d2h="11", d2="Personas como máximo", d3h="Tobogán", d3="Para el chapuzón", d4h="Paddle surf", d4="Tablas a bordo",
+    boat_p="Un barco de 12,3 metros pensado para pasar el día en el mar: solárium con colchonetas, zona de sombra, tablas de paddle surf y gafas de snorkel full face. Bebidas incluidas. Solo para tu grupo, hasta 11 personas.",
+    eslora="12,3 m", boat_badge="Port de Pollença", d1="Eslora", d2h="11", d2="Personas como máximo", d3h="Snorkel", d3="Gafas full face", d4h="Paddle surf", d4="Tablas a bordo",
     boat_btn="Preguntar por WhatsApp", msg_barco="Hola, quiero información sobre el barco de Salty Boat.",
     ant="Foto anterior", sig="Foto siguiente", foto_l="Foto {i}",
     exp_k="Actividades", exp_h="Elige tu plan a bordo",
@@ -99,13 +99,13 @@ ES = dict(
         "manana": dict(
             nombre="Mañana", dias="De lunes a domingo", resumen="Navegar por la costa y bañarse con la luz suave del día.",
             lead="Una salida de mañana para recorrer la costa norte, buscar una cala tranquila y bañarse sin prisas.",
-            texto="Navegamos con la luz suave del día, paramos donde el mar invita al baño y disfrutamos del barco: solárium, sombra, tobogán y tablas de paddle surf.",
+            texto="Navegamos con la luz suave del día, paramos donde el mar invita al baño y disfrutamos del barco: solárium, sombra, tablas de paddle surf y gafas de snorkel.",
             alt="Costa azul del Cap de Formentor",
         ),
         "mediodia": dict(
             nombre="Mediodía", dias="De lunes a domingo", resumen="Las horas de más sol: fondear en una cala y tirarse al agua.",
             lead="Las horas centrales del día: el momento de fondear en una cala y tirarse al agua.",
-            texto="Navegamos por la costa norte, paramos a bañarnos donde el mar invite y disfrutamos del barco: solárium, sombra, tobogán y tablas de paddle surf.",
+            texto="Navegamos por la costa norte, paramos a bañarnos donde el mar invite y disfrutamos del barco: solárium, sombra, tablas de paddle surf y gafas de snorkel.",
             alt="Costa de Formentor vista desde arriba, con veleros fondeados",
         ),
         "tarde": dict(
@@ -138,8 +138,8 @@ EN = dict(
     kicker="Port de Pollença · Mallorca", tag="The sea, your way.", see="See activities",
     alt_cala="Aerial view of the boat anchored in a turquoise cove",
     boat_k="The boat", boat_h="Space to enjoy the water",
-    boat_p="A 12.3-metre boat made for a day at sea: sun deck with cushions, shaded area, slide and paddle boards. Just for your group, up to 11 guests.",
-    eslora="12.3 m", boat_badge="Port de Pollença", d1="Length", d2h="11", d2="Guests maximum", d3h="Slide", d3="For a splash", d4h="Paddle boards", d4="On board",
+    boat_p="A 12.3-metre boat made for a day at sea: sun deck with cushions, shaded area, paddle boards and full-face snorkel masks. Drinks included. Just for your group, up to 11 guests.",
+    eslora="12.3 m", boat_badge="Port de Pollença", d1="Length", d2h="11", d2="Guests maximum", d3h="Snorkel", d3="Full-face masks", d4h="Paddle boards", d4="On board",
     boat_btn="Ask on WhatsApp", msg_barco="Hi, I would like information about the Salty Boat boat.",
     ant="Previous photo", sig="Next photo", foto_l="Photo {i}",
     exp_k="Activities", exp_h="Choose your plan on board",
@@ -170,13 +170,13 @@ EN = dict(
         "manana": dict(
             nombre="Morning", dias="Monday to Sunday", resumen="Cruise the coast and swim in the soft morning light.",
             lead="A morning trip along the north coast, finding a quiet cove and swimming without hurry.",
-            texto="We sail in the soft light of the day, stop where the sea invites a swim and enjoy the boat: sun deck, shade, slide and paddle boards.",
+            texto="We sail in the soft light of the day, stop where the sea invites a swim and enjoy the boat: sun deck, shade, paddle boards and snorkel masks.",
             alt="Blue coastline of Cap de Formentor",
         ),
         "mediodia": dict(
             nombre="Midday", dias="Monday to Sunday", resumen="The sunniest hours: anchor in a cove and jump in.",
             lead="The middle of the day: the moment to anchor in a cove and jump into the water.",
-            texto="We cruise the north coast, stop to swim wherever the sea invites us and enjoy the boat: sun deck, shade, slide and paddle boards.",
+            texto="We cruise the north coast, stop to swim wherever the sea invites us and enjoy the boat: sun deck, shade, paddle boards and snorkel masks.",
             alt="Formentor coast from above, with anchored sailboats",
         ),
         "tarde": dict(
