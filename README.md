@@ -20,6 +20,7 @@ Después de cambiar algo, ejecutar `python build.py` (necesita Python con Pillow
 - `WHATSAPP`: número al que van todos los botones de reservar.
 - `TEMPORADA` y `MAX_PERSONAS`: lo que usa el calendario de reserva. Los precios y los horarios no se muestran (precio «a consultar»); los últimos que hubo están apuntados en un comentario de `build.py`.
 - `ACTIVIDADES`: la foto de cada salida. Los textos y los días están en `ES` y `EN`.
+- `DESTINOS`: las calas de la sección «Destinos», con su duración y sus fotos (con más de una foto salen flechas). Sus textos están en `destinos`, dentro de `ES` y `EN`.
 - `BARCO`: fotos de la sección del barco. Para añadir una: guardar el `.jpg` en `img/` y añadir su línea.
 - `LUGAR_LAT`, `LUGAR_LON` y `LUGAR_MAPS`: el punto del mapa de «Dónde encontrarnos» y el destino del botón «Cómo llegar».
 

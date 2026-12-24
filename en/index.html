@@ -66,8 +66,8 @@ header.solido{padding:13px 0;box-shadow:0 1px 0 #ffffff1f}
 
 /* apertura */
 .hero{position:relative;height:100svh;min-height:620px;display:flex;flex-direction:column;justify-content:flex-start;padding-top:max(100px,12vh);align-items:center;text-align:center;color:#fff;overflow:hidden;background:var(--azul)}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%;transform:scale(1.06);animation:zoom 14s ease-out forwards}
-@keyframes zoom{to{transform:scale(1)}}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%;transform-origin:45% 60%;animation:deriva 24s ease-in-out infinite alternate;will-change:transform}
+@keyframes deriva{from{transform:scale(1.03) translate3d(0,0,0)}to{transform:scale(1.16) translate3d(-1.5%,-1.5%,0)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d243899 0%,#0d243822 40%,#0d2438cc 100%)}
 .hero .in{position:relative;z-index:2;padding:0 5%}
 .hero .kicker{color:var(--oro-c)}
@@ -121,20 +121,37 @@ section{padding:96px 0}
 .badge{position:absolute;z-index:2;left:16px;top:16px;padding:8px 14px;border-radius:999px;background:#0d24388c;border:1px solid #ffffff2e;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:.7rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
 .badge b{color:var(--oro-c);font-weight:500}
 
-/* tarjetas de actividades */
-.exp{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-.exp a{position:relative;display:block;text-decoration:none;padding:30px 22px 26px;border:1px solid var(--linea);border-radius:var(--r);background:#fff;transition:background .3s,border-color .3s,transform .3s,box-shadow .3s}
-.exp a:hover{background:var(--azul);border-color:var(--azul);transform:translateY(-5px);box-shadow:0 24px 50px -26px #0d2438}
-.exp .ico{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#c9a66826;color:var(--oro-t);transition:background .3s,color .3s}
-.exp .ico svg{width:26px;height:26px}
-.exp h3{font-size:1.45rem;margin:20px 0 6px;transition:color .3s}
-.exp .h{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--oro-t);margin-bottom:12px;transition:color .3s}
-.exp p{color:var(--suave);font-size:.95rem;font-weight:300;transition:color .3s}
-.exp .mas{display:block;margin-top:18px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--texto);font-weight:500;transition:color .3s}
-.exp a:hover h3{color:#fff}
-.exp a:hover p{color:#c9d6e0}
-.exp a:hover .h,.exp a:hover .mas{color:var(--oro-c)}
-.exp a:hover .ico{background:#ffffff1f;color:var(--oro-c)}
+/* planes: tarjetas con foto */
+.planes{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:940px;margin:0 auto}
+.planes>:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 13px);justify-self:center}
+.plan,.dest{display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 18px #0d243814;scroll-margin-top:100px;transition:transform .3s,box-shadow .3s}
+.plan:hover,.dest:hover{transform:translateY(-4px);box-shadow:0 22px 44px -22px #0d243866}
+.plan-foto{position:relative;overflow:hidden}
+.plan-foto img{width:100%;height:230px;object-fit:cover;transition:transform .8s ease}
+.plan:hover .plan-foto img{transform:scale(1.05)}
+.etq{position:absolute;z-index:2;left:14px;top:14px;padding:7px 13px;border-radius:999px;background:var(--oro);color:var(--azul);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1.2;box-shadow:0 6px 16px -8px #0d2438}
+.plan-txt{display:flex;flex-direction:column;flex:1;padding:24px}
+.plan-txt h3,.dest-txt h3{font-size:1.5rem}
+.plan-txt p{color:var(--suave);font-weight:300;margin:10px 0 22px;flex:1}
+.plan-txt .btn{width:100%}
+
+/* destinos */
+.dests{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.dest{border:1px solid var(--linea);box-shadow:none}
+.dest .gal{aspect-ratio:4/3;border-radius:0}
+.dest .gal-btn{width:38px;height:38px;margin-top:-19px;font-size:1.3rem}
+.dest .gal-prev{left:10px}.dest .gal-next{right:10px}
+.dest-txt{display:flex;flex-direction:column;flex:1;padding:22px 22px 24px}
+.dest-txt h3{padding-bottom:14px;border-bottom:1px solid var(--linea)}
+.dest-txt h3 b{font-weight:400;color:var(--oro-t)}
+.dest-txt ul{list-style:none;padding:0;margin:14px 0 18px;flex:1}
+.dest-txt li{position:relative;padding-left:16px;color:var(--suave);font-weight:300;font-size:.96rem;margin-top:6px}
+.dest-txt li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--oro)}
+.dest .mas{font-size:.76rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--oro-t)}
+.dest .mas:hover{color:var(--azul)}
+.dest.otro{background:var(--azul);border-color:var(--azul);justify-content:center;align-items:center;text-align:center;padding:40px 26px;min-height:300px}
+.dest.otro h3{color:#fff;font-size:1.6rem}
+.dest.otro p{color:#b9c6d2;font-weight:300;margin:12px 0 24px}
 
 /* reserva */
 .calc{background:var(--azul);color:#fff}
@@ -196,9 +213,9 @@ footer .cred{margin-top:18px;font-size:.68rem;letter-spacing:.04em;text-transfor
 .barra{display:none}
 .enlaces{display:contents}
 .menu-btn{display:none}
-@media (max-width:1180px){.exp{grid-template-columns:repeat(3,1fr)}.nav{gap:20px}.nav a.l{letter-spacing:.16em;font-size:.72rem}.pill{padding:10px 20px}}
-@media (max-width:1000px){.exp{grid-template-columns:repeat(2,1fr)}.opciones{grid-template-columns:repeat(2,1fr)}.exp a:last-child,.opciones label:last-child{grid-column:1/-1}}
-@media (max-width:560px){.exp{grid-template-columns:1fr}.exp a:last-child{grid-column:auto}}
+@media (max-width:1180px){.nav{gap:20px}.nav a.l{letter-spacing:.16em;font-size:.72rem}.pill{padding:10px 20px}}
+@media (max-width:1000px){.opciones{grid-template-columns:repeat(2,1fr)}.opciones label:last-child{grid-column:1/-1}.dests{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.planes,.dests{grid-template-columns:1fr}.planes>:last-child:nth-child(odd){width:auto}}
 @media (max-width:860px){
   .nav{gap:12px}
   .menu-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff4d;background:#ffffff1a;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer;padding:0;order:3}
@@ -225,19 +242,20 @@ footer .cred{margin-top:18px;font-size:.68rem;letter-spacing:.04em;text-transfor
   .barra a{display:flex;align-items:center;justify-content:center;line-height:1;text-indent:.16em;min-height:46px;background:var(--oro);font-weight:600;color:var(--azul);text-decoration:none;border-radius:999px;padding:0 13px;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
   footer{padding-bottom:96px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero>img,.bajar{animation:none;transform:none}.js .rv{opacity:1;transform:none;transition:none}.gal-img{transition:none}.exp a:hover,.btn:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero>img,.bajar{animation:none;transform:none}.js .rv{opacity:1;transform:none;transition:none}.gal-img{transition:none}.plan:hover,.dest:hover,.plan:hover .plan-foto img,.btn:hover{transform:none}}
 </style>
 </head>
 <body>
-<a class="salto" href="#barco">Skip to content</a>
+<a class="salto" href="#experiencias">Skip to content</a>
 
 <header id="cab">
   <div class="wrap">
     <a class="logo" href="./" aria-label="Salty Boat">Salty<b>Boat</b></a>
     <nav class="nav" aria-label="Main">
       <div class="enlaces" id="menu">
+        <a class="l" href="#experiencias">Experiences</a>
         <a class="l" href="#barco">The boat</a>
-        <a class="l" href="#actividades">Activities</a>
+        <a class="l" href="#destinos">Destinations</a>
         <a class="l" href="#reserva">Book</a>
         <a class="l" href="#donde">Find us</a>
         <a class="pill" href="https://wa.me/34653658779?text=Hi%2C%20I%20would%20like%20information%20about%20Salty%20Boat%27s%20boat%20trips." target="_blank" rel="noopener">Book now</a>
@@ -265,20 +283,28 @@ footer .cred{margin-top:18px;font-size:.68rem;letter-spacing:.04em;text-transfor
       <p class="tag">The sea, your way.</p>
       <div class="acciones">
         <a class="btn s" href="https://wa.me/34653658779?text=Hi%2C%20I%20would%20like%20information%20about%20Salty%20Boat%27s%20boat%20trips." target="_blank" rel="noopener">Book now</a>
-        <a class="btn o" href="#actividades">See activities</a>
+        <a class="btn o" href="#experiencias">See experiences</a>
       </div>
     </div>
     <span class="bajar" aria-hidden="true"></span>
   </div>
 
+  <section id="experiencias" class="alt">
+    <div class="wrap">
+      <div class="cab rv">
+        <p class="kicker">Experiences</p>
+        <h2>Choose your plan</h2>
+        <p>Five different trips, from first light to sunset. Price on request.</p>
+      </div>
+      <div class="planes rv"><article class="plan" id="delfines"><div class="plan-foto"><img src="../img/delfin.jpg" srcset="../img/r/delfin-480.webp 480w, ../img/r/delfin-800.webp 800w, ../img/r/delfin-1200.webp 1200w" sizes="(max-width:700px) 90vw, 440px" width="1230" height="692" alt="Two dolphins leaping over the sea" loading="lazy" decoding="async"><span class="etq">Mondays and Thursdays</span></div><div class="plan-txt"><h3>Dolphins</h3><p>We set off early, when the sea is usually calm, to look for dolphins off the north coast of Mallorca.</p><a class="btn s" href="#reserva" data-pick="delfines">Book now</a></div></article><article class="plan" id="manana"><div class="plan-foto"><img src="../img/cap-formentor.jpg" srcset="../img/r/cap-formentor-480.webp 480w, ../img/r/cap-formentor-800.webp 800w, ../img/r/cap-formentor-1200.webp 1200w, ../img/r/cap-formentor-1600.webp 1600w" sizes="(max-width:700px) 90vw, 440px" width="1600" height="1098" alt="Blue coastline of Cap de Formentor" loading="lazy" decoding="async"><span class="etq">Monday to Sunday</span></div><div class="plan-txt"><h3>Morning</h3><p>A morning trip along the north coast, finding a quiet cove and swimming without hurry.</p><a class="btn s" href="#reserva" data-pick="manana">Book now</a></div></article><article class="plan" id="mediodia"><div class="plan-foto"><img src="../img/formentor-aereo.jpg" srcset="../img/r/formentor-aereo-480.webp 480w, ../img/r/formentor-aereo-800.webp 800w, ../img/r/formentor-aereo-1200.webp 1200w, ../img/r/formentor-aereo-1600.webp 1600w" sizes="(max-width:700px) 90vw, 440px" width="1600" height="1060" alt="Formentor coast from above, with anchored sailboats" loading="lazy" decoding="async"><span class="etq">Monday to Sunday</span></div><div class="plan-txt"><h3>Midday</h3><p>The middle of the day: the moment to anchor in a cove and jump into the water.</p><a class="btn s" href="#reserva" data-pick="mediodia">Book now</a></div></article><article class="plan" id="tarde"><div class="plan-foto"><img src="../img/sant-vicenc.jpg" srcset="../img/r/sant-vicenc-480.webp 480w, ../img/r/sant-vicenc-800.webp 800w, ../img/r/sant-vicenc-1200.webp 1200w, ../img/r/sant-vicenc-1600.webp 1600w" sizes="(max-width:700px) 90vw, 440px" width="1600" height="1001" alt="Cala Sant Vicenç between cliffs" loading="lazy" decoding="async"><span class="etq">Monday to Sunday</span></div><div class="plan-txt"><h3>Afternoon</h3><p>A trip in the warmest light of the day.</p><a class="btn s" href="#reserva" data-pick="tarde">Book now</a></div></article><article class="plan" id="sunset"><div class="plan-foto"><img src="../img/sunset.jpg" srcset="../img/r/sunset-480.webp 480w, ../img/r/sunset-800.webp 800w, ../img/r/sunset-1200.webp 1200w, ../img/r/sunset-1600.webp 1600w" sizes="(max-width:700px) 90vw, 440px" width="1920" height="1080" alt="Sun setting over the sea in Mallorca" loading="lazy" decoding="async"><span class="etq">On request</span></div><div class="plan-txt"><h3>Sunset</h3><p>Sail at the end of the day, with golden light over the coast and a calm sea.</p><a class="btn s" href="#reserva" data-pick="sunset">Book now</a></div></article></div>
+    </div>
+  </section>
+
   <section id="barco">
     <div class="wrap split">
       <div class="media rv">
-        <div class="gal" id="gal" role="region" aria-roledescription="carousel" aria-label="The boat" tabindex="0">
-          <img src="../img/barco-cenital.jpg" srcset="../img/r/barco-cenital-480.webp 480w, ../img/r/barco-cenital-800.webp 800w, ../img/r/barco-cenital-1200.webp 1200w, ../img/r/barco-cenital-1600.webp 1600w" sizes="(max-width:860px) 90vw, 530px" width="1600" height="900" alt="Aerial view of the boat: sun deck and shaded area" class="gal-img on"><img src="../img/barco-lateral.jpg" srcset="../img/r/barco-lateral-480.webp 480w, ../img/r/barco-lateral-800.webp 800w, ../img/r/barco-lateral-1200.webp 1200w, ../img/r/barco-lateral-1600.webp 1600w" sizes="(max-width:860px) 90vw, 530px" width="1600" height="900" alt="The boat at anchor, with an awning and paddle boards" loading="lazy" decoding="async" class="gal-img"><img src="../img/cubierta.jpg" srcset="../img/r/cubierta-480.webp 480w, ../img/r/cubierta-800.webp 800w, ../img/r/cubierta-1200.webp 1200w, ../img/r/cubierta-1600.webp 1600w" sizes="(max-width:860px) 90vw, 530px" width="1600" height="900" alt="The boat&#x27;s sun deck with cushions and paddles" loading="lazy" decoding="async" class="gal-img"><img src="../img/cala.jpg" srcset="../img/r/cala-480.webp 480w, ../img/r/cala-800.webp 800w, ../img/r/cala-1200.webp 1200w, ../img/r/cala-1600.webp 1600w" sizes="(max-width:860px) 90vw, 530px" width="1600" height="900" alt="Aerial view of the boat anchored in a turquoise cove" loading="lazy" decoding="async" class="gal-img">
-          <button class="gal-btn gal-prev" type="button" aria-label="Previous photo">‹</button>
-          <button class="gal-btn gal-next" type="button" aria-label="Next photo">›</button>
-          <div class="gal-dots"><button type="button" class="gal-dot on" aria-label="Photo 1" aria-current="true"></button><button type="button" class="gal-dot" aria-label="Photo 2" aria-current="false"></button><button type="button" class="gal-dot" aria-label="Photo 3" aria-current="false"></button><button type="button" class="gal-dot" aria-label="Photo 4" aria-current="false"></button></div>
+        <div class="gal" role="region" aria-roledescription="carousel" aria-label="The boat" tabindex="0">
+          <img src="../img/barco-cenital.jpg" srcset="../img/r/barco-cenital-480.webp 480w, ../img/r/barco-cenital-800.webp 800w, ../img/r/barco-cenital-1200.webp 1200w, ../img/r/barco-cenital-1600.webp 1600w" sizes="(max-width:860px) 90vw, 530px" width="1600" height="900" alt="Aerial view of the boat: sun deck and shaded area" loading="lazy" decoding="async" class="gal-img on"><img src="../img/barco-lateral.jpg" srcset="../img/r/barco-lateral-480.webp 480w, ../img/r/barco-lateral-800.webp 800w, ../img/r/barco-lateral-1200.webp 1200w, ../img/r/barco-lateral-1600.webp 1600w" sizes="(max-width:860px) 90vw, 530px" width="1600" height="900" alt="The boat at anchor, with an awning and paddle boards" loading="lazy" decoding="async" class="gal-img"><img src="../img/cubierta.jpg" srcset="../img/r/cubierta-480.webp 480w, ../img/r/cubierta-800.webp 800w, ../img/r/cubierta-1200.webp 1200w, ../img/r/cubierta-1600.webp 1600w" sizes="(max-width:860px) 90vw, 530px" width="1600" height="900" alt="The boat&#x27;s sun deck with cushions and paddles" loading="lazy" decoding="async" class="gal-img"><img src="../img/cala.jpg" srcset="../img/r/cala-480.webp 480w, ../img/r/cala-800.webp 800w, ../img/r/cala-1200.webp 1200w, ../img/r/cala-1600.webp 1600w" sizes="(max-width:860px) 90vw, 530px" width="1600" height="900" alt="Aerial view of the boat anchored in a turquoise cove" loading="lazy" decoding="async" class="gal-img"><button class="gal-btn gal-prev" type="button" aria-label="Previous photo">‹</button><button class="gal-btn gal-next" type="button" aria-label="Next photo">›</button><div class="gal-dots"><button type="button" class="gal-dot on" aria-label="Photo 1" aria-current="true"></button><button type="button" class="gal-dot" aria-label="Photo 2" aria-current="false"></button><button type="button" class="gal-dot" aria-label="Photo 3" aria-current="false"></button><button type="button" class="gal-dot" aria-label="Photo 4" aria-current="false"></button></div>
         </div>
         <div class="badge"><b>12.3 m</b> · Port de Pollença</div>
       </div>
@@ -297,18 +323,16 @@ footer .cred{margin-top:18px;font-size:.68rem;letter-spacing:.04em;text-transfor
     </div>
   </section>
 
-  <section id="actividades" class="alt">
+  <section id="destinos" class="alt">
     <div class="wrap">
       <div class="cab rv">
-        <p class="kicker">Activities</p>
-        <h2>Choose your plan on board</h2>
-        <p>Five different trips. Tap the one you like to see the details.</p>
+        <p class="kicker">Destinations</p>
+        <h2>Coves and corners of the north</h2>
+        <p>Some of the places we go to from Port de Pollença. The route adapts to the sea and the wind on the day.</p>
       </div>
-      <div class="exp rv"><a href="#delfines"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14c.6-4.6 3.6-8 8-9-1.2 3-1.2 6 .3 9"/><path d="M2 15c1.7 0 1.7 1.4 3.3 1.4S7 15 8.7 15s1.6 1.4 3.3 1.4 1.7-1.4 3.3-1.4 1.7 1.4 3.4 1.4S20.300 15 22 15"/><path d="M5 19.500c1.200 0 1.200 1 2.300 1s1.200-1 2.400-1 1.100 1 2.300 1 1.200-1 2.300-1 1.200 1 2.400 1 1.100-1 2.300-1"/></svg></span><h3>Dolphins</h3><p class="h">Mondays and Thursdays</p><p>A very early trip to look for dolphins at sea.</p><span class="mas">See more <span aria-hidden="true">→</span></span></a><a href="#manana"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h20"/><path d="M6.500 18a5.500 5.500 0 0 1 11 0"/><path d="M12 4v4"/><path d="M9.500 6.500 12 4l2.500 2.500"/><path d="m4.200 10.200 1.500 1.500M19.800 10.200l-1.500 1.500"/><path d="M7 21.500h10"/></svg></span><h3>Morning</h3><p class="h">Monday to Sunday</p><p>Cruise the coast and swim in the soft morning light.</p><span class="mas">See more <span aria-hidden="true">→</span></span></a><a href="#mediodia"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M18.700 5.300 17 7M7 17l-1.700 1.700"/></svg></span><h3>Midday</h3><p class="h">Monday to Sunday</p><p>The sunniest hours: anchor in a cove and jump in.</p><span class="mas">See more <span aria-hidden="true">→</span></span></a><a href="#tarde"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M12 4.500 19 15h-7z"/><path d="M12 7 6.500 15H12"/><path d="M4 17.500h16l-2 3.500H6z"/></svg></span><h3>Afternoon</h3><p class="h">Monday to Sunday</p><p>An afternoon to cruise, swim and unwind on board.</p><span class="mas">See more <span aria-hidden="true">→</span></span></a><a href="#sunset"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14h20"/><path d="M6.500 14a5.500 5.500 0 0 1 11 0"/><path d="M12 3v3M4.600 6.600l1.800 1.800M19.400 6.600l-1.800 1.800"/><path d="M6 17.500h12M9 21h6"/></svg></span><h3>Sunset</h3><p class="h">On request</p><p>Sail at the end of the day, in golden light over the coast.</p><span class="mas">See more <span aria-hidden="true">→</span></span></a></div>
+      <div class="dests rv"><article class="dest"><div class="gal" tabindex="0" role="group" aria-label="Cala Figuera"><img src="../img/cala-figuera.jpg" srcset="../img/r/cala-figuera-480.webp 480w, ../img/r/cala-figuera-800.webp 800w, ../img/r/cala-figuera-1200.webp 1200w, ../img/r/cala-figuera-1600.webp 1600w" sizes="(max-width:700px) 90vw, 440px" width="1920" height="1280" alt="Cala Figuera between cliffs, with turquoise water" loading="lazy" decoding="async" class="gal-img on"><img src="../img/cala-figuera-2.jpg" srcset="../img/r/cala-figuera-2-480.webp 480w, ../img/r/cala-figuera-2-800.webp 800w, ../img/r/cala-figuera-2-1200.webp 1200w, ../img/r/cala-figuera-2-1600.webp 1600w" sizes="(max-width:700px) 90vw, 440px" width="1920" height="1440" alt="Cala Figuera seen from above" loading="lazy" decoding="async" class="gal-img"><img src="../img/cala-figuera-3.jpg" srcset="../img/r/cala-figuera-3-480.webp 480w, ../img/r/cala-figuera-3-800.webp 800w, ../img/r/cala-figuera-3-1200.webp 1200w, ../img/r/cala-figuera-3-1600.webp 1600w" sizes="(max-width:700px) 90vw, 440px" width="1920" height="1280" alt="The shore of Cala Figuera with a small boat ashore" loading="lazy" decoding="async" class="gal-img"><button class="gal-btn gal-prev" type="button" aria-label="Previous photo">‹</button><button class="gal-btn gal-next" type="button" aria-label="Next photo">›</button><div class="gal-dots"><button type="button" class="gal-dot on" aria-label="Photo 1" aria-current="true"></button><button type="button" class="gal-dot" aria-label="Photo 2" aria-current="false"></button><button type="button" class="gal-dot" aria-label="Photo 3" aria-current="false"></button></div><span class="etq">Full day</span></div><div class="dest-txt"><h3>Cala <b>Figuera</b></h3><ul><li>A cove between cliffs, near Cap de Formentor</li><li>Turquoise water and a rocky seabed for snorkelling</li></ul><a class="mas" href="https://wa.me/34653658779?text=Hi%2C%20I%20am%20interested%20in%20the%20trip%20to%20Cala%20Figuera%20%28Full%20day%29.%20What%20availability%20and%20price%20do%20you%20have%3F" target="_blank" rel="noopener">Ask <span aria-hidden="true">→</span></a></div></article><article class="dest"><div class="gal" tabindex="0" role="group" aria-label="Cala Murta and Cala en Gossalba"><img src="../img/cala-murta.jpg" srcset="../img/r/cala-murta-480.webp 480w, ../img/r/cala-murta-800.webp 800w, ../img/r/cala-murta-1200.webp 1200w, ../img/r/cala-murta-1600.webp 1600w" sizes="(max-width:700px) 90vw, 440px" width="1920" height="1440" alt="Cala Murta, surrounded by pine trees" loading="lazy" decoding="async" class="gal-img on"><img src="../img/cala-murta-2.jpg" srcset="../img/r/cala-murta-2-480.webp 480w, ../img/r/cala-murta-2-800.webp 800w, ../img/r/cala-murta-2-1200.webp 1200w, ../img/r/cala-murta-2-1600.webp 1600w" sizes="(max-width:700px) 90vw, 440px" width="1920" height="1440" alt="The mouth of Cala Murta from the shore" loading="lazy" decoding="async" class="gal-img"><button class="gal-btn gal-prev" type="button" aria-label="Previous photo">‹</button><button class="gal-btn gal-next" type="button" aria-label="Next photo">›</button><div class="gal-dots"><button type="button" class="gal-dot on" aria-label="Photo 1" aria-current="true"></button><button type="button" class="gal-dot" aria-label="Photo 2" aria-current="false"></button></div><span class="etq">Full day</span></div><div class="dest-txt"><h3>Cala Murta &amp; <b>Cala en Gossalba</b></h3><ul><li>Two quiet coves on the Formentor peninsula</li><li>Ringed by pines and sheltered inside the bay</li></ul><a class="mas" href="https://wa.me/34653658779?text=Hi%2C%20I%20am%20interested%20in%20the%20trip%20to%20Cala%20Murta%20and%20Cala%20en%20Gossalba%20%28Full%20day%29.%20What%20availability%20and%20price%20do%20you%20have%3F" target="_blank" rel="noopener">Ask <span aria-hidden="true">→</span></a></div></article><article class="dest"><div class="gal" tabindex="0" role="group" aria-label="Formentor"><img src="../img/playa-formentor.jpg" srcset="../img/r/playa-formentor-480.webp 480w, ../img/r/playa-formentor-800.webp 800w, ../img/r/playa-formentor-1200.webp 1200w" sizes="(max-width:700px) 90vw, 440px" width="1530" height="861" alt="Formentor beach from the air, with a paddle boarder" loading="lazy" decoding="async" class="gal-img on"><img src="../img/playa-formentor-2.jpg" srcset="../img/r/playa-formentor-2-480.webp 480w" sizes="(max-width:700px) 90vw, 440px" width="739" height="415" alt="Formentor beach, with pale sand and pine trees" loading="lazy" decoding="async" class="gal-img"><img src="../img/playa-formentor-3.jpg" srcset="../img/r/playa-formentor-3-480.webp 480w" sizes="(max-width:700px) 90vw, 440px" width="720" height="480" alt="The shore of Formentor beach with the bay beyond" loading="lazy" decoding="async" class="gal-img"><button class="gal-btn gal-prev" type="button" aria-label="Previous photo">‹</button><button class="gal-btn gal-next" type="button" aria-label="Next photo">›</button><div class="gal-dots"><button type="button" class="gal-dot on" aria-label="Photo 1" aria-current="true"></button><button type="button" class="gal-dot" aria-label="Photo 2" aria-current="false"></button><button type="button" class="gal-dot" aria-label="Photo 3" aria-current="false"></button></div><span class="etq">3 h</span></div><div class="dest-txt"><h3><b>Formentor</b> beach</h3><ul><li>Pale sand and pines down to the shore</li><li>Clear, shallow water for swimming and paddling</li></ul><a class="mas" href="https://wa.me/34653658779?text=Hi%2C%20I%20am%20interested%20in%20the%20trip%20to%20Formentor%20%283%20h%29.%20What%20availability%20and%20price%20do%20you%20have%3F" target="_blank" rel="noopener">Ask <span aria-hidden="true">→</span></a></div></article><article class="dest"><div class="gal" tabindex="0" role="group" aria-label="El Caló"><img src="../img/formentor-aereo.jpg" srcset="../img/r/formentor-aereo-480.webp 480w, ../img/r/formentor-aereo-800.webp 800w, ../img/r/formentor-aereo-1200.webp 1200w, ../img/r/formentor-aereo-1600.webp 1600w" sizes="(max-width:700px) 90vw, 440px" width="1600" height="1060" alt="Formentor coast from above, with anchored sailboats" loading="lazy" decoding="async" class="gal-img on"><span class="etq">2 h or 3 h</span></div><div class="dest-txt"><h3>El <b>Caló</b></h3><ul><li>A small cove on the Formentor coast</li><li>A short trip for an unhurried swim</li></ul><a class="mas" href="https://wa.me/34653658779?text=Hi%2C%20I%20am%20interested%20in%20the%20trip%20to%20El%20Cal%C3%B3%20%282%20h%20or%203%20h%29.%20What%20availability%20and%20price%20do%20you%20have%3F" target="_blank" rel="noopener">Ask <span aria-hidden="true">→</span></a></div></article><article class="dest"><div class="gal" tabindex="0" role="group" aria-label="La Fortaleza"><img src="../img/fortaleza-aerea.jpg" srcset="../img/r/fortaleza-aerea-480.webp 480w, ../img/r/fortaleza-aerea-800.webp 800w, ../img/r/fortaleza-aerea-1200.webp 1200w" sizes="(max-width:700px) 90vw, 440px" width="1248" height="698" alt="La Fortaleza from the air, on Punta de l&#x27;Avançada" loading="lazy" decoding="async" class="gal-img on"><img src="../img/fortaleza.jpg" srcset="../img/r/fortaleza-480.webp 480w, ../img/r/fortaleza-800.webp 800w, ../img/r/fortaleza-1200.webp 1200w, ../img/r/fortaleza-1600.webp 1600w" sizes="(max-width:700px) 90vw, 440px" width="1920" height="1440" alt="Punta de l&#x27;Avançada and Pollença bay from the hills" loading="lazy" decoding="async" class="gal-img"><img src="../img/fortaleza-2.jpg" srcset="../img/r/fortaleza-2-480.webp 480w, ../img/r/fortaleza-2-800.webp 800w, ../img/r/fortaleza-2-1200.webp 1200w, ../img/r/fortaleza-2-1600.webp 1600w" sizes="(max-width:700px) 90vw, 440px" width="1920" height="1081" alt="La Fortaleza seen from the beach" loading="lazy" decoding="async" class="gal-img"><button class="gal-btn gal-prev" type="button" aria-label="Previous photo">‹</button><button class="gal-btn gal-next" type="button" aria-label="Next photo">›</button><div class="gal-dots"><button type="button" class="gal-dot on" aria-label="Photo 1" aria-current="true"></button><button type="button" class="gal-dot" aria-label="Photo 2" aria-current="false"></button><button type="button" class="gal-dot" aria-label="Photo 3" aria-current="false"></button></div><span class="etq">2 h or 3 h</span></div><div class="dest-txt"><h3>La <b>Fortaleza</b></h3><ul><li>An old fortress on Punta de l'Avançada</li><li>Very close to Port de Pollença, for a short trip</li></ul><a class="mas" href="https://wa.me/34653658779?text=Hi%2C%20I%20am%20interested%20in%20the%20trip%20to%20La%20Fortaleza%20%282%20h%20or%203%20h%29.%20What%20availability%20and%20price%20do%20you%20have%3F" target="_blank" rel="noopener">Ask <span aria-hidden="true">→</span></a></div></article><article class="dest otro"><h3>Another cove in mind?</h3><p>Tell us what you fancy and we will plan it with you.</p><a class="btn s" href="https://wa.me/34653658779?text=Hi%2C%20I%20would%20like%20information%20about%20Salty%20Boat%27s%20boat%20trips." target="_blank" rel="noopener">Message us on WhatsApp</a></article></div>
     </div>
   </section>
-
-  <section class="act" id="delfines" aria-labelledby="t-delfines"><div class="wrap split"><div class="media rv"><img src="../img/delfin.jpg" srcset="../img/r/delfin-480.webp 480w, ../img/r/delfin-800.webp 800w, ../img/r/delfin-1200.webp 1200w" sizes="(max-width:860px) 90vw, 530px" width="1230" height="692" alt="Two dolphins leaping over the sea" loading="lazy" decoding="async"></div><div class="rv"><p class="kicker">01 · Activities</p><h2 id="t-delfines">Dolphins</h2><p class="lead">We set off early, when the sea is usually calm, to look for dolphins off the north coast of Mallorca.</p><p class="d">If they appear, we watch them respectfully and from a distance, never chasing them. They are wild animals: it depends on the season and on luck, and sightings cannot be guaranteed. With or without dolphins, it is a lovely way to watch the sunrise over the sea.</p><div class="stats"><div><strong>Mondays and Thursdays</strong><span>Days</span></div><div><strong>On request</strong><span>Price</span></div></div><div class="acciones izq"><a class="btn s" href="https://wa.me/34653658779?text=Hi%2C%20I%20would%20like%20to%20book%20the%20%22Dolphins%22%20trip.%20What%20availability%20and%20price%20do%20you%20have%3F" target="_blank" rel="noopener">Book this trip</a><a class="btn d" href="#reserva" data-pick="delfines">Choose a date</a></div></div></div></section><section class="act alt" id="manana" aria-labelledby="t-manana"><div class="wrap split inv"><div class="media rv"><img src="../img/cap-formentor.jpg" srcset="../img/r/cap-formentor-480.webp 480w, ../img/r/cap-formentor-800.webp 800w, ../img/r/cap-formentor-1200.webp 1200w, ../img/r/cap-formentor-1600.webp 1600w" sizes="(max-width:860px) 90vw, 530px" width="1600" height="1098" alt="Blue coastline of Cap de Formentor" loading="lazy" decoding="async"></div><div class="rv"><p class="kicker">02 · Activities</p><h2 id="t-manana">Morning</h2><p class="lead">A morning trip along the north coast, finding a quiet cove and swimming without hurry.</p><p class="d">We sail in the soft light of the day, stop where the sea invites a swim and enjoy the boat: sun deck, shade, paddle boards and snorkel masks.</p><div class="stats"><div><strong>Monday to Sunday</strong><span>Days</span></div><div><strong>On request</strong><span>Price</span></div></div><div class="acciones izq"><a class="btn s" href="https://wa.me/34653658779?text=Hi%2C%20I%20would%20like%20to%20book%20the%20%22Morning%22%20trip.%20What%20availability%20and%20price%20do%20you%20have%3F" target="_blank" rel="noopener">Book this trip</a><a class="btn d" href="#reserva" data-pick="manana">Choose a date</a></div></div></div></section><section class="act" id="mediodia" aria-labelledby="t-mediodia"><div class="wrap split"><div class="media rv"><img src="../img/formentor-aereo.jpg" srcset="../img/r/formentor-aereo-480.webp 480w, ../img/r/formentor-aereo-800.webp 800w, ../img/r/formentor-aereo-1200.webp 1200w, ../img/r/formentor-aereo-1600.webp 1600w" sizes="(max-width:860px) 90vw, 530px" width="1600" height="1060" alt="Formentor coast from above, with anchored sailboats" loading="lazy" decoding="async"></div><div class="rv"><p class="kicker">03 · Activities</p><h2 id="t-mediodia">Midday</h2><p class="lead">The middle of the day: the moment to anchor in a cove and jump into the water.</p><p class="d">We cruise the north coast, stop to swim wherever the sea invites us and enjoy the boat: sun deck, shade, paddle boards and snorkel masks.</p><div class="stats"><div><strong>Monday to Sunday</strong><span>Days</span></div><div><strong>On request</strong><span>Price</span></div></div><div class="acciones izq"><a class="btn s" href="https://wa.me/34653658779?text=Hi%2C%20I%20would%20like%20to%20book%20the%20%22Midday%22%20trip.%20What%20availability%20and%20price%20do%20you%20have%3F" target="_blank" rel="noopener">Book this trip</a><a class="btn d" href="#reserva" data-pick="mediodia">Choose a date</a></div></div></div></section><section class="act alt" id="tarde" aria-labelledby="t-tarde"><div class="wrap split inv"><div class="media rv"><img src="../img/sant-vicenc.jpg" srcset="../img/r/sant-vicenc-480.webp 480w, ../img/r/sant-vicenc-800.webp 800w, ../img/r/sant-vicenc-1200.webp 1200w, ../img/r/sant-vicenc-1600.webp 1600w" sizes="(max-width:860px) 90vw, 530px" width="1600" height="1001" alt="Cala Sant Vicenç between cliffs" loading="lazy" decoding="async"></div><div class="rv"><p class="kicker">04 · Activities</p><h2 id="t-tarde">Afternoon</h2><p class="lead">A trip in the warmest light of the day.</p><p class="d">Time to swim, sunbathe, try paddle boarding and discover corners of Mallorca's north coast that you only see from the sea.</p><div class="stats"><div><strong>Monday to Sunday</strong><span>Days</span></div><div><strong>On request</strong><span>Price</span></div></div><div class="acciones izq"><a class="btn s" href="https://wa.me/34653658779?text=Hi%2C%20I%20would%20like%20to%20book%20the%20%22Afternoon%22%20trip.%20What%20availability%20and%20price%20do%20you%20have%3F" target="_blank" rel="noopener">Book this trip</a><a class="btn d" href="#reserva" data-pick="tarde">Choose a date</a></div></div></div></section><section class="act" id="sunset" aria-labelledby="t-sunset"><div class="wrap split"><div class="media rv"><img src="../img/sunset.jpg" srcset="../img/r/sunset-480.webp 480w, ../img/r/sunset-800.webp 800w, ../img/r/sunset-1200.webp 1200w, ../img/r/sunset-1600.webp 1600w" sizes="(max-width:860px) 90vw, 530px" width="1920" height="1080" alt="Sun setting over the sea in Mallorca" loading="lazy" decoding="async"></div><div class="rv"><p class="kicker">05 · Activities</p><h2 id="t-sunset">Sunset</h2><p class="lead">Sail at the end of the day, with golden light over the coast and a calm sea.</p><p class="d">Ideal for couples, friends or a special occasion. The departure time changes with the sunset: we confirm it on WhatsApp for the date you choose.</p><div class="stats"><div><strong>On request</strong><span>Days</span></div><div><strong>On request</strong><span>Price</span></div></div><div class="acciones izq"><a class="btn s" href="https://wa.me/34653658779?text=Hi%2C%20I%20would%20like%20to%20book%20the%20%22Sunset%22%20trip.%20What%20availability%20and%20price%20do%20you%20have%3F" target="_blank" rel="noopener">Book this trip</a><a class="btn d" href="#reserva" data-pick="sunset">Choose a date</a></div></div></div></section>
 
   <section class="calc" id="reserva">
     <div class="wrap">
@@ -372,12 +396,12 @@ footer .cred{margin-top:18px;font-size:.68rem;letter-spacing:.04em;text-transfor
     <div class="arriba">
       <div><a class="logo" href="./" aria-label="Salty Boat">Salty<b>Boat</b></a><p class="lema">Private boat trips from Port de Pollença, in the north of Mallorca.</p></div>
       <nav aria-label="Main 2">
-        <a href="#barco">The boat</a><a href="#actividades">Activities</a><a href="#reserva">Book</a><a href="#donde">Find us</a>
+        <a href="#experiencias">Experiences</a><a href="#barco">The boat</a><a href="#destinos">Destinations</a><a href="#reserva">Book</a><a href="#donde">Find us</a>
         <a href="https://wa.me/34653658779?text=Hi%2C%20I%20would%20like%20information%20about%20Salty%20Boat%27s%20boat%20trips." target="_blank" rel="noopener">WhatsApp</a>
       </nav>
     </div>
     <div class="abajo"><span>© 2026 Salty Boat</span><span>saltyboat.es</span></div>
-    <p class="cred">Photos of Mallorca: Dronepicr (CC BY 3.0), Miquiring (CC BY-SA 4.0), originalpickaxe (CC BY 3.0), Thomas Tolkien (CC BY 2.0), via Wikimedia Commons. Map: © OpenStreetMap contributors.</p>
+    <p class="cred">Photos of Mallorca: Dronepicr (CC BY 3.0), Miquiring (CC BY-SA 4.0), originalpickaxe (CC BY 3.0), Thomas Tolkien (CC BY 2.0), Matthias Süßen (CC BY-SA 4.0), Antoni Sureda (CC BY-SA 3.0), Sergei Gussev (CC BY 2.0), Foto Fitti and trolvag (CC BY-SA 3.0), via Wikimedia Commons. Map: © OpenStreetMap contributors.</p>
   </div>
 </footer>
 <div class="barra"><a href="https://wa.me/34653658779?text=Hi%2C%20I%20would%20like%20information%20about%20Salty%20Boat%27s%20boat%20trips." target="_blank" rel="noopener">Book via WhatsApp</a></div>
@@ -401,7 +425,7 @@ const calmado=matchMedia('(prefers-reduced-motion:reduce)').matches;
 (()=>{
   const ba=document.querySelector('.barra');if(!('IntersectionObserver' in window))return;
   const v=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?v.add(e.target):v.delete(e.target));ba.classList.toggle('oc',v.size>0)},{threshold:.15});
-  document.querySelectorAll('.hero,.acciones.izq,#calc,footer').forEach(x=>io.observe(x));
+  document.querySelectorAll('.hero,.plan-txt .btn,.acciones.izq,#calc,footer').forEach(x=>io.observe(x));
 })();
 const rv=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){
@@ -409,9 +433,10 @@ if('IntersectionObserver' in window){
   rv.forEach(el=>io.observe(el));
 }else rv.forEach(el=>el.classList.add('ve'));
 
-/* fotos del barco */
-(()=>{
-  const g=document.getElementById('gal'),im=[...g.querySelectorAll('.gal-img')],dt=[...g.querySelectorAll('.gal-dot')];
+/* fotos que se pasan con flechas (barco y destinos) */
+document.querySelectorAll('.gal').forEach(g=>{
+  const im=[...g.querySelectorAll('.gal-img')],dt=[...g.querySelectorAll('.gal-dot')];
+  if(im.length<2)return;
   let i=0,x0=null;
   const ir=n=>{i=(n+im.length)%im.length;im.forEach((x,k)=>x.classList.toggle('on',k===i));dt.forEach((x,k)=>{x.classList.toggle('on',k===i);x.setAttribute('aria-current',k===i)})};
   g.querySelector('.gal-prev').onclick=()=>ir(i-1);
@@ -420,7 +445,7 @@ if('IntersectionObserver' in window){
   g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();ir(i+1)}if(e.key==='ArrowLeft'){e.preventDefault();ir(i-1)}});
   g.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
   g.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40)ir(i+(d<0?1:-1))},{passive:true});
-})();
+});
 
 /* reserva */
 (()=>{

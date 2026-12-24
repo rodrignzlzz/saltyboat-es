@@ -49,6 +49,27 @@ ICONOS = {
     "sunset": '<path d="M2 14h20"/><path d="M6.500 14a5.500 5.500 0 0 1 11 0"/><path d="M12 3v3M4.600 6.600l1.800 1.800M19.400 6.600l-1.800 1.800"/><path d="M6 17.500h12M9 21h6"/>',
 }
 
+# destinos: id, duración (clave de texto) y fotos (archivo, texto alternativo ES, EN). Con más de una foto salen flechas.
+DESTINOS = [
+    dict(id="figuera", dur="dia", fotos=[
+        ("cala-figuera", "Cala Figuera, entre acantilados, con agua turquesa", "Cala Figuera between cliffs, with turquoise water"),
+        ("cala-figuera-2", "Cala Figuera vista desde arriba", "Cala Figuera seen from above"),
+        ("cala-figuera-3", "Orilla de Cala Figuera con una barca varada", "The shore of Cala Figuera with a small boat ashore")]),
+    dict(id="murta", dur="dia", fotos=[
+        ("cala-murta", "Cala Murta, rodeada de pinos", "Cala Murta, surrounded by pine trees"),
+        ("cala-murta-2", "Entrada de Cala Murta desde la orilla", "The mouth of Cala Murta from the shore")]),
+    dict(id="formentor", dur="h3", fotos=[
+        ("playa-formentor", "Playa de Formentor desde el aire, con una persona en paddle surf", "Formentor beach from the air, with a paddle boarder"),
+        ("playa-formentor-2", "Playa de Formentor, con arena clara y pinos", "Formentor beach, with pale sand and pine trees"),
+        ("playa-formentor-3", "Orilla de la playa de Formentor y la bahía al fondo", "The shore of Formentor beach with the bay beyond")]),
+    dict(id="calo", dur="h23", fotos=[
+        ("formentor-aereo", "Costa de Formentor vista desde arriba, con veleros fondeados", "Formentor coast from above, with anchored sailboats")]),
+    dict(id="fortaleza", dur="h23", fotos=[
+        ("fortaleza-aerea", "La Fortaleza desde el aire, sobre la Punta de l'Avançada", "La Fortaleza from the air, on Punta de l'Avançada"),
+        ("fortaleza", "La Punta de l'Avançada y la bahía de Pollença desde la montaña", "Punta de l'Avançada and Pollença bay from the hills"),
+        ("fortaleza-2", "La Fortaleza vista desde la playa", "La Fortaleza seen from the beach")]),
+]
+
 # fotos del barco (las que se pasan con las flechas): archivo, texto alternativo ES, EN
 BARCO = [
     ("barco-cenital", "Vista aérea del barco: solárium y zona de sombra", "Aerial view of the boat: sun deck and shaded area"),
@@ -62,18 +83,29 @@ ES = dict(
     href_es="./", href_en="en/", cur_es='aria-current="true"', cur_en="",
     title="Salty Boat · Excursiones privadas en barco · Port de Pollença, Mallorca",
     desc="Salty Boat: excursiones privadas en barco desde Port de Pollença, Mallorca. Delfines, mañana, mediodía, tarde y atardecer. Reserva por WhatsApp.",
-    nav_label="Principal", nav_boat="El barco", nav_exp="Actividades", nav_calc="Reserva", nav_donde="Dónde estamos",
+    nav_label="Principal", nav_exp="Experiencias", nav_boat="El barco", nav_dest="Destinos", nav_calc="Reserva", nav_donde="Dónde estamos",
     book="Reservar", book_wa="Reservar por WhatsApp",
-    kicker="Port de Pollença · Mallorca", tag="El mar, a tu manera.", see="Ver actividades",
+    kicker="Port de Pollença · Mallorca", tag="El mar, a tu manera.", see="Ver experiencias",
     alt_cala="Vista aérea del barco fondeado en una cala de aguas turquesa",
     boat_k="El barco", boat_h="Espacio para disfrutar del agua",
     boat_p="Un barco de 12,3 metros pensado para pasar el día en el mar: solárium con colchonetas, zona de sombra, tablas de paddle surf y gafas de snorkel full face. Bebidas incluidas. Solo para tu grupo, hasta 11 personas.",
     eslora="12,3 m", boat_badge="Port de Pollença", d1="Eslora", d2h="11", d2="Personas como máximo", d3h="Snorkel", d3="Gafas full face", d4h="Paddle surf", d4="Tablas a bordo",
     boat_btn="Preguntar por WhatsApp", msg_barco="Hola, quiero información sobre el barco de Salty Boat.",
     ant="Foto anterior", sig="Foto siguiente", foto_l="Foto {i}",
-    exp_k="Actividades", exp_h="Elige tu plan a bordo",
-    exp_p="Cinco salidas distintas. Toca la que más te guste para ver los detalles.",
-    mas="Ver más",
+    exp_k="Experiencias", exp_h="Elige tu plan",
+    exp_p="Cinco salidas distintas, de la primera luz del día al atardecer. Precio a consultar.",
+    dest_k="Destinos", dest_h="Calas y rincones del norte",
+    dest_p="Algunos de los sitios a los que vamos desde Port de Pollença. La ruta se adapta al mar y al viento del día.",
+    dur_dia="Día completo", dur_h3="3 h", dur_h23="2 h o 3 h", preguntar="Preguntar",
+    msg_dest="Hola, me interesa la salida a {dest} ({dur}). ¿Qué disponibilidad y qué precio tiene?",
+    otro_h="¿Otra cala en mente?", otro_p="Cuéntanos qué te apetece y lo preparamos contigo.", otro_btn="Escribir por WhatsApp",
+    destinos={
+        "figuera": dict(nombre="Cala <b>Figuera</b>", plano="Cala Figuera", puntos=["Cala entre acantilados, cerca del Cap de Formentor", "Agua turquesa y fondo de roca para hacer snorkel"]),
+        "murta": dict(nombre="Cala Murta y <b>Cala en Gossalba</b>", plano="Cala Murta y Cala en Gossalba", puntos=["Dos calas tranquilas en la península de Formentor", "Rodeadas de pinos y resguardadas dentro de la bahía"]),
+        "formentor": dict(nombre="Playa de <b>Formentor</b>", plano="Formentor", puntos=["Arena clara y pinos hasta la orilla", "Agua transparente y poco profunda para bañarse y remar"]),
+        "calo": dict(nombre="El <b>Caló</b>", plano="El Caló", puntos=["Cala pequeña en la costa de Formentor", "Una salida corta para bañarse sin prisas"]),
+        "fortaleza": dict(nombre="La <b>Fortaleza</b>", plano="La Fortaleza", puntos=["Antigua fortaleza sobre la Punta de l'Avançada", "Muy cerca de Port de Pollença, para una salida corta"]),
+    },
     etq_dias="Días", etq_precio="Precio", a_consultar="A consultar", reservar_act="Reservar esta salida", elegir_fecha="Elegir fecha",
     calc_k="Reserva", calc_h="Elige el día y te respondemos",
     calc_p="Escoge la actividad, el día y cuántos sois. Te llevamos a WhatsApp con el mensaje ya escrito.",
@@ -85,7 +117,7 @@ ES = dict(
     donde_p="Salimos del muelle de los barcos de alquiler de Port de Pollença. Al reservar te confirmamos por WhatsApp el punto exacto y la hora.",
     donde_ref="Astilleros Cabanellas", donde_dir="Muelle Nuevo, s/n · 07470 Port de Pollença, Mallorca",
     donde_btn="Cómo llegar", contact_btn="Escribir por WhatsApp", mapa_t="Mapa del punto de encuentro en Port de Pollença",
-    creditos="Fotos de Mallorca: Dronepicr (CC BY 3.0), Miquiring (CC BY-SA 4.0), originalpickaxe (CC BY 3.0), Thomas Tolkien (CC BY 2.0), vía Wikimedia Commons. Mapa: © colaboradores de OpenStreetMap.",
+    creditos="Fotos de Mallorca: Dronepicr (CC BY 3.0), Miquiring (CC BY-SA 4.0), originalpickaxe (CC BY 3.0), Thomas Tolkien (CC BY 2.0), Matthias Süßen (CC BY-SA 4.0), Antoni Sureda (CC BY-SA 3.0), Sergei Gussev (CC BY 2.0), Foto Fitti y trolvag (CC BY-SA 3.0), vía Wikimedia Commons. Mapa: © colaboradores de OpenStreetMap.",
     saltar="Saltar al contenido", menu_l="Menú",
     pie_txt="Excursiones privadas en barco desde Port de Pollença, en el norte de Mallorca.",
     wa_label="WhatsApp",
@@ -133,18 +165,29 @@ EN = dict(
     href_es="../", href_en="./", cur_es="", cur_en='aria-current="true"',
     title="Salty Boat · Private boat trips · Port de Pollença, Mallorca",
     desc="Salty Boat: private boat trips from Port de Pollença, Mallorca. Dolphins, morning, midday, afternoon and sunset. Book via WhatsApp.",
-    nav_label="Main", nav_boat="The boat", nav_exp="Activities", nav_calc="Book", nav_donde="Find us",
+    nav_label="Main", nav_exp="Experiences", nav_boat="The boat", nav_dest="Destinations", nav_calc="Book", nav_donde="Find us",
     book="Book now", book_wa="Book via WhatsApp",
-    kicker="Port de Pollença · Mallorca", tag="The sea, your way.", see="See activities",
+    kicker="Port de Pollença · Mallorca", tag="The sea, your way.", see="See experiences",
     alt_cala="Aerial view of the boat anchored in a turquoise cove",
     boat_k="The boat", boat_h="Space to enjoy the water",
     boat_p="A 12.3-metre boat made for a day at sea: sun deck with cushions, shaded area, paddle boards and full-face snorkel masks. Drinks included. Just for your group, up to 11 guests.",
     eslora="12.3 m", boat_badge="Port de Pollença", d1="Length", d2h="11", d2="Guests maximum", d3h="Snorkel", d3="Full-face masks", d4h="Paddle boards", d4="On board",
     boat_btn="Ask on WhatsApp", msg_barco="Hi, I would like information about the Salty Boat boat.",
     ant="Previous photo", sig="Next photo", foto_l="Photo {i}",
-    exp_k="Activities", exp_h="Choose your plan on board",
-    exp_p="Five different trips. Tap the one you like to see the details.",
-    mas="See more",
+    exp_k="Experiences", exp_h="Choose your plan",
+    exp_p="Five different trips, from first light to sunset. Price on request.",
+    dest_k="Destinations", dest_h="Coves and corners of the north",
+    dest_p="Some of the places we go to from Port de Pollença. The route adapts to the sea and the wind on the day.",
+    dur_dia="Full day", dur_h3="3 h", dur_h23="2 h or 3 h", preguntar="Ask",
+    msg_dest="Hi, I am interested in the trip to {dest} ({dur}). What availability and price do you have?",
+    otro_h="Another cove in mind?", otro_p="Tell us what you fancy and we will plan it with you.", otro_btn="Message us on WhatsApp",
+    destinos={
+        "figuera": dict(nombre="Cala <b>Figuera</b>", plano="Cala Figuera", puntos=["A cove between cliffs, near Cap de Formentor", "Turquoise water and a rocky seabed for snorkelling"]),
+        "murta": dict(nombre="Cala Murta &amp; <b>Cala en Gossalba</b>", plano="Cala Murta and Cala en Gossalba", puntos=["Two quiet coves on the Formentor peninsula", "Ringed by pines and sheltered inside the bay"]),
+        "formentor": dict(nombre="<b>Formentor</b> beach", plano="Formentor", puntos=["Pale sand and pines down to the shore", "Clear, shallow water for swimming and paddling"]),
+        "calo": dict(nombre="El <b>Caló</b>", plano="El Caló", puntos=["A small cove on the Formentor coast", "A short trip for an unhurried swim"]),
+        "fortaleza": dict(nombre="La <b>Fortaleza</b>", plano="La Fortaleza", puntos=["An old fortress on Punta de l'Avançada", "Very close to Port de Pollença, for a short trip"]),
+    },
     etq_dias="Days", etq_precio="Price", a_consultar="On request", reservar_act="Book this trip", elegir_fecha="Choose a date",
     calc_k="Book", calc_h="Pick the day and we will reply",
     calc_p="Pick the activity, the day and how many of you there are. We take you to WhatsApp with the message already written.",
@@ -156,7 +199,7 @@ EN = dict(
     donde_p="We leave from the rental boats' pier in Port de Pollença. When you book, we confirm the exact spot and time on WhatsApp.",
     donde_ref="Astilleros Cabanellas", donde_dir="Muelle Nuevo, s/n · 07470 Port de Pollença, Mallorca",
     donde_btn="Get directions", contact_btn="Message us on WhatsApp", mapa_t="Map of the meeting point in Port de Pollença",
-    creditos="Photos of Mallorca: Dronepicr (CC BY 3.0), Miquiring (CC BY-SA 4.0), originalpickaxe (CC BY 3.0), Thomas Tolkien (CC BY 2.0), via Wikimedia Commons. Map: © OpenStreetMap contributors.",
+    creditos="Photos of Mallorca: Dronepicr (CC BY 3.0), Miquiring (CC BY-SA 4.0), originalpickaxe (CC BY 3.0), Thomas Tolkien (CC BY 2.0), Matthias Süßen (CC BY-SA 4.0), Antoni Sureda (CC BY-SA 3.0), Sergei Gussev (CC BY 2.0), Foto Fitti and trolvag (CC BY-SA 3.0), via Wikimedia Commons. Map: © OpenStreetMap contributors.",
     saltar="Skip to content", menu_l="Menu",
     pie_txt="Private boat trips from Port de Pollença, in the north of Mallorca.",
     wa_label="WhatsApp",
@@ -204,6 +247,7 @@ EN = dict(
 ANCHOS = (480, 800, 1200, 1600)   # versiones de cada foto, para no mandar al móvil la foto grande
 T_100 = "100vw"
 T_MEDIA = "(max-width:860px) 90vw, 530px"
+T_CARD = "(max-width:700px) 90vw, 440px"
 
 
 def wa(texto):
@@ -244,29 +288,40 @@ def piezas(t):
     base = t["base"]
     acts = t["actividades"]
     es = t["lang"] == "es"
-    tarjetas, bloques, opciones, ofertas = [], [], [], []
+    tarjetas, opciones, ofertas = [], [], []
     for i, a in enumerate(ACTIVIDADES, 1):
         x = acts[a["id"]]
         tarjetas.append(
-            '<a href="#%s"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">%s</svg></span><h3>%s</h3><p class="h">%s</p><p>%s</p><span class="mas">%s <span aria-hidden="true">→</span></span></a>'
-            % (a["id"], ICONOS[a["id"]], x["nombre"], x["dias"], x["resumen"], t["mas"]))
-        bloques.append(
-            '<section class="act%s" id="%s" aria-labelledby="t-%s"><div class="wrap split%s"><div class="media rv">%s</div><div class="rv">'
-            '<p class="kicker">0%d · %s</p><h2 id="t-%s">%s</h2><p class="lead">%s</p><p class="d">%s</p>'
-            '<div class="stats"><div><strong>%s</strong><span>%s</span></div><div><strong>%s</strong><span>%s</span></div></div>'
-            '<div class="acciones izq"><a class="btn s" href="%s" target="_blank" rel="noopener">%s</a>'
-            '<a class="btn d" href="#reserva" data-pick="%s">%s</a></div></div></div></section>'
-            % (" alt" if i % 2 == 0 else "", a["id"], a["id"], " inv" if i % 2 == 0 else "", img(a["foto"], x["alt"], base, T_MEDIA),
-               i, t["exp_k"], a["id"], x["nombre"], x["lead"], x["texto"], x["dias"], t["etq_dias"], t["a_consultar"], t["etq_precio"],
-               wa(t["msg_act"].format(act=x["nombre"])), t["reservar_act"], a["id"], t["elegir_fecha"]))
+            '<article class="plan" id="%s"><div class="plan-foto">%s<span class="etq">%s</span></div><div class="plan-txt"><h3>%s</h3><p>%s</p>'
+            '<a class="btn s" href="#reserva" data-pick="%s">%s</a></div></article>'
+            % (a["id"], img(a["foto"], x["alt"], base, T_CARD), x["dias"], x["nombre"], x["lead"], a["id"], t["book"]))
         opciones.append('<label><input type="radio" name="act" value="%s"%s><span class="o">%s</span></label>'
                         % (a["id"], " checked" if i == 1 else "", x["nombre"]))
         ofertas.append({"@type": "Offer", "name": x["nombre"], "description": x["resumen"], "url": t["url"] + "#" + a["id"]})
-    fotos, puntos = [], []
-    for n, (f, alt_es, alt_en) in enumerate(BARCO):
-        fotos.append(img(f, alt_es if es else alt_en, base, T_MEDIA, lazy=n > 0, extra=' class="gal-img%s"' % (" on" if n == 0 else "")))
-        puntos.append('<button type="button" class="gal-dot%s" aria-label="%s" aria-current="%s"></button>'
-                      % (" on" if n == 0 else "", t["foto_l"].format(i=n + 1), "true" if n == 0 else "false"))
+
+    def pase(lista, tam, primera_ya):
+        """Fotos que se pasan con flechas; con una sola foto no salen flechas ni puntos."""
+        fotos, puntos = [], []
+        for n, (f, alt_es, alt_en) in enumerate(lista):
+            fotos.append(img(f, alt_es if es else alt_en, base, tam, lazy=not (primera_ya and n == 0), extra=' class="gal-img%s"' % (" on" if n == 0 else "")))
+            puntos.append('<button type="button" class="gal-dot%s" aria-label="%s" aria-current="%s"></button>'
+                          % (" on" if n == 0 else "", t["foto_l"].format(i=n + 1), "true" if n == 0 else "false"))
+        if len(lista) < 2:
+            return "".join(fotos)
+        return ("".join(fotos) + '<button class="gal-btn gal-prev" type="button" aria-label="%s">‹</button>'
+                '<button class="gal-btn gal-next" type="button" aria-label="%s">›</button><div class="gal-dots">%s</div>' % (t["ant"], t["sig"], "".join(puntos)))
+
+    dests = []
+    for d in DESTINOS:
+        x = t["destinos"][d["id"]]
+        dur = t["dur_" + d["dur"]]
+        dests.append(
+            '<article class="dest"><div class="gal" tabindex="0" role="group" aria-label="%s">%s<span class="etq">%s</span></div><div class="dest-txt"><h3>%s</h3><ul>%s</ul>'
+            '<a class="mas" href="%s" target="_blank" rel="noopener">%s <span aria-hidden="true">→</span></a></div></article>'
+            % (H.escape(x["plano"], quote=True), pase(d["fotos"], T_CARD, False), dur, x["nombre"], "".join("<li>%s</li>" % p for p in x["puntos"]),
+               wa(t["msg_dest"].format(dest=x["plano"], dur=dur)), t["preguntar"]))
+    dests.append('<article class="dest otro"><h3>%s</h3><p>%s</p><a class="btn s" href="%s" target="_blank" rel="noopener">%s</a></article>'
+                 % (t["otro_h"], t["otro_p"], wa(t["msg_info"]), t["otro_btn"]))
     cfg = dict(
         wa=WHATSAPP, lang=t["lang"], max=MAX_PERSONAS, desde=TEMPORADA[0], hasta=TEMPORADA[1],
         pers1=t["pers1"], persN=t["persN"], msg=t["msg_calc"], js=t["js"],
@@ -285,8 +340,8 @@ def piezas(t):
     mapa = "https://www.openstreetmap.org/export/embed.html?bbox=%.5f%%2C%.5f%%2C%.5f%%2C%.5f&amp;layer=mapnik&amp;marker=%.5f%%2C%.5f" % (
         LUGAR_LON - dx, LUGAR_LAT - dy, LUGAR_LON + dx, LUGAR_LAT + dy, LUGAR_LAT, LUGAR_LON)
     return dict(
-        exp_cards="".join(tarjetas), acts_html="".join(bloques), calc_opciones="".join(opciones),
-        boat_fotos="".join(fotos), boat_dots="".join(puntos),
+        exp_cards="".join(tarjetas), dest_cards="".join(dests), calc_opciones="".join(opciones),
+        boat_fotos=pase(BARCO, T_MEDIA, False),
         wa_info=wa(t["msg_info"]), wa_barco=wa(t["msg_barco"]),
         mapa_src=mapa, como_llegar="https://www.google.com/maps/dir/?api=1&amp;destination=" + quote(LUGAR_MAPS, safe=""),
         cfg_json=json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/"),

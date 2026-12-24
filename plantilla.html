@@ -66,8 +66,8 @@ header.solido{padding:13px 0;box-shadow:0 1px 0 #ffffff1f}
 
 /* apertura */
 .hero{position:relative;height:100svh;min-height:620px;display:flex;flex-direction:column;justify-content:flex-start;padding-top:max(100px,12vh);align-items:center;text-align:center;color:#fff;overflow:hidden;background:var(--azul)}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%;transform:scale(1.06);animation:zoom 14s ease-out forwards}
-@keyframes zoom{to{transform:scale(1)}}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%;transform-origin:45% 60%;animation:deriva 24s ease-in-out infinite alternate;will-change:transform}
+@keyframes deriva{from{transform:scale(1.03) translate3d(0,0,0)}to{transform:scale(1.16) translate3d(-1.5%,-1.5%,0)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d243899 0%,#0d243822 40%,#0d2438cc 100%)}
 .hero .in{position:relative;z-index:2;padding:0 5%}
 .hero .kicker{color:var(--oro-c)}
@@ -121,20 +121,37 @@ section{padding:96px 0}
 .badge{position:absolute;z-index:2;left:16px;top:16px;padding:8px 14px;border-radius:999px;background:#0d24388c;border:1px solid #ffffff2e;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:.7rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
 .badge b{color:var(--oro-c);font-weight:500}
 
-/* tarjetas de actividades */
-.exp{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-.exp a{position:relative;display:block;text-decoration:none;padding:30px 22px 26px;border:1px solid var(--linea);border-radius:var(--r);background:#fff;transition:background .3s,border-color .3s,transform .3s,box-shadow .3s}
-.exp a:hover{background:var(--azul);border-color:var(--azul);transform:translateY(-5px);box-shadow:0 24px 50px -26px #0d2438}
-.exp .ico{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#c9a66826;color:var(--oro-t);transition:background .3s,color .3s}
-.exp .ico svg{width:26px;height:26px}
-.exp h3{font-size:1.45rem;margin:20px 0 6px;transition:color .3s}
-.exp .h{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--oro-t);margin-bottom:12px;transition:color .3s}
-.exp p{color:var(--suave);font-size:.95rem;font-weight:300;transition:color .3s}
-.exp .mas{display:block;margin-top:18px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--texto);font-weight:500;transition:color .3s}
-.exp a:hover h3{color:#fff}
-.exp a:hover p{color:#c9d6e0}
-.exp a:hover .h,.exp a:hover .mas{color:var(--oro-c)}
-.exp a:hover .ico{background:#ffffff1f;color:var(--oro-c)}
+/* planes: tarjetas con foto */
+.planes{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:940px;margin:0 auto}
+.planes>:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 13px);justify-self:center}
+.plan,.dest{display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 18px #0d243814;scroll-margin-top:100px;transition:transform .3s,box-shadow .3s}
+.plan:hover,.dest:hover{transform:translateY(-4px);box-shadow:0 22px 44px -22px #0d243866}
+.plan-foto{position:relative;overflow:hidden}
+.plan-foto img{width:100%;height:230px;object-fit:cover;transition:transform .8s ease}
+.plan:hover .plan-foto img{transform:scale(1.05)}
+.etq{position:absolute;z-index:2;left:14px;top:14px;padding:7px 13px;border-radius:999px;background:var(--oro);color:var(--azul);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1.2;box-shadow:0 6px 16px -8px #0d2438}
+.plan-txt{display:flex;flex-direction:column;flex:1;padding:24px}
+.plan-txt h3,.dest-txt h3{font-size:1.5rem}
+.plan-txt p{color:var(--suave);font-weight:300;margin:10px 0 22px;flex:1}
+.plan-txt .btn{width:100%}
+
+/* destinos */
+.dests{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.dest{border:1px solid var(--linea);box-shadow:none}
+.dest .gal{aspect-ratio:4/3;border-radius:0}
+.dest .gal-btn{width:38px;height:38px;margin-top:-19px;font-size:1.3rem}
+.dest .gal-prev{left:10px}.dest .gal-next{right:10px}
+.dest-txt{display:flex;flex-direction:column;flex:1;padding:22px 22px 24px}
+.dest-txt h3{padding-bottom:14px;border-bottom:1px solid var(--linea)}
+.dest-txt h3 b{font-weight:400;color:var(--oro-t)}
+.dest-txt ul{list-style:none;padding:0;margin:14px 0 18px;flex:1}
+.dest-txt li{position:relative;padding-left:16px;color:var(--suave);font-weight:300;font-size:.96rem;margin-top:6px}
+.dest-txt li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--oro)}
+.dest .mas{font-size:.76rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--oro-t)}
+.dest .mas:hover{color:var(--azul)}
+.dest.otro{background:var(--azul);border-color:var(--azul);justify-content:center;align-items:center;text-align:center;padding:40px 26px;min-height:300px}
+.dest.otro h3{color:#fff;font-size:1.6rem}
+.dest.otro p{color:#b9c6d2;font-weight:300;margin:12px 0 24px}
 
 /* reserva */
 .calc{background:var(--azul);color:#fff}
@@ -196,9 +213,9 @@ footer .cred{margin-top:18px;font-size:.68rem;letter-spacing:.04em;text-transfor
 .barra{display:none}
 .enlaces{display:contents}
 .menu-btn{display:none}
-@media (max-width:1180px){.exp{grid-template-columns:repeat(3,1fr)}.nav{gap:20px}.nav a.l{letter-spacing:.16em;font-size:.72rem}.pill{padding:10px 20px}}
-@media (max-width:1000px){.exp{grid-template-columns:repeat(2,1fr)}.opciones{grid-template-columns:repeat(2,1fr)}.exp a:last-child,.opciones label:last-child{grid-column:1/-1}}
-@media (max-width:560px){.exp{grid-template-columns:1fr}.exp a:last-child{grid-column:auto}}
+@media (max-width:1180px){.nav{gap:20px}.nav a.l{letter-spacing:.16em;font-size:.72rem}.pill{padding:10px 20px}}
+@media (max-width:1000px){.opciones{grid-template-columns:repeat(2,1fr)}.opciones label:last-child{grid-column:1/-1}.dests{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.planes,.dests{grid-template-columns:1fr}.planes>:last-child:nth-child(odd){width:auto}}
 @media (max-width:860px){
   .nav{gap:12px}
   .menu-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff4d;background:#ffffff1a;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer;padding:0;order:3}
@@ -225,19 +242,20 @@ footer .cred{margin-top:18px;font-size:.68rem;letter-spacing:.04em;text-transfor
   .barra a{display:flex;align-items:center;justify-content:center;line-height:1;text-indent:.16em;min-height:46px;background:var(--oro);font-weight:600;color:var(--azul);text-decoration:none;border-radius:999px;padding:0 13px;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
   footer{padding-bottom:96px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero>img,.bajar{animation:none;transform:none}.js .rv{opacity:1;transform:none;transition:none}.gal-img{transition:none}.exp a:hover,.btn:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero>img,.bajar{animation:none;transform:none}.js .rv{opacity:1;transform:none;transition:none}.gal-img{transition:none}.plan:hover,.dest:hover,.plan:hover .plan-foto img,.btn:hover{transform:none}}
 </style>
 </head>
 <body>
-<a class="salto" href="#barco">[[saltar]]</a>
+<a class="salto" href="#experiencias">[[saltar]]</a>
 
 <header id="cab">
   <div class="wrap">
     <a class="logo" href="[[home]]" aria-label="Salty Boat">Salty<b>Boat</b></a>
     <nav class="nav" aria-label="[[nav_label]]">
       <div class="enlaces" id="menu">
+        <a class="l" href="#experiencias">[[nav_exp]]</a>
         <a class="l" href="#barco">[[nav_boat]]</a>
-        <a class="l" href="#actividades">[[nav_exp]]</a>
+        <a class="l" href="#destinos">[[nav_dest]]</a>
         <a class="l" href="#reserva">[[nav_calc]]</a>
         <a class="l" href="#donde">[[nav_donde]]</a>
         <a class="pill" href="[[wa_info]]" target="_blank" rel="noopener">[[book]]</a>
@@ -265,20 +283,28 @@ footer .cred{margin-top:18px;font-size:.68rem;letter-spacing:.04em;text-transfor
       <p class="tag">[[tag]]</p>
       <div class="acciones">
         <a class="btn s" href="[[wa_info]]" target="_blank" rel="noopener">[[book]]</a>
-        <a class="btn o" href="#actividades">[[see]]</a>
+        <a class="btn o" href="#experiencias">[[see]]</a>
       </div>
     </div>
     <span class="bajar" aria-hidden="true"></span>
   </div>
 
+  <section id="experiencias" class="alt">
+    <div class="wrap">
+      <div class="cab rv">
+        <p class="kicker">[[exp_k]]</p>
+        <h2>[[exp_h]]</h2>
+        <p>[[exp_p]]</p>
+      </div>
+      <div class="planes rv">[[exp_cards]]</div>
+    </div>
+  </section>
+
   <section id="barco">
     <div class="wrap split">
       <div class="media rv">
-        <div class="gal" id="gal" role="region" aria-roledescription="carousel" aria-label="[[boat_k]]" tabindex="0">
+        <div class="gal" role="region" aria-roledescription="carousel" aria-label="[[boat_k]]" tabindex="0">
           [[boat_fotos]]
-          <button class="gal-btn gal-prev" type="button" aria-label="[[ant]]">‹</button>
-          <button class="gal-btn gal-next" type="button" aria-label="[[sig]]">›</button>
-          <div class="gal-dots">[[boat_dots]]</div>
         </div>
         <div class="badge"><b>[[eslora]]</b> · [[boat_badge]]</div>
       </div>
@@ -297,18 +323,16 @@ footer .cred{margin-top:18px;font-size:.68rem;letter-spacing:.04em;text-transfor
     </div>
   </section>
 
-  <section id="actividades" class="alt">
+  <section id="destinos" class="alt">
     <div class="wrap">
       <div class="cab rv">
-        <p class="kicker">[[exp_k]]</p>
-        <h2>[[exp_h]]</h2>
-        <p>[[exp_p]]</p>
+        <p class="kicker">[[dest_k]]</p>
+        <h2>[[dest_h]]</h2>
+        <p>[[dest_p]]</p>
       </div>
-      <div class="exp rv">[[exp_cards]]</div>
+      <div class="dests rv">[[dest_cards]]</div>
     </div>
   </section>
-
-  [[acts_html]]
 
   <section class="calc" id="reserva">
     <div class="wrap">
@@ -372,7 +396,7 @@ footer .cred{margin-top:18px;font-size:.68rem;letter-spacing:.04em;text-transfor
     <div class="arriba">
       <div><a class="logo" href="[[home]]" aria-label="Salty Boat">Salty<b>Boat</b></a><p class="lema">[[pie_txt]]</p></div>
       <nav aria-label="[[nav_label]] 2">
-        <a href="#barco">[[nav_boat]]</a><a href="#actividades">[[nav_exp]]</a><a href="#reserva">[[nav_calc]]</a><a href="#donde">[[nav_donde]]</a>
+        <a href="#experiencias">[[nav_exp]]</a><a href="#barco">[[nav_boat]]</a><a href="#destinos">[[nav_dest]]</a><a href="#reserva">[[nav_calc]]</a><a href="#donde">[[nav_donde]]</a>
         <a href="[[wa_info]]" target="_blank" rel="noopener">[[wa_label]]</a>
       </nav>
     </div>
@@ -401,7 +425,7 @@ const calmado=matchMedia('(prefers-reduced-motion:reduce)').matches;
 (()=>{
   const ba=document.querySelector('.barra');if(!('IntersectionObserver' in window))return;
   const v=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?v.add(e.target):v.delete(e.target));ba.classList.toggle('oc',v.size>0)},{threshold:.15});
-  document.querySelectorAll('.hero,.acciones.izq,#calc,footer').forEach(x=>io.observe(x));
+  document.querySelectorAll('.hero,.plan-txt .btn,.acciones.izq,#calc,footer').forEach(x=>io.observe(x));
 })();
 const rv=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){
@@ -409,9 +433,10 @@ if('IntersectionObserver' in window){
   rv.forEach(el=>io.observe(el));
 }else rv.forEach(el=>el.classList.add('ve'));
 
-/* fotos del barco */
-(()=>{
-  const g=document.getElementById('gal'),im=[...g.querySelectorAll('.gal-img')],dt=[...g.querySelectorAll('.gal-dot')];
+/* fotos que se pasan con flechas (barco y destinos) */
+document.querySelectorAll('.gal').forEach(g=>{
+  const im=[...g.querySelectorAll('.gal-img')],dt=[...g.querySelectorAll('.gal-dot')];
+  if(im.length<2)return;
   let i=0,x0=null;
   const ir=n=>{i=(n+im.length)%im.length;im.forEach((x,k)=>x.classList.toggle('on',k===i));dt.forEach((x,k)=>{x.classList.toggle('on',k===i);x.setAttribute('aria-current',k===i)})};
   g.querySelector('.gal-prev').onclick=()=>ir(i-1);
@@ -420,7 +445,7 @@ if('IntersectionObserver' in window){
   g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();ir(i+1)}if(e.key==='ArrowLeft'){e.preventDefault();ir(i-1)}});
   g.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
   g.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40)ir(i+(d<0?1:-1))},{passive:true});
-})();
+});
 
 /* reserva */
 (()=>{
